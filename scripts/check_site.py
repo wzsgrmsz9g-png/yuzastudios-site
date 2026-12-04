@@ -394,12 +394,15 @@ def check_legal() -> None:
         "upload progress or recordings",
     ]
     receipt_bits = [
-        # Pocketslip 1.1 (Legal POCKETSLIP-WEB-PRIVACY-PAGE-DRAFT-2026-11-13): same label and date as the app.
-        "Effective date:</strong> 13 November 2026",
+        # Pocketslip 1.3 (33) (Legal POCKETSLIP-1.3-ONDEVICE-GMAIL-OUTLOOK-OAUTH-COMPLIANCE-2026-12-03.md): same label and date as the app.
+        "Effective date:</strong> 3 December 2026",
         "Pocketslip (formerly called Receiptly) is published by YuZa Studio, the studio name of Clay Cavanagh (the App Store seller).",
         "Pocketslip reads your receipts <strong>on your iPhone</strong>.",
-        "Pocketslip Pro subscriptions are not shared through Family Sharing.",
-        "Pocketslip makes no network requests of its own.",
+        "Pocketslip Pro subscriptions and Lifetime purchases are not shared through Family Sharing.",
+        "Apart from optional iCloud sync and any optional on-device email account you choose to connect (Gmail or Outlook), described below, Pocketslip makes no network requests of its own.",
+        "Pocketslip's use and transfer of information received from Google APIs to any other app will adhere to the Google API Services User Data Policy",
+        "Pocketslip does not use data obtained from Google Workspace / Gmail APIs to develop, improve, or train generalized artificial intelligence or machine learning models.",
+        "If you connect an optional Gmail or Outlook account, your iPhone communicates directly with Google or Microsoft under their respective privacy policies, with zero YuZa Studio servers in between.",
         "The Write a review link in Settings opens Pocketslip's page in the App Store",
         "reportaproblem.apple.com (<a href=\"https://reportaproblem.apple.com/\">https://reportaproblem.apple.com/</a>).",
     ]
@@ -680,14 +683,18 @@ def check_positioning() -> None:
     pocketslip = (ROOT / "pocketslip" / "index.html").read_text(encoding="utf-8")
     chroma = (ROOT / "chromaclear" / "index.html").read_text(encoding="utf-8")
     toby_copy = (
-        "Paper receipts, neatly organized. Scan receipts on your iPhone and export CSV or PDF. "
-        "No Pocketslip account, no bank link. Free to download (15 scans/mo); "
-        "Pro subscription for unlimited scans."
+        "Paper receipts, neatly organized. Scan paper receipts, import PDFs, or optionally connect "
+        "Gmail and Outlook directly on your iPhone to import emailed receipts — parsed locally on "
+        "device with zero YuZa Studio servers. Export CSV or PDF anytime. No Pocketslip account, no "
+        "bank link. Free to download; Pro for unlimited scans."
     )
     if toby_copy not in pocketslip:
         fail("Pocketslip landing page is missing the verbatim Toby-cleared copy")
     if toby_copy not in receipt:
         fail("Receiptly legacy page is missing the verbatim Pocketslip copy")
+    for label, html_text in (("pocketslip", pocketslip), ("receiptly", receipt)):
+        if 'href="privacy/">Pocketslip Privacy Policy</a>' not in html_text:
+            fail(f"{label} landing page is missing prominent above-the-fold Privacy Policy link")
     if "A bright, satisfying colour-matching puzzle game." not in chroma:
         fail("ChromaClear description was not updated")
     if "has not been published yet" in receipt or "has not been published yet" in pocketslip or "has not been published yet" in chroma:
@@ -703,13 +710,21 @@ def check_pocketslip() -> None:
     actual_sha = hashlib.sha256(icon_path.read_bytes()).hexdigest()
     if actual_sha != expected_sha:
         fail(f"Pocketslip icon sha256 changed: {actual_sha} != {expected_sha}")
-    banned_terms = ("Costco", "Tim Hortons", "Amazon.ca", "Canadian Tire", "Home Depot", "Gmail")
+    banned_terms = ("Costco", "Tim Hortons", "Amazon.ca", "Canadian Tire", "Home Depot")
+    gmail_allowed_pages = {
+        "pocketslip/index.html",
+        "receiptly/index.html",
+        "pocketslip/privacy/index.html",
+        "receiptly/privacy/index.html",
+    }
     for page in sorted(ROOT.rglob("*.html")):
         text = page.read_text(encoding="utf-8")
         rel = str(page.relative_to(ROOT))
         for term in banned_terms:
             if re.search(re.escape(term), text, re.IGNORECASE):
                 fail(f"{rel} contains banned brand/claim: {term}")
+        if rel not in gmail_allowed_pages and re.search(r"gmail", text, re.IGNORECASE):
+            fail(f"{rel} contains disallowed Gmail mention outside Pocketslip landing/privacy")
         if 'href="../receiptly/"' in text or 'href="../../receiptly/"' in text or 'href="/receiptly/"' in text or 'href="receiptly/"' in text:
             fail(f"{rel} still links nav/footer/card to receiptly/ instead of pocketslip/")
         if rel in ("pocketslip/index.html", "receiptly/index.html"):
