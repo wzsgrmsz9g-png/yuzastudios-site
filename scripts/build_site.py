@@ -669,6 +669,7 @@ def chrome(
     seller_footer: bool = True,
     apple_itunes_app_id: str | None = None,
     top_banner: str = "",
+    extra_head: str = "",
 ) -> str:
     prefix = prefix_for(depth, absolute)
     home = href(prefix, "")
@@ -716,7 +717,7 @@ def chrome(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="{esc(description)}">
-  <meta name="theme-color" content="#1B2440">{smart_banner}
+  <meta name="theme-color" content="#1B2440">{smart_banner}{extra_head}
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{esc(canonical)}">
@@ -1076,6 +1077,7 @@ def build(dest: Path) -> None:
             depth=0,
             current="home",
             body=home_body(home_prefix),
+            extra_head='\n  <meta name="google-site-verification" content="hkSEmheCsskOZkzci46e88JAhGOCTA2gwxCjX9pZquE" />',
         ),
     )
 
@@ -1311,6 +1313,10 @@ Allow: /
 
 Sitemap: https://{HOST}/sitemap.xml
 """,
+    )
+    write(
+        dest / "google94a97da9f76f3a51.html",
+        "google-site-verification: google94a97da9f76f3a51.html",
     )
 
 

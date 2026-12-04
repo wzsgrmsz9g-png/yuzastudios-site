@@ -472,6 +472,14 @@ def check_deploy_files() -> None:
     cname = (ROOT / "CNAME").read_text(encoding="utf-8")
     if cname != "yuzastudios.com\n":
         fail(f"CNAME must be exactly yuzastudios.com, got {cname!r}")
+    gsc_file = ROOT / "google94a97da9f76f3a51.html"
+    if not gsc_file.exists():
+        fail("missing Google Search Console verification file google94a97da9f76f3a51.html")
+    elif gsc_file.read_text(encoding="utf-8").strip() != "google-site-verification: google94a97da9f76f3a51.html":
+        fail("google94a97da9f76f3a51.html content mismatch")
+    root_index = (ROOT / "index.html").read_text(encoding="utf-8")
+    if '<meta name="google-site-verification" content="hkSEmheCsskOZkzci46e88JAhGOCTA2gwxCjX9pZquE" />' not in root_index:
+        fail("root index.html missing Google Search Console meta tag")
     workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
     for bit in (
         'branches: ["main"]',
