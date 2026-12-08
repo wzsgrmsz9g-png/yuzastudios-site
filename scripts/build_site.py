@@ -40,10 +40,9 @@ ATLAS_WHAT = (
 )
 POCKETSLIP_LANDING_COPY = (
     "Paper receipts, neatly organized. Scan paper receipts, import PDFs, or optionally connect "
-    "Gmail and Outlook (rolling out in upcoming Pocketslip 1.3 updates) directly on your iPhone "
-    "to import emailed receipts — parsed locally on device with zero YuZa Studio servers. Export "
-    "CSV or PDF anytime. No Pocketslip account, no bank link. Free to download; Pro for "
-    "unlimited scans."
+    "Gmail directly on your iPhone (Pocketslip 1.3+) to import emailed receipts — parsed locally "
+    "on device with zero YuZa Studio servers. Export CSV or PDF anytime. No Pocketslip account, "
+    "no bank link. Free to download; Pro for unlimited scans."
 )
 POCKETSLIP_STORE_BASE = "https://apps.apple.com/app/apple-store/id6820168505?pt=119193405&ct="
 POCKETSLIP_STORE_DEFAULT_CT = "yuzastudios-web"
