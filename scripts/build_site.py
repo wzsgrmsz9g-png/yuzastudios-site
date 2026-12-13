@@ -50,7 +50,7 @@ POCKETSLIP_STORE_DEFAULT_URL = f"{POCKETSLIP_STORE_BASE}{POCKETSLIP_STORE_DEFAUL
 
 FORGE_PRIVACY = """
 <h1>Forge Strength — Privacy Policy</h1>
-<p class="meta"><strong>Effective date:</strong> 9 October 2026<br>
+<p class="meta"><strong>Effective date:</strong> 12 December 2026<br>
 <strong>Contact:</strong> <a href="mailto:support@yuzastudios.com">support@yuzastudios.com</a></p>
 <h2>What Forge is</h2>
 <p>Forge Strength is a strength-training companion for iPhone and Apple Watch. Workouts, plans and progress are stored on your device. There is no Forge account and no Forge-operated server.</p>
@@ -67,7 +67,9 @@ FORGE_PRIVACY = """
 </ul>
 <p>Forge never uploads Health or workout data to an app-operated backend.</p>
 <h2>In-app purchases</h2>
-<p>Forge offers an optional one-time in-app purchase, Forge Plus. In-app purchases are processed by Apple through the App Store. No payment information (such as card details or billing address) reaches us. Whether Forge Plus is unlocked is checked on your device through Apple’s StoreKit. We do not collect or store purchase data.</p>
+<p>Forge Strength is free to download and offers optional Forge Plus upgrades: auto-renewable subscriptions (Forge Plus Monthly, and Forge Plus Yearly with a 7-day free trial for eligible new subscribers) and an optional one-time non-consumable purchase (Forge Plus Lifetime; Family Sharing is not included).</p>
+<p>All purchases and subscriptions are processed and managed by Apple through the App Store. Auto-renewable subscriptions renew automatically unless you cancel at least 24 hours before the end of the current period or free trial in Apple Account Settings (Settings &gt; [your name] &gt; Subscriptions). Forge Plus Lifetime does not renew. No payment information (such as card details or billing address) reaches Yuza Studios. Whether Forge Plus is active is checked on your device through Apple’s StoreKit. We do not collect, transmit, or store purchase or billing data.</p>
+<p>Purchases and subscriptions are governed by <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple’s Standard End User License Agreement (EULA)</a>.</p>
 <h2>Tracking and ads</h2>
 <p>Forge does not track you across apps or websites, does not show ads, and does not use advertising identifiers.</p>
 <h2>Children’s privacy</h2>
@@ -77,11 +79,12 @@ FORGE_PRIVACY = """
 <li>Deny Health access in iOS Settings at any time</li>
 <li>Turn off iCloud plan sync in Forge Settings</li>
 <li>Export or delete local data by restoring an empty backup or deleting the app (uninstall removes on-device Forge files; Apple Health records remain under your control)</li>
+<li>Manage or cancel a Forge Plus subscription at any time in iOS Settings &gt; [your name] &gt; Subscriptions</li>
 </ul>
 <h2>Changes</h2>
 <p>Material changes will be reflected in this document and in the App Store privacy labels.</p>
 <h2>Contact</h2>
-<p>Questions: use the in-app Support link or email the address above.</p>
+<p>Questions about privacy, subscriptions, or your data: use the in-app Support link or email <a href="mailto:support@yuzastudios.com">support@yuzastudios.com</a>.</p>
 <h2>Support</h2>
 <p>See <a href="../support/">Support</a> for contact details.</p>
 """.strip()
@@ -329,10 +332,16 @@ APPS = [
     {
         "slug": "forge",
         "name": "Forge Strength",
+        "brand_name": "Yuza Studios",
+        "lockup_alt": "Yuza Studios",
         "mark": "FS",
         "blurb": "Strength-training companion for iPhone and Apple Watch.",
         "summary": FORGE_WHAT,
         "privacy": FORGE_PRIVACY,
+        "support_extra": """
+<h2>Purchases and subscriptions</h2>
+<p>Forge Plus subscriptions and Lifetime purchases are billed and managed by Apple through the App Store. To manage or cancel an auto-renewable subscription, open iOS Settings &gt; [your name] &gt; Subscriptions. To restore an eligible purchase on another device signed in to the same Apple Account, use Restore Purchases in the app. Purchases and subscriptions are governed by <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple’s Standard EULA</a>.</p>
+""".strip(),
         "published": True,
     },
     {
@@ -395,36 +404,53 @@ MEDIA = {
         "icon": "assets/apps/icons/forge.webp",
         "frame": "plate",
         "card_shot": 0,
+        "features_heading": "Free in Forge",
         "features": [
-            "Log every set with plates, reps, and a rest timer",
-            "Train with the Apple Watch companion and share workouts with Apple Health",
-            "Review weekly volume, reps, and workouts",
-            "Follow strength trends for each lift, on your device",
+            "Log weight, reps, and rest for every set with built-in rest timers and last-session reference",
+            "Free Apple Watch companion app to log sets, run the rest timer, and sync workouts to iPhone and Apple Health (when you turn it on)",
+            "Follow the free 4-session Forge Home Gym Muscle Builder plan (Upper/Lower A & B), build up to 2 custom workouts, and browse an offline exercise library",
+            "Track weekly totals and an estimated 1RM trend built from the sets you log (last 4 weeks included free), stored on your device with optional iCloud sync for plan templates and JSON backup",
+        ],
+        "extra_sections": """
+    <section class="feature-block reveal" aria-labelledby="forge-plus">
+      <h2 id="forge-plus">Forge Plus (optional)</h2>
+      <p>Forge Strength is free to download with no account, no ads, and no tracking. Optional Forge Plus unlocks:</p>
+      <ul>
+        <li>Unlimited custom workouts and custom programs</li>
+        <li>Full all-time chart history for weekly totals and strength trends</li>
+        <li>Paste-a-session text import (preview and save a workout session directly)</li>
+        <li>Rest-pause and drop sets, plus a barbell plate calculator</li>
+      </ul>
+      <p><strong>Pricing:</strong> Forge Plus Yearly is US$29.99/year (CA$39.99/year) starting with a 7-day free trial for eligible new subscribers; Forge Plus Monthly is US$4.99/month (CA$6.99/month); Forge Plus Lifetime is US$49.99 (CA$69.99) as a one-time non-consumable purchase (no subscription; Family Sharing is not included). The App Store shows your local currency and final price before you confirm.</p>
+      <p>Subscriptions renew automatically unless canceled at least 24 hours before the current period or free trial ends in iOS Settings &gt; [your name] &gt; Subscriptions. See <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple’s Standard EULA</a> and our <a href="privacy/">Privacy policy</a>.</p>
+    </section>""".rstrip(),
+        "extra_links": [
+            ("https://www.apple.com/legal/internet-services/itunes/dev/stdeula/", "Terms of use (Apple Standard EULA)"),
         ],
         "shots": [
             {
                 "src": "assets/apps/forge/01-log-every-set.webp",
                 "w": 640,
-                "h": 1387,
-                "alt": "Forge Strength poster, Log every set. The phone shows a Pull workout with Bench Press, Lat Pulldown, and Barbell Row, including plates, reps, and a rest timer.",
+                "h": 1391,
+                "alt": "Forge Strength Home screen on iPhone showing the Today’s Workout card for Build · Upper B with a Start Workout button, a 4 of 4 sessions Weekly Goal ring, an optional Apple Health Connect chip, and upcoming plans.",
             },
             {
                 "src": "assets/apps/forge/02-watch-health.webp",
                 "w": 640,
-                "h": 1387,
-                "alt": "Forge Strength poster, Apple Watch and Health. The watch shows heart-rate zones during Bench Press, and the phone shows the workout shared with Apple Health.",
+                "h": 1391,
+                "alt": "Forge Strength active workout screen on iPhone for Build · Upper A showing an active 1:16 rest timer, Barbell bench press and One-arm dumbbell row two-pose movement references with written cues, and set-by-set weight, reps, and completion checks.",
             },
             {
                 "src": "assets/apps/forge/03-weekly-progress.webp",
                 "w": 640,
-                "h": 1387,
-                "alt": "Forge Strength poster, Weekly progress. A chart summarizes volume, reps, and workouts for the week of 12 October.",
+                "h": 1391,
+                "alt": "Forge Strength Your Plans screen on iPhone featuring the Build a custom workout card and starter workout sessions including Full Body A, Full Body B, Build · Upper A, and Build · Lower A with Edit and Start actions.",
             },
             {
                 "src": "assets/apps/forge/04-strength-trend.webp",
                 "w": 640,
-                "h": 1387,
-                "alt": "Forge Strength poster, Strength trend. Bench press weight is plotted rising from 135 to 185 pounds over recent weeks.",
+                "h": 1391,
+                "alt": "Forge Strength Progress screen on iPhone showing weekly Weight Lifted totals (19,156 lb lifted across 4 workouts) with six date-free weekly bars (W1 to Now) and an Estimated 1-Rep Max Trend chart for Barbell back squat.",
             },
         ],
     },
@@ -647,12 +673,12 @@ def crumbs(items: list[tuple[str, str | None]]) -> str:
     return "\n".join(parts)
 
 
-def lockup(prefix: str) -> str:
+def lockup(prefix: str, alt: str = "YuZa") -> str:
     light = href(prefix, "svg/yuza-lockup-light.svg")
     dark = href(prefix, "svg/yuza-lockup-dark.svg")
     return (
-        f'<img class="lockup lockup-light" src="{esc(light)}" alt="YuZa" width="1260" height="512">'
-        f'<img class="lockup lockup-dark" src="{esc(dark)}" alt="YuZa" width="1260" height="512">'
+        f'<img class="lockup lockup-light" src="{esc(light)}" alt="{esc(alt)}" width="1260" height="512">'
+        f'<img class="lockup lockup-dark" src="{esc(dark)}" alt="{esc(alt)}" width="1260" height="512">'
     )
 
 
@@ -670,6 +696,8 @@ def chrome(
     apple_itunes_app_id: str | None = None,
     top_banner: str = "",
     extra_head: str = "",
+    brand_name: str = "YuZa Studio",
+    lockup_alt: str = "YuZa",
 ) -> str:
     prefix = prefix_for(depth, absolute)
     home = href(prefix, "")
@@ -683,11 +711,11 @@ def chrome(
     icon_48 = href(prefix, "favicon-48.png")
     icon_svg = href(prefix, "svg/yuza-favicon-tile.svg")
     apple_icon = href(prefix, "apple-touch-icon.png")
-    brand = lockup(prefix)
+    brand = lockup(prefix, alt=lockup_alt)
     copyright_line = (
-        "© 2026 YuZa Studio. YuZa Studio is the studio name of Clay Cavanagh, the developer listed on the App Store."
+        f"© 2026 {esc(brand_name)}. {esc(brand_name)} is the studio name of Clay Cavanagh, the developer listed on the App Store."
         if seller_footer
-        else "© 2026 YuZa Studio."
+        else f"© 2026 {esc(brand_name)}."
     )
 
     def nav_link(label: str, link: str, key: str) -> str:
@@ -784,16 +812,23 @@ def indent(block: str, spaces: int = 6) -> str:
     return "\n".join(pad + line if line else "" for line in block.strip().splitlines())
 
 
-def support_article(name: str, formerly: str | None = None) -> str:
+def support_article(
+    name: str,
+    formerly: str | None = None,
+    *,
+    brand_name: str = "YuZa Studio",
+    extra_sections: str = "",
+) -> str:
     # Pocketslip 1.1 (Legal POCKETSLIP-WEB-SUPPORT-PAGE-DRAFT-2026-11-13): one visible "previously called" line.
     former = (f"\n<p>{esc(name)} was previously called {esc(formerly)}. It's the same app from the same studio.</p>"
               if formerly else "")
+    extra = f"\n{extra_sections.strip()}" if extra_sections.strip() else ""
     return f"""
 <h1>{esc(name)} — Support</h1>{former}
 <p><strong>Email:</strong> <a href="mailto:support@yuzastudios.com">support@yuzastudios.com</a></p>
 <p><strong>Phone:</strong> +1 587-858-4643 (business line)</p>
-<p>YuZa Studio is the studio name of Clay Cavanagh. On the App Store, our apps are listed under the seller name “Clay Cavanagh”.</p>
-<p>This is the public support address for all YuZa Studio apps. Please name the app in the subject line so we can help faster.</p>
+<p>{esc(brand_name)} is the studio name of Clay Cavanagh. On the App Store, our apps are listed under the seller name “Clay Cavanagh”.</p>
+<p>This is the public support address for all {esc(brand_name)} apps. Please name the app in the subject line so we can help faster.</p>{extra}
 <h2>Privacy</h2>
 <ul>
 <li><a href="../privacy/">{esc(name)} privacy</a></li>
@@ -897,13 +932,19 @@ def app_article(app: dict, prefix: str) -> str:
     features = ""
     if media["features"]:
         items = "\n".join(f"        <li>{esc(item)}</li>" for item in media["features"])
+        features_heading = media.get("features_heading", "Features")
         features = f"""
     <section class="feature-block reveal" aria-labelledby="{esc(app["slug"])}-features">
-      <h2 id="{esc(app["slug"])}-features">Features</h2>
+      <h2 id="{esc(app["slug"])}-features">{esc(features_heading)}</h2>
       <ul>
 {items}
       </ul>
     </section>"""
+    extra_sections = media.get("extra_sections", "")
+    extra_links = "".join(
+        f'\n    <li><a href="{esc(link)}">{esc(label)}</a></li>'
+        for link, label in media.get("extra_links", [])
+    )
     return f"""
 <article class="app-page">
   <header class="{hero_class}">
@@ -918,10 +959,10 @@ def app_article(app: dict, prefix: str) -> str:
       <p class="lede">{esc(app["summary"])}</p>{extra}
       {store_cta(prefix, app["slug"])}
     </div>{shot_html}
-  </header>{gallery}{features}
+  </header>{gallery}{features}{extra_sections}
   <ul class="page-links">
     <li><a href="privacy/">Privacy policy</a></li>
-    <li><a href="support/">Support</a></li>
+    <li><a href="support/">Support</a></li>{extra_links}
   </ul>
 </article>
 """.strip()
@@ -1120,6 +1161,8 @@ def build(dest: Path) -> None:
     )
 
     for app in APPS:
+        brand_name = app.get("brand_name", "YuZa Studio")
+        lockup_alt = app.get("lockup_alt", "YuZa")
         app_prefix = prefix_for(1)
         is_landing = bool(app.get("landing"))
         main_article = (
@@ -1144,7 +1187,7 @@ def build(dest: Path) -> None:
         write(
             dest / app["slug"] / "index.html",
             chrome(
-                title=f"{app['name']} · YuZa Studio",
+                title=f"{app['name']} · {brand_name}",
                 description=app["summary"],
                 canonical_path=f"{app['slug']}/",
                 depth=1,
@@ -1152,6 +1195,8 @@ def build(dest: Path) -> None:
                 body=indent(app_body, 6),
                 apple_itunes_app_id=banner_app_id,
                 top_banner=banner_html,
+                brand_name=brand_name,
+                lockup_alt=lockup_alt,
             ),
         )
 
@@ -1170,20 +1215,22 @@ def build(dest: Path) -> None:
             ]
         )
         privacy_description = (
-            f"Privacy policy for {app['name']}, a YuZa Studio app."
+            f"Privacy policy for {app['name']}, a {brand_name} app."
             if app["published"]
             else f"A product-specific privacy policy for {app['name']} has not been published."
         )
         write(
             dest / app["slug"] / "privacy" / "index.html",
             chrome(
-                title=f"{app['name']} — Privacy Policy · YuZa Studio",
+                title=f"{app['name']} — Privacy Policy · {brand_name}",
                 description=privacy_description,
                 canonical_path=f"{app['slug']}/privacy/",
                 depth=2,
                 current=None,
                 body=indent(policy_body, 6),
                 seller_footer=not app.get("hide_seller_footer", False),
+                brand_name=brand_name,
+                lockup_alt=lockup_alt,
             ),
         )
 
@@ -1197,7 +1244,7 @@ def build(dest: Path) -> None:
                         ("Support", None),
                     ]
                 ),
-                f'<article class="prose">\n{indent(support_article(app["name"], app.get("formerly")), 2)}\n      </article>',
+                f'<article class="prose">\n{indent(support_article(app["name"], app.get("formerly"), brand_name=brand_name, extra_sections=app.get("support_extra", "")), 2)}\n      </article>',
             ]
         )
         support_description = (
@@ -1208,12 +1255,14 @@ def build(dest: Path) -> None:
         write(
             dest / app["slug"] / "support" / "index.html",
             chrome(
-                title=f"{app['name']} — Support · YuZa Studio",
+                title=f"{app['name']} — Support · {brand_name}",
                 description=support_description,
                 canonical_path=f"{app['slug']}/support/",
                 depth=2,
                 current=None,
                 body=indent(app_support, 6),
+                brand_name=brand_name,
+                lockup_alt=lockup_alt,
             ),
         )
 

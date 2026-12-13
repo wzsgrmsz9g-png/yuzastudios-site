@@ -371,16 +371,19 @@ def check_legal() -> None:
     support = (ROOT / "support" / "index.html").read_text(encoding="utf-8")
 
     forge_bits = [
-        "Effective date:</strong> 9 October 2026",
+        "Effective date:</strong> 12 December 2026",
         "Workout plans, set logs, drafts, equipment preferences and weekly goals",
         "Optional JSON backups you export yourself (unencrypted — store them privately)",
         "sync plan <em>templates</em> only — not set logs or sensor readings",
-        "Forge Plus",
+        "auto-renewable subscriptions (Forge Plus Monthly, and Forge Plus Yearly with a 7-day free trial for eligible new subscribers)",
+        "Forge Plus Lifetime; Family Sharing is not included",
+        "All purchases and subscriptions are processed and managed by Apple through the App Store.",
         "Apple’s StoreKit",
-        "In-app purchases are processed by Apple through the App Store.",
+        "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
         "does not use advertising identifiers",
         "Forge is not directed at children under 13.",
         "Apple Health records remain under your control",
+        "Yuza Studios",
     ]
     canto_bits = [
         "Effective date:</strong> 30 October 2026",
