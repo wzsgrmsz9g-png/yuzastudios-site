@@ -693,16 +693,31 @@ def check_positioning() -> None:
     receipt = (ROOT / "receiptly" / "index.html").read_text(encoding="utf-8")
     pocketslip = (ROOT / "pocketslip" / "index.html").read_text(encoding="utf-8")
     chroma = (ROOT / "chromaclear" / "index.html").read_text(encoding="utf-8")
-    toby_copy = (
+    legacy_oauth_copy = (
         "Paper receipts, neatly organized. Scan paper receipts, import PDFs, or optionally connect "
         "Gmail directly on your iPhone (Pocketslip 1.3+) to import emailed receipts — parsed locally "
         "on device with zero YuZa Studio servers. Export CSV or PDF anytime. No Pocketslip account, "
         "no bank link. Free to download; Pro for unlimited scans."
     )
-    if toby_copy not in pocketslip:
-        fail("Pocketslip landing page is missing the verbatim Toby-cleared copy")
-    if toby_copy not in receipt:
-        fail("Receiptly legacy page is missing the verbatim Pocketslip copy")
+    if legacy_oauth_copy not in receipt:
+        fail("Receiptly legacy page changed from the frozen Google OAuth verification copy")
+    for bit in (
+        "1-tap Outlook, Hotmail, and Live.com automatic on-device receipt sync",
+        "Personal Outlook works out of the box; M365 work/school may need IT approval",
+        "Share from Gmail today",
+        "Direct 1-tap Gmail sync planned for a future update",
+        "5 free scans or imports each month",
+        "US$4.99/mo, US$29.99/yr (with a 7-day free trial), or a US$49.99 Lifetime single-account purchase",
+        "Subscriptions auto-renew until canceled in Apple Account Settings; local pricing shown on the App Store.",
+        "Data Not Collected",
+        "zero Yuza Studios servers",
+    ):
+        if bit not in pocketslip:
+            fail(f"Pocketslip 1.3 landing page missing required copy: {bit}")
+    if re.search(r"coming soon", pocketslip, re.IGNORECASE):
+        fail("Pocketslip 1.3 landing page must not say coming soon")
+    if "optionally connect Gmail" in pocketslip:
+        fail("Pocketslip 1.3 landing page still claims optional direct Gmail connection")
     for label, html_text in (("pocketslip", pocketslip), ("receiptly", receipt)):
         if 'href="privacy/">Pocketslip Privacy Policy</a>' not in html_text:
             fail(f"{label} landing page is missing prominent above-the-fold Privacy Policy link")

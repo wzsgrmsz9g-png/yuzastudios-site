@@ -38,11 +38,39 @@ CANTO_WHAT = (
 ATLAS_WHAT = (
     "Discover family-friendly places, playgrounds and nursing rooms wherever you are."
 )
-POCKETSLIP_LANDING_COPY = (
+POCKETSLIP_LEGACY_LANDING_COPY = (
     "Paper receipts, neatly organized. Scan paper receipts, import PDFs, or optionally connect "
     "Gmail directly on your iPhone (Pocketslip 1.3+) to import emailed receipts — parsed locally "
     "on device with zero YuZa Studio servers. Export CSV or PDF anytime. No Pocketslip account, "
     "no bank link. Free to download; Pro for unlimited scans."
+)
+POCKETSLIP_13_META_DESCRIPTION = (
+    "Paper receipts, neatly organized on your iPhone. Scan paper slips, import PDFs, use "
+    "1-tap Outlook, Hotmail, and Live.com automatic on-device receipt sync, or Share from "
+    "Gmail today and Apple Mail. Zero Yuza Studios servers (Data Not Collected). 5 free "
+    "scans or imports each month."
+)
+POCKETSLIP_13_LANDING_LEAD = (
+    "Paper receipts, neatly organized on your iPhone. Scan paper slips, import PDFs, use "
+    "1-tap Outlook, Hotmail, and Live.com automatic on-device receipt sync, or Share from "
+    "Gmail today and Apple Mail. Track returns, warranties, trips, and item prices, and "
+    "export CSV or PDF anytime with no Pocketslip account and no bank link."
+)
+POCKETSLIP_13_LANDING_EMAIL = (
+    "Connect Outlook, Hotmail, or Live.com in 1 tap (Personal Outlook works out of the box; "
+    "M365 work/school may need IT approval), or Share from Gmail today and Apple Mail with "
+    "zero email passwords. Direct 1-tap Gmail sync planned for a future update."
+)
+POCKETSLIP_13_LANDING_PRICING = (
+    "5 free scans or imports each month plus free CSV and PDF export. Pocketslip Pro is "
+    "US$4.99/mo, US$29.99/yr (with a 7-day free trial), or a US$49.99 Lifetime "
+    "single-account purchase. Subscriptions auto-renew until canceled in Apple Account "
+    "Settings; local pricing shown on the App Store."
+)
+POCKETSLIP_13_LANDING_PRIVACY = (
+    "Receipt parsing runs locally on your iPhone with zero Yuza Studios servers; optional "
+    "Pro iCloud sync uses your private Apple iCloud. For personal records only; not tax, "
+    "legal, or financial advice."
 )
 POCKETSLIP_STORE_BASE = "https://apps.apple.com/app/apple-store/id6820168505?pt=119193405&ct="
 POCKETSLIP_STORE_DEFAULT_CT = "yuzastudios-web"
@@ -370,7 +398,8 @@ APPS = [
         "formerly": "Receiptly",
         "mark": "PS",
         "blurb": "Paper receipts, neatly organized. Scan receipts on your iPhone and export CSV or PDF.",
-        "summary": POCKETSLIP_LANDING_COPY,
+        "summary": POCKETSLIP_13_META_DESCRIPTION,
+        "legacy_summary": POCKETSLIP_LEGACY_LANDING_COPY,
         "privacy": RECEIPTLY_PRIVACY,
         "published": True,
         "described": True,
@@ -864,17 +893,28 @@ def pocketslip_top_banner(app: dict, prefix: str) -> str:
   </aside>"""
 
 
-def pocketslip_landing_article(app: dict, prefix: str) -> str:
+def pocketslip_landing_article(app: dict, prefix: str, *, legacy: bool = False) -> str:
     icon_src = href(prefix, MEDIA[app["slug"]]["icon"])
     badge = STORE["badge"]
     badge_src = href(prefix, badge["src"])
+    if legacy:
+        paragraphs = (
+            f'    <p class="landing-copy">{esc(POCKETSLIP_LEGACY_LANDING_COPY)}</p>\n'
+            f'    <p class="landing-copy" style="margin-top: 1rem;"><strong>On-device privacy:</strong> Receipt parsing runs locally on your iPhone with zero YuZa Studio servers. Read the <a href="privacy/">Pocketslip Privacy Policy</a>.</p>'
+        )
+    else:
+        paragraphs = (
+            f'    <p class="landing-copy">{esc(POCKETSLIP_13_LANDING_LEAD)}</p>\n'
+            f'    <p class="landing-copy" style="margin-top: 0.9rem;"><strong>Email sync &amp; capture:</strong> {esc(POCKETSLIP_13_LANDING_EMAIL)}</p>\n'
+            f'    <p class="landing-copy" style="margin-top: 0.9rem;"><strong>Free &amp; Pro:</strong> {esc(POCKETSLIP_13_LANDING_PRICING)}</p>\n'
+            f'    <p class="landing-copy" style="margin-top: 0.9rem;"><strong>On-device privacy (Data Not Collected):</strong> {esc(POCKETSLIP_13_LANDING_PRIVACY)} Read the <a href="privacy/">Pocketslip Privacy Policy</a>.</p>'
+        )
     return f"""
 <article class="landing-page">
   <header class="landing-hero">
     <img class="landing-icon" src="{esc(icon_src)}" alt="" width="512" height="512" fetchpriority="high" decoding="async">
     <h1>{esc(app["name"])}</h1>
-    <p class="landing-copy">{esc(POCKETSLIP_LANDING_COPY)}</p>
-    <p class="landing-copy" style="margin-top: 1rem;"><strong>On-device privacy:</strong> Receipt parsing runs locally on your iPhone with zero YuZa Studio servers. Read the <a href="privacy/">Pocketslip Privacy Policy</a>.</p>
+{paragraphs}
     <a class="store-badge landing-cta" data-app-store-link="1" data-pocketslip-store="1" href="{esc(POCKETSLIP_STORE_DEFAULT_URL)}"><img src="{esc(badge_src)}" alt="Download on the App Store" width="{int(badge["width"])}" height="{int(badge["height"])}" decoding="async"></a>
   </header>
   <ul class="page-links landing-links">
@@ -1268,6 +1308,12 @@ def build(dest: Path) -> None:
 
         legacy = app.get("legacy_slug")
         if legacy:
+            # Keep /receiptly/ byte-identical while Google OAuth verification is active.
+            legacy_main_article = (
+                pocketslip_landing_article(app, app_prefix, legacy=True)
+                if is_landing
+                else main_article
+            )
             legacy_app_body = "\n".join(
                 [
                     crumbs(
@@ -1276,14 +1322,14 @@ def build(dest: Path) -> None:
                             (app["name"], None),
                         ]
                     ),
-                    main_article,
+                    legacy_main_article,
                 ]
             )
             write(
                 dest / legacy / "index.html",
                 chrome(
                     title=f"{app['name']} · YuZa Studio",
-                    description=app["summary"],
+                    description=app.get("legacy_summary", app["summary"]),
                     canonical_path=f"{app['slug']}/",
                     depth=1,
                     current=app["slug"],
