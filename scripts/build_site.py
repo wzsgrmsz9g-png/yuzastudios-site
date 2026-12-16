@@ -725,6 +725,7 @@ def chrome(
     apple_itunes_app_id: str | None = None,
     top_banner: str = "",
     extra_head: str = "",
+    guide_styles: bool = False,
     brand_name: str = "YuZa Studio",
     lockup_alt: str = "YuZa",
 ) -> str:
@@ -733,6 +734,7 @@ def chrome(
     privacy = href(prefix, "privacy/")
     support = href(prefix, "support/")
     css = href(prefix, "css/site.css")
+    guides_css = f'\n  <link rel="stylesheet" href="{prefix}css/pocketslip.css">' if guide_styles else ""
     script = href(prefix, "js/site.js")
     icon_ico = href(prefix, "favicon.ico")
     icon_16 = href(prefix, "favicon-16.png")
@@ -791,7 +793,7 @@ def chrome(
   <link rel="icon" type="image/png" sizes="48x48" href="{esc(icon_48)}">
   <link rel="icon" type="image/svg+xml" href="{esc(icon_svg)}">
   <link rel="apple-touch-icon" sizes="180x180" href="{esc(apple_icon)}">{robots}
-  <link rel="stylesheet" href="{esc(css)}">
+  <link rel="stylesheet" href="{esc(css)}">{guides_css}
   <script src="{esc(script)}" defer></script>
 </head>
 <body>
@@ -878,7 +880,7 @@ def unpublished_privacy(name: str) -> str:
 """.strip()
 
 
-def pocketslip_top_banner(app: dict, prefix: str) -> str:
+def pocketslip_top_banner(app: dict, prefix: str, url: str = POCKETSLIP_STORE_DEFAULT_URL) -> str:
     icon_src = href(prefix, MEDIA[app["slug"]]["icon"])
     return f"""  <aside class="install-banner" aria-label="Download {esc(app["name"])} on the App Store">
     <div class="wrap install-banner-inner">
@@ -888,7 +890,7 @@ def pocketslip_top_banner(app: dict, prefix: str) -> str:
         <span class="install-banner-title">{esc(app["name"])}</span>
         <span class="install-banner-sub">Free on the App Store</span>
       </div>
-      <a class="install-banner-cta" data-app-store-link="1" data-pocketslip-store="1" href="{esc(POCKETSLIP_STORE_DEFAULT_URL)}">GET</a>
+      <a class="install-banner-cta" data-app-store-link="1" data-pocketslip-store="1" href="{esc(url)}">GET</a>
     </div>
   </aside>"""
 
@@ -909,19 +911,37 @@ def pocketslip_landing_article(app: dict, prefix: str, *, legacy: bool = False) 
             f'    <p class="landing-copy" style="margin-top: 0.9rem;"><strong>Free &amp; Pro:</strong> {esc(POCKETSLIP_13_LANDING_PRICING)}</p>\n'
             f'    <p class="landing-copy" style="margin-top: 0.9rem;"><strong>On-device privacy (Data Not Collected):</strong> {esc(POCKETSLIP_13_LANDING_PRIVACY)} Read the <a href="privacy/">Pocketslip Privacy Policy</a>.</p>'
         )
+    icon = f'    <img class="landing-icon" src="{esc(icon_src)}" alt="" width="512" height="512" fetchpriority="high" decoding="async">'
+    title = f'    <h1>{esc(app["name"])}</h1>'
+    cta = f'    <a class="store-badge landing-cta" data-app-store-link="1" data-pocketslip-store="1" href="{esc(POCKETSLIP_STORE_DEFAULT_URL)}"><img src="{esc(badge_src)}" alt="Download on the App Store" width="{int(badge["width"])}" height="{int(badge["height"])}" decoding="async"></a>'
+    if legacy:
+        content = "\n".join([icon, title, paragraphs, cta])
+        links = ""
+    else:
+        content = f"""
+    <div class="hub-title">
+{icon}
+{title}
+{cta}
+    </div>
+{paragraphs}""".lstrip("\n")
+        links = "\n" + indent(guide_links(), 2)
     return f"""
 <article class="landing-page">
   <header class="landing-hero">
-    <img class="landing-icon" src="{esc(icon_src)}" alt="" width="512" height="512" fetchpriority="high" decoding="async">
-    <h1>{esc(app["name"])}</h1>
-{paragraphs}
-    <a class="store-badge landing-cta" data-app-store-link="1" data-pocketslip-store="1" href="{esc(POCKETSLIP_STORE_DEFAULT_URL)}"><img src="{esc(badge_src)}" alt="Download on the App Store" width="{int(badge["width"])}" height="{int(badge["height"])}" decoding="async"></a>
-  </header>
+{content}
+  </header>{links}
   <ul class="page-links landing-links">
     <li><a href="privacy/">Privacy policy</a></li>
     <li><a href="support/">Support</a></li>
   </ul>
 </article>
+{campaign_script()}
+""".strip()
+
+
+def campaign_script() -> str:
+    return f"""
 <script>
 (function () {{
   var ct = new URLSearchParams(location.search).get("ct");
@@ -940,6 +960,89 @@ def pocketslip_landing_article(app: dict, prefix: str, *, legacy: bool = False) 
 }})();
 </script>
 """.strip()
+
+
+GUIDES = json.loads((ROOT / "data/pocketslip-guides.json").read_text(encoding="utf-8"))
+GUIDE_DATE = "2026-12-16"
+HUB_TITLE = "Pocketslip: Private iPhone Receipt Scanner | Yuza Studios"
+
+
+def guide_links(current: str = "") -> str:
+    prefix = "../" if current else ""
+    links = [
+        f'<a href="{prefix}{slug}/">{esc(guide["label"])}<span aria-hidden="true">→</span></a>'
+        for slug, guide in GUIDES.items() if slug != current
+    ]
+    return '<nav class="guide-links" aria-label="Pocketslip guides">\n' + "\n".join(links) + "\n</nav>"
+
+
+def comparison(rows: list) -> str:
+    headings = rows[0]
+    cells = "".join(f'<th scope="col">{name}</th>' for name in headings)
+    parts = [f'<table><thead><tr>{cells}</tr></thead><tbody>']
+    for label, *values in rows[1:]:
+        parts.append(f'<tr><th scope="row">{label}</th>')
+        for name, value in zip(headings[1:], values):
+            parts.append(f'<td><span aria-hidden="true">{name}</span>{value}</td>')
+        parts.append('</tr>')
+    return "\n".join(parts + ["</tbody></table>"])
+
+
+def guide_section(section: dict) -> str:
+    # Paragraphs, list items, table cells and FAQ answers are local editorial HTML.
+    parts = [f'<section><h2>{esc(section["title"])}</h2>']
+    for block in section.get("blocks", []):
+        if "paragraph" in block:
+            parts.append(f'<p>{block["paragraph"]}</p>')
+        else:
+            tag = block["tag"]
+            parts.append(f'<{tag}>')
+            parts.extend(f"<li>{item}</li>" for item in block["items"])
+            parts.append(f'</{tag}>')
+    if "table" in section:
+        parts.append(comparison(section["table"]))
+    for item in section.get("faq", []):
+        parts.append(f'<details><summary>{esc(item["question"])}</summary><p>{item["answer"]}</p></details>')
+    return "\n".join(parts + ["</section>"])
+
+
+def build_guides(dest: Path, app: dict, app_id: str) -> None:
+    prefix = prefix_for(2)
+    icon = href(prefix, MEDIA[app["slug"]]["icon"])
+    for slug, guide in GUIDES.items():
+        url = guide["schema"]["@graph"][0]["installUrl"]
+        schema = json.dumps(guide["schema"], ensure_ascii=False, indent=2).replace("<", "\\u003c")
+        sections = "\n".join(guide_section(section) for section in guide["sections"])
+        body = f"""
+{crumbs([("Home", prefix), ("Pocketslip", "../"), (guide["label"], None)])}
+<article class="guide">
+  <header class="guide-hero">
+    <div>
+      <h1>{esc(guide["heading"])}</h1>
+      <p>{esc(guide["lead"])}</p>
+    </div>
+    <div class="guide-download">
+      <img src="{esc(icon)}" alt="" width="512" height="512" fetchpriority="high">
+      <a class="guide-cta" href="{esc(url)}" data-app-store-link="1" data-pocketslip-store="1">{esc(guide["cta"])}</a>
+      <p>{esc(guide["note"])}</p>
+    </div>
+  </header>
+{sections}
+{guide_links(slug)}
+  <ul class="page-links landing-links">
+    <li><a href="../privacy/">Privacy policy</a></li>
+    <li><a href="../support/">Support</a></li>
+  </ul>
+</article>
+{campaign_script()}"""
+        write(dest / "pocketslip" / slug / "index.html", chrome(
+            title=guide["title"], description=guide["description"],
+            canonical_path=f"pocketslip/{slug}/", depth=2, current="pocketslip",
+            body=indent(body.strip(), 6), apple_itunes_app_id=app_id,
+            top_banner=pocketslip_top_banner(app, prefix, url),
+            extra_head=f'\n  <script type="application/ld+json">{schema}</script>',
+            guide_styles=True, brand_name="Yuza Studios", lockup_alt="Yuza Studios",
+        ))
 
 
 def app_article(app: dict, prefix: str) -> str:
@@ -1144,6 +1247,7 @@ def page_paths() -> list[str]:
             paths.append(f"{legacy}/")
             paths.append(f"{legacy}/privacy/")
             paths.append(f"{legacy}/support/")
+    paths.extend(f"pocketslip/{slug}/" for slug in GUIDES)
     return paths
 
 
@@ -1227,7 +1331,8 @@ def build(dest: Path) -> None:
         write(
             dest / app["slug"] / "index.html",
             chrome(
-                title=f"{app['name']} · {brand_name}",
+                title=HUB_TITLE if is_landing else f"{app['name']} · {brand_name}",
+                guide_styles=is_landing,
                 description=app["summary"],
                 canonical_path=f"{app['slug']}/",
                 depth=1,
@@ -1235,10 +1340,13 @@ def build(dest: Path) -> None:
                 body=indent(app_body, 6),
                 apple_itunes_app_id=banner_app_id,
                 top_banner=banner_html,
-                brand_name=brand_name,
-                lockup_alt=lockup_alt,
+                brand_name="Yuza Studios" if is_landing else brand_name,
+                lockup_alt="Yuza Studios" if is_landing else lockup_alt,
             ),
         )
+
+        if is_landing:
+            build_guides(dest, app, banner_app_id)
 
         policy = app["privacy"] if app["published"] else unpublished_privacy(app["name"])
         privacy_depth_prefix = prefix_for(2)
@@ -1389,8 +1497,10 @@ def build(dest: Path) -> None:
         ),
     )
 
+    dates = {f"pocketslip/{slug}/": GUIDE_DATE for slug in GUIDES}
+    dates["pocketslip/"] = GUIDE_DATE
     locs = "\n".join(
-        [f"  <url><loc>https://{HOST}/{path}</loc><lastmod>{SITEMAP_DATE}</lastmod></url>" for path in page_paths()]
+        [f"  <url><loc>https://{HOST}/{path}</loc><lastmod>{dates.get(path, SITEMAP_DATE)}</lastmod></url>" for path in page_paths()]
         + [f"  <url><loc>https://{HOST}/{path}</loc></url>" for path in EXTRA_SITEMAP_PATHS]
     )
     write(

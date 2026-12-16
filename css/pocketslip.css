@@ -1,0 +1,121 @@
+/* Loaded only on the Pocketslip hub and its three guides. */
+main { padding-top: 1rem; }
+.crumbs { margin-bottom: 1rem; }
+.landing-copy a, .guide section a, .guide-links a { color: var(--accent); text-underline-offset: .18em; }
+.guide-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .8rem;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+.guide-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .9rem 1.25rem;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 1rem;
+  text-decoration: none;
+}
+.guide-links span { font-size: 1.4rem; }
+.guide-links a:hover { border-color: var(--accent); }
+.guide-hero {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 4rem);
+  padding: clamp(1.25rem, 4vw, 4rem);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: linear-gradient(120deg, var(--surface) 30%, #172942);
+  box-shadow: var(--shadow);
+}
+.guide h1, .guide h2 {
+  font-family: var(--serif);
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  margin: 0;
+}
+.guide h1 { font-size: clamp(2.1rem, 4.1vw, 3.7rem); }
+.guide h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin: 0 auto 1.25rem; }
+.guide-hero p { color: var(--muted); line-height: 1.48; margin: 1rem 0 0; }
+.guide-download { text-align: center; }
+.guide-download img { display: block; width: 6rem; border-radius: 22%; margin: 0 auto 1.4rem; }
+.guide-cta {
+  display: block;
+  padding: .9rem 1.1rem;
+  color: var(--bg);
+  background: var(--accent);
+  border-radius: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-wrap: balance;
+  line-height: 1.35;
+}
+.guide-cta:hover { background: #ffd476; }
+.guide-download p { font-size: .95rem; margin: .85rem auto 0; text-wrap: pretty; }
+.guide section { padding: clamp(2rem, 4vw, 3.75rem) 0; }
+.guide section + section { border-top: 1px solid var(--line); }
+.guide section > :not(table) { max-width: 48rem; margin-inline: auto; }
+.guide section > :last-child { margin-bottom: 0; }
+.guide section :is(ul, ol) { padding-inline-start: 1.4rem; }
+.guide section li + li { margin-top: .85rem; }
+.guide li::marker, .guide summary::marker { color: var(--accent); }
+.guide em { color: var(--muted); font-style: normal; }
+.guide details { border-bottom: 1px solid var(--line); }
+.guide summary { padding-block: 1rem; cursor: pointer; font-weight: 700; }
+.guide details p { margin-top: 0; color: var(--muted); }
+.guide table { border-collapse: collapse; width: 100%; text-align: left; }
+.guide th, .guide td { padding: 1rem; vertical-align: top; border: 1px solid var(--line); }
+.guide th { background: var(--surface); }
+.guide tr > :nth-child(2) { background: #182c43; }
+.guide td span { display: none; }
+.hub-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  grid-column: 1 / -1;
+}
+.hub-title .landing-icon { margin: 0; width: 4rem; height: 4rem; }
+.hub-title h1 { margin: .25rem 0 0; }
+.hub-title .landing-cta { margin: 0; }
+@media (min-width: 56rem) {
+  .guide-hero { grid-template-columns: 1.7fr 1fr; }
+  .guide-hero > div:first-child p { font-size: 1.25rem; }
+  .landing-hero {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.4rem 2rem;
+  }
+  .hub-title .landing-cta { margin-left: auto; }
+  .landing-copy:first-of-type { grid-column: 1 / -1; max-width: none; text-align: left; }
+  .landing-copy + .landing-copy { text-align: left; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+  .landing-copy strong { display: block; margin-bottom: .4rem; color: var(--accent); }
+}
+@media (max-width: 55.999rem) {
+  .hub-title { margin-bottom: 1.25rem; }
+  .guide-hero { text-align: center; }
+  .guide-download img { display: none; }
+  .guide-download { max-width: 26rem; margin: auto; }
+  .guide table, .guide tbody, .guide tr, .guide th, .guide td { display: block; }
+  .guide thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .guide tr + tr { margin-top: 1.5rem; }
+  .guide tr > * + * { border-top: 0; }
+  .guide td span { display: block; font-weight: 700; color: var(--muted); }
+  .guide td:first-of-type span { color: var(--accent); }
+  .landing-copy + .landing-copy { text-align: left; }
+}
+@media (max-width: 30rem) {
+  main { padding-top: .35rem; }
+  .crumbs { margin-bottom: .4rem; font-size: .875rem; gap: .25rem; }
+  .crumbs li { gap: .25rem; }
+}

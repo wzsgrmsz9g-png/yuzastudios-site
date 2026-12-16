@@ -15,6 +15,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ERRORS: list[str] = []
+GUIDE_CAMPAIGNS = {
+    "pocketslip/private-receipt-scanner/index.html": "seo-private-scanner",
+    "pocketslip/holiday-return-tracker/index.html": "seo-return-tracker",
+    "pocketslip/tax-receipt-csv-export/index.html": "seo-tax-csv-export",
+}
 
 
 def fail(message: str) -> None:
@@ -58,6 +63,8 @@ class PageParser(HTMLParser):
         self.lang = False
         self.script_srcs: list[str | None] = []
         self.inline_scripts: list[str] = []
+        self.schemas: list[str] = []
+        self._is_schema = False
         self._in_inline_script = False
         self._script_buf: list[str] = []
         self.iframes = 0
@@ -78,6 +85,7 @@ class PageParser(HTMLParser):
             src = data.get("src")
             self.script_srcs.append(src)
             if src is None:
+                self._is_schema = data.get("type") == "application/ld+json"
                 self._in_inline_script = True
                 self._script_buf = []
         if tag == "iframe":
@@ -96,7 +104,8 @@ class PageParser(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "script" and self._in_inline_script:
-            self.inline_scripts.append("".join(self._script_buf))
+            scripts = self.schemas if self._is_schema else self.inline_scripts
+            scripts.append("".join(self._script_buf))
             self._in_inline_script = False
             self._script_buf = []
 
@@ -218,6 +227,7 @@ def check_pages() -> list[Path]:
         ROOT / "sitemap.xml",
         ROOT / ".github" / "workflows" / "pages.yml",
     ]
+    expected.extend(ROOT / rel for rel in GUIDE_CAMPAIGNS)
     for slug in slugs:
         expected.append(ROOT / slug / "index.html")
         expected.append(ROOT / slug / "privacy" / "index.html")
@@ -267,7 +277,11 @@ def check_html(pages: list[Path]) -> None:
         if parser.iframes:
             fail(f"{rel} has an iframe")
         ext_scripts = [s for s in parser.script_srcs if s is not None]
-        inline_count = len(parser.script_srcs) - len(ext_scripts)
+        inline_count = len(parser.inline_scripts)
+        if rel in GUIDE_CAMPAIGNS:
+            check_guide(rel, text, parser)
+        elif parser.schemas:
+            fail(f"{rel} unexpected inline JSON-LD")
         if len(ext_scripts) != 1 or not ext_scripts[0].endswith("js/site.js"):
             fail(f"{rel} must load only js/site.js, found {parser.script_srcs}")
         elif ext_scripts[0].startswith(("http://", "https://", "//")):
@@ -276,7 +290,7 @@ def check_html(pages: list[Path]) -> None:
             script_target = resolve_href(page, ext_scripts[0], ROOT)
             if script_target is None or not script_target.exists():
                 fail(f"{rel} missing local script {ext_scripts[0]}")
-        if rel in ("pocketslip/index.html", "receiptly/index.html"):
+        if rel in GUIDE_CAMPAIGNS or rel in ("pocketslip/index.html", "receiptly/index.html"):
             if inline_count != 1 or len(parser.inline_scripts) != 1:
                 fail(f"{rel} must have exactly one inline ct/banner script, found {inline_count}")
             else:
@@ -728,7 +742,46 @@ def check_positioning() -> None:
     check_pocketslip()
 
 
+def check_guide(rel: str, text: str, parser: PageParser) -> None:
+    canonical = "https://yuzastudios.com/" + rel[:-len("index.html")]
+    store = f"https://apps.apple.com/app/apple-store/id6820168505?pt=119193405&ct={GUIDE_CAMPAIGNS[rel]}&mt=8"
+    if f'<link rel="canonical" href="{canonical}">' not in text or parser.hrefs.count(store) != 2:
+        fail(f"{rel} wrong canonical or campaign links")
+    if len(parser.schemas) != 1:
+        fail(f"{rel} expected one JSON-LD block")
+    else:
+        try:
+            schema = json.loads(parser.schemas[0])
+            app, faq = schema["@graph"]
+            if (schema["@context"] != "https://schema.org" or app["@type"] != "MobileApplication"
+                    or app["url"] != canonical or app["installUrl"] != store
+                    or app["image"] != "https://yuzastudios.com/assets/apps/icons/receiptly.webp"
+                    or faq["@type"] != "FAQPage" or not faq["mainEntity"]):
+                fail(f"{rel} invalid app or FAQ metadata")
+        except (ValueError, KeyError, TypeError) as exc:
+            fail(f"{rel} malformed JSON-LD: {exc}")
+    if "holiday-return" in rel:
+        caveat = ("work or school Microsoft 365 accounts may require IT admin approval; "
+                  "direct 1-tap Gmail inbox sync is planned for a future update.")
+        notice = ("Subscriptions auto-renew until canceled in Apple Account Settings at least 24 hours "
+                  "before the current period or trial ends. Pocketslip is a personal records tool; "
+                  "it does not guarantee store refunds or provide tax, legal, or financial advice.")
+        if text.count(caveat) != 2 or notice not in text:
+            fail(f"{rel} required disclosures missing")
+    if "tax-receipt" in rel and ("Tax-Ready" in text or
+            "<h1>Scan iPhone Receipts to Clean CSV and PDF Files for Tax Prep</h1>" not in text):
+        fail(f"{rel} must use the approved tax prep heading")
+
+
 def check_pocketslip() -> None:
+    hub = (ROOT / "pocketslip/index.html").read_text(encoding="utf-8")
+    if "<title>Pocketslip: Private iPhone Receipt Scanner | Yuza Studios</title>" not in hub:
+        fail("Pocketslip hub title changed")
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    for rel in GUIDE_CAMPAIGNS:
+        path = rel[:-len("index.html")]
+        if f'href="{path.split("/")[1]}/"' not in hub or sitemap.count(f"<loc>https://yuzastudios.com/{path}</loc>") != 1:
+            fail(f"{path} missing hub link or incorrect sitemap entry")
     if (ROOT / "assets" / "apps" / "receiptly").exists():
         fail("old store posters directory assets/apps/receiptly must not exist")
     icon_path = ROOT / "assets" / "apps" / "icons" / "receiptly.webp"
@@ -738,6 +791,7 @@ def check_pocketslip() -> None:
         fail(f"Pocketslip icon sha256 changed: {actual_sha} != {expected_sha}")
     banned_terms = ("Costco", "Tim Hortons", "Amazon.ca", "Canadian Tire", "Home Depot")
     gmail_allowed_pages = {
+        *GUIDE_CAMPAIGNS,
         "pocketslip/index.html",
         "receiptly/index.html",
         "pocketslip/privacy/index.html",
@@ -753,7 +807,7 @@ def check_pocketslip() -> None:
             fail(f"{rel} contains disallowed Gmail mention outside Pocketslip landing/privacy")
         if 'href="../receiptly/"' in text or 'href="../../receiptly/"' in text or 'href="/receiptly/"' in text or 'href="receiptly/"' in text:
             fail(f"{rel} still links nav/footer/card to receiptly/ instead of pocketslip/")
-        if rel in ("pocketslip/index.html", "receiptly/index.html"):
+        if rel in GUIDE_CAMPAIGNS or rel in ("pocketslip/index.html", "receiptly/index.html"):
             if '<meta name="apple-itunes-app" content="app-id=6820168505">' not in text:
                 fail(f"{rel} missing Safari Smart App Banner meta tag")
             for bit in (
@@ -765,7 +819,8 @@ def check_pocketslip() -> None:
                 if bit not in text:
                     fail(f"{rel} missing mobile install banner markup: {bit}")
             default_href = html.escape(
-                "https://apps.apple.com/app/apple-store/id6820168505?pt=119193405&ct=yuzastudios-web&mt=8",
+                "https://apps.apple.com/app/apple-store/id6820168505?pt=119193405&ct="
+                + GUIDE_CAMPAIGNS.get(rel, "yuzastudios-web") + "&mt=8",
                 quote=True,
             )
             if text.count('data-app-store-link="1"') < 2:

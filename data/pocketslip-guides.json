@@ -1,0 +1,460 @@
+{
+  "private-receipt-scanner": {
+    "label": "Private receipt scanner",
+    "title": "Private iPhone Receipt Scanner (No Account) | Yuza Studios",
+    "description": "Scan paper and Outlook receipts on your iPhone with zero account, zero bank login, and optional one-time Lifetime Pro. Data Not Collected. Free to start.",
+    "heading": "The Private iPhone Receipt Scanner With No Account and No Bank Login",
+    "lead": "Pocketslip reads paper slips, PDFs, and Outlook email receipts directly on your iPhone using Apple Vision text recognition. Zero Yuza Studios servers store your purchases, and you can choose a one-time Lifetime purchase instead of another monthly subscription.",
+    "cta": "Download Pocketslip Free on the App Store",
+    "note": "Free on iPhone (5 scans or imports per month + free CSV & PDF export). Optional Pro monthly, yearly, or one-time Lifetime. Data Not Collected.",
+    "sections": [
+      {
+        "title": "Why Many Receipt Apps Require an Account (and How Pocketslip Works Differently)",
+        "blocks": [
+          {
+            "paragraph": "Many receipt and expense apps are built around cloud accounting workflows for teams. They upload every receipt photo to remote servers, require an account before you scan a single slip, and charge recurring monthly fees to cover cloud processing."
+          },
+          {
+            "paragraph": "Pocketslip is built for individuals, households, and solo workers who want their receipts organized on their own iPhone:"
+          },
+          {
+            "tag": "ul",
+            "items": [
+              "<strong>Deterministic on-device Apple Vision OCR:</strong> Text recognition runs locally on your iPhone with zero cloud LLM processing inside the app.",
+              "<strong>Local SwiftData storage:</strong> Your receipts, photos, line items, and notes stay on your device. Zero Yuza Studios servers ever see your receipts.",
+              "<strong>Direct on-device Outlook sync:</strong> Connect a personal Outlook.com, Hotmail, or Live.com inbox in one tap (using PKCE and iOS Keychain) for read-only receipt capture directly on your phone. <em>(Work or school Microsoft 365 accounts may require IT admin approval.)</em>",
+              "<strong>Share from Gmail and Apple Mail today:</strong> Forward or share PDFs and email receipts from Gmail, Apple Mail, Yahoo, or Fastmail without handing over email passwords. <em>(Direct 1-tap Gmail inbox sync is planned for a future update.)</em>",
+              "<strong>Optional private Apple iCloud Sync (Pro):</strong> If you want receipts across your Apple devices, Pro syncs through your private Apple iCloud container. Email tokens and raw emails never sync to iCloud."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Factual Architecture Comparison — Pocketslip vs. Cloud & Team Expense Platforms",
+        "blocks": [
+          {
+            "paragraph": "<em>Note: Cloud platforms such as Expensify, Dext, and Shoeboxed are designed for team expense reporting, employer reimbursements, and accounting-firm integrations. This table compares how a local-first iPhone utility differs in everyday personal use (public product architecture as of December 2026; check each provider's current site for latest terms).</em>"
+          }
+        ],
+        "table": [
+          [
+            "Feature / Architecture",
+            "Pocketslip 1.3 (iPhone)",
+            "Typical Cloud / Team Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed)</em>",
+            "Apple Notes / Photos Alone"
+          ],
+          [
+            "<strong>Account required to scan</strong>",
+            "None (start scanning immediately)",
+            "Account required",
+            "Apple Account (device)"
+          ],
+          [
+            "<strong>Bank or credit card login</strong>",
+            "Never requested",
+            "Commonly offered for auto-feeds",
+            "None"
+          ],
+          [
+            "<strong>Where OCR runs</strong>",
+            "On-device Apple Vision OCR (zero Yuza servers)",
+            "External cloud servers",
+            "On-device Live Text (manual copy)"
+          ],
+          [
+            "<strong>App Store Privacy Label</strong>",
+            "Data Not Collected",
+            "Varies by provider (typically collects account/usage data)",
+            "Built-in Apple app"
+          ],
+          [
+            "<strong>Structured vendor, tax &amp; CSV export</strong>",
+            "Included free (date-range CSV, line-items CSV, summary PDF)",
+            "Included (often tied to paid plan)",
+            "Manual entry into a spreadsheet"
+          ],
+          [
+            "<strong>Return &amp; warranty deadline reminders</strong>",
+            "Included (3-day &amp; 1-day local alerts + Counter Pass)",
+            "Rarely built for retail return windows",
+            "Manual calendar reminders"
+          ],
+          [
+            "<strong>One-time Lifetime purchase option</strong>",
+            "Yes (US$49.99 / CA$69.99, single account)",
+            "Typically recurring monthly/annual subscriptions",
+            "Free built-in"
+          ]
+        ]
+      },
+      {
+        "title": "Straightforward Pricing (Free Core + Optional Pro or Lifetime)",
+        "blocks": [
+          {
+            "paragraph": "Start free with <strong>5 scans or imports every month</strong>, free date-range CSV and summary PDF export, 2 active return reminders, 1 active trip, 1 category budget, 4 starter Ask prompts, offline currency conversion, and local file backup/restore."
+          },
+          {
+            "paragraph": "Upgrade to optional <strong>Pocketslip Pro</strong> only if you need unlimited scans, unlimited trips, budgets, and return reminders, custom Ask prompts, Accountant Pack (ZIP) bundles, or private iCloud Sync:"
+          },
+          {
+            "tag": "ul",
+            "items": [
+              "<strong>Pro Monthly:</strong> US$4.99/month (CA$6.99)",
+              "<strong>Pro Yearly:</strong> US$29.99/year (CA$39.99) with a <strong>7-day free trial</strong> for new subscribers",
+              "<strong>Pro Lifetime:</strong> US$49.99 (CA$69.99) one-time purchase, single account, Family Sharing not included"
+            ]
+          },
+          {
+            "paragraph": "<em>Subscriptions auto-renew until canceled in Apple Account Settings at least 24 hours before the current period or free trial ends. Local pricing is shown on the App Store before you confirm. Pocketslip is a personal records organization tool and does not provide tax, legal, or financial advice. Read the <a href=\"../privacy/\">Pocketslip Privacy Policy</a>.</em>"
+          }
+        ]
+      },
+      {
+        "title": "Frequently Asked Questions",
+        "faq": [
+          {
+            "question": "Does Pocketslip upload my receipts to Yuza Studios servers?",
+            "answer": "No. Receipt text recognition runs deterministically on your iPhone using Apple Vision, and records save locally in SwiftData. Pocketslip's App Store privacy label is Data Not Collected, and Yuza Studios operates zero receipt servers. Optional Pro iCloud Sync uses your own private Apple iCloud storage."
+          },
+          {
+            "question": "Can I use Pocketslip without paying a monthly subscription?",
+            "answer": "Yes. Every download includes 5 free scans or imports per month plus free CSV and summary PDF export. If you want unlimited scans without a recurring bill, Pocketslip Pro Lifetime is a one-time US$49.99 (CA$69.99) purchase for a single Apple Account."
+          },
+          {
+            "question": "Does Pocketslip work with Outlook, Gmail, and Apple Mail?",
+            "answer": "Yes. Personal Outlook.com, Hotmail, and Live.com accounts sync directly on your iPhone in one tap (work or school Microsoft 365 accounts may need IT approval). For Gmail, Apple Mail, and other inboxes, you can share receipts or PDFs directly into Pocketslip today with zero email passwords. Direct 1-tap Gmail inbox sync is planned for a future update."
+          },
+          {
+            "question": "Is Pocketslip meant to replace corporate expense software like Expensify or QuickBooks?",
+            "answer": "No. If your employer requires corporate reimbursement workflows or direct accounting-ledger integrations, a team platform is built for that job. Pocketslip is built for personal records, household purchases, returns, warranties, and solo CSV/PDF tax preparation."
+          }
+        ]
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MobileApplication",
+          "name": "Pocketslip: Receipt Keeper",
+          "operatingSystem": "iOS",
+          "applicationCategory": "FinanceApplication",
+          "description": "Private on-device iPhone receipt scanner with no account, no bank login, Outlook email sync, return reminders, and free CSV/PDF export.",
+          "url": "https://yuzastudios.com/pocketslip/private-receipt-scanner/",
+          "installUrl": "https://apps.apple.com/app/apple-store/id6820168505?pt=119193405&ct=seo-private-scanner&mt=8",
+          "image": "https://yuzastudios.com/assets/apps/icons/receiptly.webp",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Yuza Studios",
+            "url": "https://yuzastudios.com/"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does Pocketslip upload my receipts to Yuza Studios servers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Receipt text recognition runs on your iPhone using Apple Vision and records save locally in SwiftData. Pocketslip declares Data Not Collected and uses zero Yuza Studios servers. Optional Pro iCloud Sync uses your private Apple iCloud."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use Pocketslip without paying a monthly subscription?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Pocketslip includes 5 free scans or imports each month plus free CSV and summary PDF export. Optional Pocketslip Pro is available as US$4.99/month, US$29.99/year with a 7-day free trial, or a US$49.99 one-time Lifetime purchase."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Pocketslip work with Outlook, Gmail, and Apple Mail?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Personal Outlook.com, Hotmail, and Live.com accounts sync directly on your iPhone in one tap (work or school Microsoft 365 may need IT approval). You can share receipts from Gmail, Apple Mail, and other inboxes today with zero email passwords."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "holiday-return-tracker": {
+    "label": "Holiday return tracker",
+    "title": "iPhone Holiday Return & Warranty Tracker | Pocketslip",
+    "description": "Never miss a holiday gift return or 1-year warranty window. Scan receipts on iPhone, get 3-day and 1-day alerts, and pull up Counter Pass at the till.",
+    "heading": "Track Every Holiday Gift Return and Warranty Deadline on Your iPhone",
+    "lead": "Scan crumpled paper receipts, rescue forgotten receipt photos from your Camera Roll, or sync Outlook order confirmations on device. Pocketslip sets 3-day and 1-day local reminders and opens a bright Counter Pass view when you reach the customer service desk.",
+    "cta": "Track Your Returns Free on iPhone",
+    "note": "Free to download (5 scans/imports per month + 2 active return reminders). Optional Pro for unlimited reminders. Data Not Collected.",
+    "sections": [
+      {
+        "title": "Where Holiday Return Money Disappears",
+        "blocks": [
+          {
+            "paragraph": "A $64 jacket that fits wrong. Headphones with a 14-day electronics exchange window. A gift receipt crumpled in a coat pocket until three days after the cutoff. By the time January wraps up, faded thermal ink and buried inbox confirmations turn simple store returns into sunk costs."
+          }
+        ]
+      },
+      {
+        "title": "Built for the Return Counter (and 1-Year Warranties)",
+        "blocks": [
+          {
+            "tag": "ul",
+            "items": [
+              "<strong>Return, exchange, store-credit &amp; 1-year warranty tracking:</strong> Record the deadline printed on your receipt or add custom dates for extended holiday policies. <em>(Estimated policy hints are personal-record helpers; always verify final return or warranty rules on your receipt or with the store.)</em>",
+              "<strong>3-day and 1-day local reminders:</strong> Get a quiet local notification on your iPhone before a return or exchange window closes, stored locally with zero cloud account.",
+              "<strong>Counter Pass till view:</strong> Open a high-clarity receipt and purchase view at the checkout counter so you are never zooming through blurry Camera Roll screenshots while holding up the line.",
+              "<strong>Receipt X-Ray &amp; 10-photo stitching:</strong> Capture long holiday shopping slips by stitching up to 10 photos into a single searchable receipt record.",
+              "<strong>Camera Roll Receipt Rescue:</strong> Sweep your iPhone photo library on device to find unlogged receipt photos you snapped in December and file them in seconds with a quick swipe deck.",
+              "<strong>Share .pocketslip gift receipts with hidden prices:</strong> Send a clean Quick Look receipt file to a gift recipient with optional hidden prices so they have proof of purchase for exchanges."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "How It Works in 3 Steps",
+        "blocks": [
+          {
+            "tag": "ol",
+            "items": [
+              "<strong>Capture paper or digital receipts:</strong> Scan a paper slip with Receipt X-Ray, rescue photos from your Camera Roll, sync personal Outlook/Hotmail/Live.com order emails on device, or Share a receipt from Gmail or Apple Mail. <em>(work or school Microsoft 365 accounts may require IT admin approval; direct 1-tap Gmail inbox sync is planned for a future update.)</em>",
+              "<strong>Confirm the return or warranty date:</strong> Check the store's printed return, exchange, store-credit, or warranty deadline and toggle your local reminder.",
+              "<strong>Show Counter Pass at the till:</strong> Tap the item in the Returns tab when you walk into the store and pull up the clean receipt record immediately."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Free Tier & Optional Pro Pricing",
+        "blocks": [
+          {
+            "paragraph": "Pocketslip is free to download with <strong>5 scans or imports per month</strong>, <strong>2 active return reminders</strong>, free CSV and summary PDF export, 1 active trip, 1 category budget, and 4 starter Ask prompts."
+          },
+          {
+            "paragraph": "If you are tracking a full holiday haul or year-round electronics warranties, optional <strong>Pocketslip Pro</strong> unlocks unlimited scans, unlimited return and warranty reminders, unlimited trips and budgets, custom Ask prompts, Accountant Pack (ZIP), and private Apple iCloud Sync: US$4.99/month (CA$6.99), US$29.99/year (CA$39.99 with a 7-day free trial), or <strong>US$49.99 (CA$69.99) Lifetime</strong> one-time purchase (single account, Family Sharing OFF). <em>Subscriptions auto-renew until canceled in Apple Account Settings at least 24 hours before the current period or trial ends. Pocketslip is a personal records tool; it does not guarantee store refunds or provide tax, legal, or financial advice. Read our <a href=\"../privacy/\">Privacy Policy</a>.</em>"
+          }
+        ]
+      },
+      {
+        "title": "Frequently Asked Questions",
+        "faq": [
+          {
+            "question": "Does Pocketslip guarantee a store will accept my digital receipt or return date?",
+            "answer": "No. Store return and warranty policies vary by retailer and item category. Estimated policy hints inside Pocketslip are personal-record helpers; always confirm the exact deadline and paper-receipt rules printed on your receipt or posted by the store."
+          },
+          {
+            "question": "Can I track both paper gift receipts and online email orders?",
+            "answer": "Yes. Scan paper slips with the built-in camera scanner, import PDFs from Files, sync personal Outlook.com, Hotmail, or Live.com inbox receipts directly on your iPhone, or use the iOS Share sheet from Gmail and Apple Mail. <em>(work or school Microsoft 365 accounts may require IT admin approval; direct 1-tap Gmail inbox sync is planned for a future update.)</em>"
+          },
+          {
+            "question": "Can I share a receipt with a family member without showing what I paid?",
+            "answer": "Yes. Pocketslip lets you export a .pocketslip Quick Look receipt file with an option to hide gift prices."
+          },
+          {
+            "question": "Do I need to create an account or link my credit card?",
+            "answer": "No. Pocketslip requires no account and no bank linking, runs text recognition on your iPhone, and declares Data Not Collected on the App Store."
+          }
+        ]
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MobileApplication",
+          "name": "Pocketslip: Receipt Keeper",
+          "operatingSystem": "iOS",
+          "applicationCategory": "FinanceApplication",
+          "description": "Track holiday gift returns, exchange deadlines, and 1-year warranties on iPhone with 3-day and 1-day local alerts, Counter Pass view, and on-device privacy.",
+          "url": "https://yuzastudios.com/pocketslip/holiday-return-tracker/",
+          "installUrl": "https://apps.apple.com/app/apple-store/id6820168505?pt=119193405&ct=seo-return-tracker&mt=8",
+          "image": "https://yuzastudios.com/assets/apps/icons/receiptly.webp",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Yuza Studios",
+            "url": "https://yuzastudios.com/"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does Pocketslip guarantee a store will accept my return date?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Return and warranty rules vary by store. Estimated hints in Pocketslip are helpers for your personal records; always verify deadlines on your receipt or directly with the retailer."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do return reminders work in Pocketslip?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pocketslip sends local 3-day and 1-day notifications on your iPhone before your saved return, exchange, store-credit, or warranty deadline passes, with no cloud account required."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I share a gift receipt without revealing the price?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. You can share a .pocketslip Quick Look receipt file with optional hidden gift prices."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "tax-receipt-csv-export": {
+    "label": "Tax receipt exports",
+    "title": "Scan Receipts to CSV & PDF for Tax Prep | Pocketslip iOS",
+    "description": "Scan paper slips and Outlook email receipts on iPhone, then export clean date-range CSV and summary PDF files with tax totals free. No bank login needed.",
+    "heading": "Scan iPhone Receipts to Clean CSV and PDF Files for Tax Prep",
+    "lead": "Capture paper slips, pull receipts from your Outlook inbox on device, or share PDFs from Gmail and Apple Mail. Export date-range CSVs, line-item CSVs, and summary PDFs with tax totals by type straight from your iPhone, even on the free plan.",
+    "cta": "Get Pocketslip Free on the App Store",
+    "note": "Free CSV and summary PDF export included (5 free scans/imports per month). Optional Pro adds Accountant Pack (ZIP) and unlimited scans.",
+    "sections": [
+      {
+        "title": "Export Your Own Records Without a Paywall Trap",
+        "blocks": [
+          {
+            "paragraph": "Many receipt apps let you scan slips all year, then put CSV and PDF export behind a recurring monthly plan right when tax season arrives. Pocketslip keeps core exporting open on the free plan so your records stay portable:"
+          },
+          {
+            "tag": "ul",
+            "items": [
+              "<strong>Date-range CSV export (Free):</strong> Pick any quarter or calendar year and export merchant, date, category, subtotal, tax, and total into Excel, Apple Numbers, or Google Sheets.",
+              "<strong>Line-items CSV export (Free):</strong> Export individual purchased items when you need detailed expense records or price comparisons.",
+              "<strong>Summary PDF with tax totals by type (Free):</strong> Generate a clean PDF summary showing tax amounts printed on your receipts grouped by type (GST, HST, PST, QST, or sales tax).",
+              "<strong>Offline currency conversion (Free):</strong> Convert foreign-currency travel receipts locally into your home currency for cleaner trip summaries.",
+              "<strong>Accountant Pack ZIP (Optional Pro):</strong> Bundle your CSV spreadsheet, summary PDF, and receipt images into one organized ZIP archive ready to hand to your bookkeeper or keep for personal records."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Pull Paper, Photos, and Email Receipts Into One Folder",
+        "blocks": [
+          {
+            "tag": "ul",
+            "items": [
+              "<strong>Paper slips &amp; long receipts:</strong> Scan with the built-in document scanner or live Receipt X-Ray, and stitch up to 10 photos of a long supply receipt into one entry.",
+              "<strong>Direct on-device Outlook, Hotmail &amp; Live.com sync:</strong> Connect a personal Outlook account in one tap (PKCE + Keychain) so digital receipts capture locally with an on-device spam shield and zero Yuza Studios servers. <em>(Work or school Microsoft 365 accounts may need IT admin approval.)</em>",
+              "<strong>Share from Gmail, Apple Mail &amp; Files:</strong> Use the pre-filled 30-day Gmail search, 2-tap Share or optional Auto-Save Shortcut in Apple Mail, or import saved PDFs from Files with zero email passwords. <em>(Direct 1-tap Gmail sync is planned for a future update.)</em>",
+              "<strong>Smart On-Device Trips:</strong> Group business or personal travel receipts automatically using dates, merchants, and categories, with zero GPS or location tracking.",
+              "<strong>Local backup and restore:</strong> Save a complete backup archive of your receipts and photos to a file you control anytime."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Free Plan, Optional Pro & One-Time Lifetime Option",
+        "blocks": [
+          {
+            "tag": "ul",
+            "items": [
+              "<strong>Free:</strong> 5 scans or imports per month, free date-range CSV, line-items CSV, and summary PDF export with tax totals by type, offline currency conversion, local backup/restore, 1 active trip, 1 category budget, 2 active return reminders, and 4 starter Ask prompts.",
+              "<strong>Optional Pocketslip Pro:</strong> Unlimited scans/imports, Accountant Pack (ZIP) export, unlimited trips, budgets, and return reminders, custom Ask prompts, and optional private Apple iCloud Sync.",
+              "<strong>US$4.99/month</strong> (CA$6.99)",
+              "<strong>US$29.99/year</strong> (CA$39.99, 7-day free trial for new subscribers)",
+              "<strong>US$49.99 (CA$69.99) Lifetime:</strong> one-time purchase, single Apple Account, Family Sharing OFF"
+            ]
+          },
+          {
+            "paragraph": "<em>Subscriptions auto-renew until canceled in Apple Account Settings at least 24 hours before the current period or trial ends. Local currency and final pricing appear on the App Store before you confirm. <strong>Personal records notice:</strong> Pocketslip is an organization tool for your personal records. It does not provide tax, legal, accounting, or financial advice. Consult a qualified tax professional for filing rules in your jurisdiction. Read our <a href=\"../privacy/\">Privacy Policy</a>.</em>"
+          }
+        ]
+      },
+      {
+        "title": "Frequently Asked Questions",
+        "faq": [
+          {
+            "question": "Is CSV and PDF export really included on the free plan?",
+            "answer": "Yes. Date-range CSV, line-items CSV, and summary PDF export with optional tax totals by type (GST, HST, PST, QST, or sales tax as printed on your receipts) are included free. Free accounts include 5 scans or imports per month; optional Pro unlocks unlimited scans and Accountant Pack (ZIP) bundles."
+          },
+          {
+            "question": "Do I have to link my bank account or credit card to export expenses?",
+            "answer": "No. Pocketslip never asks for bank credentials or a Pocketslip account. All scanning and organization happen locally on your iPhone (Data Not Collected)."
+          },
+          {
+            "question": "Does Pocketslip calculate my taxes or tell me what is tax-deductible?",
+            "answer": "No. Pocketslip organizes the receipts and tax lines printed on your slips so you can export clean personal records. It does not provide tax, legal, or financial advice."
+          },
+          {
+            "question": "How do I bring Outlook or Gmail receipts into my CSV export?",
+            "answer": "Personal Outlook.com, Hotmail, and Live.com accounts sync directly on your iPhone with one tap (work/school M365 may require IT approval). For Gmail, Apple Mail, Yahoo, or Fastmail, share receipt emails or PDFs into Pocketslip today using the iOS Share sheet, then export everything together in one CSV or PDF."
+          }
+        ]
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MobileApplication",
+          "name": "Pocketslip: Receipt Keeper",
+          "operatingSystem": "iOS",
+          "applicationCategory": "FinanceApplication",
+          "description": "Scan paper and Outlook email receipts on iPhone and export date-range CSV, line-items CSV, and summary PDF files with tax totals free. No bank login required.",
+          "url": "https://yuzastudios.com/pocketslip/tax-receipt-csv-export/",
+          "installUrl": "https://apps.apple.com/app/apple-store/id6820168505?pt=119193405&ct=seo-tax-csv-export&mt=8",
+          "image": "https://yuzastudios.com/assets/apps/icons/receiptly.webp",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Yuza Studios",
+            "url": "https://yuzastudios.com/"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is CSV and PDF export included on Pocketslip's free plan?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Date-range CSV, line-items CSV, and summary PDF export with optional tax totals by type (GST, HST, PST, QST, or sales tax) are included free, alongside 5 free scans or imports per month. Optional Pro adds unlimited scans and Accountant Pack (ZIP) export."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need to link my bank account to track receipts in Pocketslip?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Pocketslip requires no account and no bank linking. Receipt parsing runs locally on your iPhone with zero Yuza Studios servers (Data Not Collected)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Pocketslip provide tax advice?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Pocketslip is a personal records organization tool and does not provide tax, legal, or financial advice."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
