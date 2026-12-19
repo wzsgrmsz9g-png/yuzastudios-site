@@ -9,6 +9,7 @@
     { "slug": "cantotalk", "appleId": "6812961427", "live": false },
     { "slug": "littleatlas", "appleId": "6815871041", "live": false },
     { "slug": "pocketslip", "appleId": "6820168505", "live": true },
+    { "slug": "swirlbud", "appleId": "6820383163", "live": true },
     { "slug": "chromaclear", "appleId": null, "live": false }
   ]
 }

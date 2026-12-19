@@ -1,0 +1,59 @@
+:root {
+  /* Studio Surface Architecture */
+  --bg-ground: #0B101B;
+  --bg-deep: #0E1420;
+  --bg-surface: #131B2E;
+  --bg-elevated: #1A243D;
+  --bg-card-glass: rgba(20, 29, 49, 0.72);
+  --bg-card-hover: rgba(27, 38, 64, 0.88);
+
+  /* Ink & Contrast (WCAG AA/AAA verified) */
+  --ink-primary: #F6F8FC;
+  --ink-secondary: #C5D0E4;
+  --ink-muted: #93A3BF;
+  --ink-on-gold: #0E1420;
+
+  /* Signature Accents */
+  --gold: #F5B82E;
+  --gold-bright: #FFCA52;
+  --gold-soft: rgba(245, 184, 46, 0.14);
+  --gold-border: rgba(245, 184, 46, 0.34);
+
+  /* Product Accents */
+  --ps-terracotta: #D4583B;
+  --ps-terracotta-soft: rgba(212, 88, 59, 0.16);
+  --sb-sage: #7BC9A4;
+  --sb-sage-soft: rgba(123, 201, 164, 0.14);
+  --live-emerald: #34D399;
+  --live-emerald-soft: rgba(52, 211, 153, 0.14);
+
+  /* Hairlines & Radii */
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-serif: "New York", "Iowan Old Style", "Apple Garamond", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, monospace;
+
+  /* Fluid Scale */
+  --text-h1: clamp(2.45rem, 5.4vw, 4.35rem);
+  --text-h2: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-h3: clamp(1.2rem, 1.8vw, 1.5rem);
+  --text-lead: clamp(1.06rem, 1.35vw, 1.24rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.8125rem;
+
+  /* Layout & Motion */
+  --max-w: 1200px;
+  --section-gap: clamp(4.25rem, 8vw, 7.25rem);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card: 0 24px 64px -20px rgba(3, 6, 14, 0.72), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  --shadow-ui: 0 32px 72px -18px rgba(2, 5, 12, 0.82), 0 0 0 1px rgba(245, 212, 132, 0.28);
+}

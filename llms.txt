@@ -1,0 +1,27 @@
+# Yuza Studios
+
+> Yuza Studios makes iOS apps. Clay Cavanagh is the developer listed on the App Store.
+
+## Available on the App Store
+
+- [Pocketslip 1.3](https://yuzastudios.com/pocketslip/): An iPhone receipt scanner with return reminders and free CSV and summary PDF exports. Apple Vision OCR and SwiftData run locally. Optional iCloud sync and direct Outlook connections use zero Yuza Studios servers. Data Not Collected.
+- [Swirlbud 1.0](https://yuzastudios.com/swirlbud/): For parents on iPhone and iPad. Create coloring pages from family photos offline. Sample pages and the first three photos are free. Optional one-time unlock behind a parent gate. Data Not Collected.
+
+## Pocketslip guides
+
+- [Private receipt scanning](https://yuzastudios.com/pocketslip/private-receipt-scanner/)
+- [Holiday returns](https://yuzastudios.com/pocketslip/holiday-return-tracker/)
+- [Tax prep exports](https://yuzastudios.com/pocketslip/tax-receipt-csv-export/)
+
+## Coming soon
+
+- [Forge Strength](https://yuzastudios.com/forge/)
+- [CantoTalk](https://yuzastudios.com/cantotalk/) (outside mainland China)
+- [Little Atlas](https://yuzastudios.com/littleatlas/)
+- [ChromaClear](https://yuzastudios.com/chromaclear/)
+
+## Studio and support
+
+- [Home](https://yuzastudios.com/)
+- [Privacy](https://yuzastudios.com/privacy/)
+- [Support](https://yuzastudios.com/support/): support@yuzastudios.com
