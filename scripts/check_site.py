@@ -837,6 +837,26 @@ def check_pocketslip() -> None:
         re.S,
     ):
         fail("CSS missing mobile-only hide rule for .install-banner")
+    expected_social_urls = (
+        "https://x.com/realYuzaStudios",
+        "https://www.instagram.com/yuzastudios/",
+        "https://www.tiktok.com/@yuzastudios",
+        "https://www.youtube.com/@yuzastudios",
+        "https://www.facebook.com/people/Yuza-Studios/61597131833299/",
+    )
+    for rel in ("index.html", "pocketslip/index.html"):
+        page_text = (ROOT / rel).read_text(encoding="utf-8")
+        if 'class="footer-social"' not in page_text:
+            fail(f"{rel} missing footer-social nav")
+        for social_url in expected_social_urls:
+            if f'href="{social_url}"' not in page_text:
+                fail(f"{rel} missing footer social link {social_url}")
+        social_section = page_text.split('class="footer-social"', 1)[1]
+        if re.search(r"canadian", social_section, re.IGNORECASE):
+            fail(f"{rel} footer-social must stay global with zero Canadian wording")
+    for rel in ("receiptly/index.html", "receiptly/privacy/index.html", "receiptly/support/index.html"):
+        if 'class="footer-social"' in (ROOT / rel).read_text(encoding="utf-8"):
+            fail(f"{rel} must stay untouched without footer-social")
 
 
 def main() -> int:

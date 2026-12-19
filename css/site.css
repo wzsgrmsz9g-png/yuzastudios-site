@@ -286,6 +286,7 @@ img {
 
 .nav ul,
 .footer-nav ul,
+.footer-social ul,
 .crumbs,
 .page-links,
 .app-list {
@@ -951,6 +952,40 @@ main:focus {
   text-decoration: none;
 }
 
+.footer-social ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.footer-social a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--bg);
+}
+
+.footer-social svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
 ::selection {
   background: #6b3058;
   color: #fff;
@@ -979,10 +1014,16 @@ main:focus {
 
   .footer-grid {
     grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: auto 1fr;
     align-items: start;
   }
 
-  .footer-nav ul {
+  .footer-id {
+    grid-row: span 2;
+  }
+
+  .footer-nav ul,
+  .footer-social ul {
     justify-content: flex-end;
   }
 
@@ -1139,6 +1180,7 @@ main:focus {
   .frame-device,
   .frame-plate,
   .word,
+  .footer-social a,
   html.js .reveal,
   html.js .reveal.is-in,
   html.js .hero {
@@ -1168,6 +1210,7 @@ main:focus {
   .frame-device,
   .frame-plate,
   .store-soon,
+  .footer-social a,
   .nav a[aria-current="page"] {
     border: 1px solid CanvasText;
   }
