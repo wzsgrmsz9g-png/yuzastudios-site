@@ -1,4 +1,4 @@
-<section class="hero-stage">
+<section class="hero-stage home-hero">
   <div class="hero-bg-plate" aria-hidden="true"></div>
   <div class="hero-bg-scrim" aria-hidden="true"></div>
   <div class="container hero-grid">
@@ -71,7 +71,7 @@
 
           <div class="ps-bento-ui-pair">
             <div class="mini-ui-slice is-xray">
-              <img src="/assets/studio/xray.webp" width="720" height="637" loading="lazy" alt="Pocketslip Receipt X-Ray reading Vellorin Grocers $52.40 total and $2.50 tax shown on device">
+              <img src="/assets/studio/scan.webp" width="740" height="1252" loading="lazy" alt="Pocketslip Receipt X-Ray reading Vellorin Grocers $52.40 total and $2.50 tax shown on device">
               <div class="mini-ui-label"><span>Receipt X-Ray</span><span>Apple Vision OCR</span></div>
             </div>
             <div class="mini-ui-slice is-trips">
@@ -116,7 +116,7 @@
           </dl>
         </div>
         <div class="card-links" style="gap:10px;">
-          <a class="btn btn-secondary btn-sm" style="padding:10px 15px;" data-app-store-link href="{{parents}}">View on the App Store</a>
+          <a class="btn btn-secondary btn-sm" style="padding:10px 15px;" href="{{parents}}">View on the App Store</a>
           <a class="text-link" href="/swirlbud/">Parent guide →</a>
           <a class="text-link text-link-muted" href="/swirlbud/privacy/">Privacy</a>
           <a class="text-link text-link-muted" href="/swirlbud/support/">Support</a>
@@ -168,15 +168,15 @@
           <h3>Forge Strength</h3>
           <p>Strength-training companion for iPhone and Apple Watch.</p>
         </div>
-        <span class="lab-route">/forge/ →</span>
+        <span class="lab-route">Details →</span>
       </a>
       <a class="lab-card" href="/cantotalk/">
         <div>
           <span class="badge badge-soon">Coming soon</span>
           <h3>CantoTalk</h3>
-          <p>Practice everyday Hong Kong Cantonese on iPhone and iPad. Ex-Mainland China.</p>
+          <p>Practice everyday Hong Kong Cantonese on iPhone and iPad. Outside mainland China.</p>
         </div>
-        <span class="lab-route">/cantotalk/ →</span>
+        <span class="lab-route">Details →</span>
       </a>
       <a class="lab-card" href="/littleatlas/">
         <div>
@@ -184,7 +184,7 @@
           <h3>Little Atlas</h3>
           <p>Discover family-friendly places, playgrounds, and nursing rooms wherever you are.</p>
         </div>
-        <span class="lab-route">/littleatlas/ →</span>
+        <span class="lab-route">Details →</span>
       </a>
       <a class="lab-card" href="/chromaclear/">
         <div>
@@ -192,7 +192,7 @@
           <h3>ChromaClear</h3>
           <p>A bright, satisfying color-matching puzzle game.</p>
         </div>
-        <span class="lab-route">/chromaclear/ →</span>
+        <span class="lab-route">Details →</span>
       </a>
     </div>
   </div>

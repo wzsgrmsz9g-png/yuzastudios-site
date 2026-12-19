@@ -12,7 +12,7 @@
       <p class="lead-copy">A sleepy pet. A birthday cake. The view from the back seat. Choose a photo and make a coloring page together, right on your device.</p>
       <p class="lead-copy">Made for parents on iPhone &amp; iPad, with coloring pages for ages 5 and under.</p>
       <div class="hero-cta-row">
-        <a class="btn btn-primary" data-app-store-link href="{{parents}}">View Swirlbud on the App Store</a>
+        <a class="btn btn-primary" href="{{parents}}">View Swirlbud on the App Store</a>
       </div>
       <div class="card-links">
         <a class="text-link" href="/swirlbud/privacy/">Swirlbud Privacy Policy →</a>

@@ -81,7 +81,7 @@
           ],
           [
             "<strong>One-time Lifetime purchase option</strong>",
-            "Yes (US$49.99 / CA$69.99, single account)",
+            "Yes (US$49.99, single account)",
             "Typically recurring monthly/annual subscriptions",
             "Free built-in"
           ]
@@ -99,9 +99,9 @@
           {
             "tag": "ul",
             "items": [
-              "<strong>Pro Monthly:</strong> US$4.99/month (CA$6.99)",
-              "<strong>Pro Yearly:</strong> US$29.99/year (CA$39.99) with a <strong>7-day free trial</strong> for new subscribers",
-              "<strong>Pro Lifetime:</strong> US$49.99 (CA$69.99) one-time purchase, single account, Family Sharing not included"
+              "<strong>Pro Monthly:</strong> US$4.99/month",
+              "<strong>Pro Yearly:</strong> US$29.99/year with a <strong>7-day free trial</strong> for new subscribers",
+              "<strong>Pro Lifetime:</strong> US$49.99 one-time purchase, single account, Family Sharing not included"
             ]
           },
           {
@@ -118,7 +118,7 @@
           },
           {
             "question": "Can I use Pocketslip without paying a monthly subscription?",
-            "answer": "Yes. Every download includes 5 free scans or imports per month plus free CSV and summary PDF export. If you want unlimited scans without a recurring bill, Pocketslip Pro Lifetime is a one-time US$49.99 (CA$69.99) purchase for a single Apple Account."
+            "answer": "Yes. Every download includes 5 free scans or imports per month plus free CSV and summary PDF export. If you want unlimited scans without a recurring bill, Pocketslip Pro Lifetime is a one-time US$49.99 purchase for a single Apple Account."
           },
           {
             "question": "Does Pocketslip work with Outlook, Gmail, and Apple Mail?",
@@ -239,7 +239,7 @@
             "paragraph": "Pocketslip is free to download with <strong>5 scans or imports per month</strong>, <strong>2 active return reminders</strong>, free CSV and summary PDF export, 1 active trip, 1 category budget, and 4 starter Ask prompts."
           },
           {
-            "paragraph": "If you are tracking a full holiday haul or year-round electronics warranties, optional <strong>Pocketslip Pro</strong> unlocks unlimited scans, unlimited return and warranty reminders, unlimited trips and budgets, custom Ask prompts, Accountant Pack (ZIP), and private Apple iCloud Sync: US$4.99/month (CA$6.99), US$29.99/year (CA$39.99 with a 7-day free trial), or <strong>US$49.99 (CA$69.99) Lifetime</strong> one-time purchase (single account, Family Sharing OFF). <em>Subscriptions auto-renew until canceled in Apple Account Settings at least 24 hours before the current period or trial ends. Pocketslip is a personal records tool; it does not guarantee store refunds or provide tax, legal, or financial advice. Read our <a href=\"../privacy/\">Privacy Policy</a>.</em>"
+            "paragraph": "If you are tracking a full holiday haul or year-round electronics warranties, optional <strong>Pocketslip Pro</strong> unlocks unlimited scans, unlimited return and warranty reminders, unlimited trips and budgets, custom Ask prompts, Accountant Pack (ZIP), and private Apple iCloud Sync: US$4.99/month, US$29.99/year (with a 7-day free trial), or <strong>US$49.99 Lifetime</strong> one-time purchase (single account, Family Sharing OFF). <em>Subscriptions auto-renew until canceled in Apple Account Settings at least 24 hours before the current period or trial ends. Pocketslip is a personal records tool; it does not guarantee store refunds or provide tax, legal, or financial advice. Read our <a href=\"../privacy/\">Privacy Policy</a>.</em>"
           }
         ]
       },
@@ -340,7 +340,7 @@
             "items": [
               "<strong>Date-range CSV export (Free):</strong> Pick any quarter or calendar year and export merchant, date, category, subtotal, tax, and total into Excel, Apple Numbers, or Google Sheets.",
               "<strong>Line-items CSV export (Free):</strong> Export individual purchased items when you need detailed expense records or price comparisons.",
-              "<strong>Summary PDF with tax totals by type (Free):</strong> Generate a clean PDF summary showing tax amounts printed on your receipts grouped by type (GST, HST, PST, QST, or sales tax).",
+              "<strong>Summary PDF with tax totals by type (Free):</strong> Generate a clean PDF summary showing tax amounts printed on your receipts grouped by type (sales tax, VAT, or GST/HST).",
               "<strong>Offline currency conversion (Free):</strong> Convert foreign-currency travel receipts locally into your home currency for cleaner trip summaries.",
               "<strong>Accountant Pack ZIP (Optional Pro):</strong> Bundle your CSV spreadsheet, summary PDF, and receipt images into one organized ZIP archive ready to hand to your bookkeeper or keep for personal records."
             ]
@@ -370,9 +370,9 @@
             "items": [
               "<strong>Free:</strong> 5 scans or imports per month, free date-range CSV, line-items CSV, and summary PDF export with tax totals by type, offline currency conversion, local backup/restore, 1 active trip, 1 category budget, 2 active return reminders, and 4 starter Ask prompts.",
               "<strong>Optional Pocketslip Pro:</strong> Unlimited scans/imports, Accountant Pack (ZIP) export, unlimited trips, budgets, and return reminders, custom Ask prompts, and optional private Apple iCloud Sync.",
-              "<strong>US$4.99/month</strong> (CA$6.99)",
-              "<strong>US$29.99/year</strong> (CA$39.99, 7-day free trial for new subscribers)",
-              "<strong>US$49.99 (CA$69.99) Lifetime:</strong> one-time purchase, single Apple Account, Family Sharing OFF"
+              "<strong>US$4.99/month</strong>",
+              "<strong>US$29.99/year</strong> (7-day free trial for new subscribers)",
+              "<strong>US$49.99 Lifetime:</strong> one-time purchase, single Apple Account, Family Sharing OFF"
             ]
           },
           {
@@ -385,7 +385,7 @@
         "faq": [
           {
             "question": "Is CSV and PDF export really included on the free plan?",
-            "answer": "Yes. Date-range CSV, line-items CSV, and summary PDF export with optional tax totals by type (GST, HST, PST, QST, or sales tax as printed on your receipts) are included free. Free accounts include 5 scans or imports per month; optional Pro unlocks unlimited scans and Accountant Pack (ZIP) bundles."
+            "answer": "Yes. Date-range CSV, line-items CSV, and summary PDF export with optional tax totals by type (sales tax, VAT, or GST/HST as printed on your receipts) are included free. Free accounts include 5 scans or imports per month; optional Pro unlocks unlimited scans and Accountant Pack (ZIP) bundles."
           },
           {
             "question": "Do I have to link my bank account or credit card to export expenses?",
@@ -433,7 +433,7 @@
               "name": "Is CSV and PDF export included on Pocketslip's free plan?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Date-range CSV, line-items CSV, and summary PDF export with optional tax totals by type (GST, HST, PST, QST, or sales tax) are included free, alongside 5 free scans or imports per month. Optional Pro adds unlimited scans and Accountant Pack (ZIP) export."
+                "text": "Yes. Date-range CSV, line-items CSV, and summary PDF export with optional tax totals by type (sales tax, VAT, or GST/HST) are included free, alongside 5 free scans or imports per month. Optional Pro adds unlimited scans and Accountant Pack (ZIP) export."
               }
             },
             {

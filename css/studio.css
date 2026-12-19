@@ -444,6 +444,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: linear-gradient(155deg, rgba(245, 206, 118, 0.24) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(19, 27, 46, 0.86) 100%);
   box-shadow: var(--shadow-ui);
 }
+.scan-frame { max-width: 360px; }
 .ui-showcase-inner {
   border-radius: 18px;
   overflow: hidden;
@@ -559,6 +560,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   object-position: center center;
   display: block;
 }
+/* Keep the paper edge and stop below TOTAL, before the paid line. */
+.is-xray img { object-position: center 1.8%; }
 .mini-ui-label {
   padding: 10px 12px;
   font-size: 13px;
@@ -1097,7 +1100,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .feat-tab { padding: 12px 14px; min-height: 48px; align-content: center; }
   .feat-tab-short { display: flex; align-items: center; }
   .feat-tab-kicker, .feat-tab-title, .feat-tab-desc { display: none; }
-  .switcher-note { text-align: left; max-width: 56ch; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px 16px; width: 100%; }
+  .switcher-note { text-align: left; max-width: 56ch; width: 100%; }
   .card-flagship, .card-swirlbud { grid-column: span 12; }
   .pillars-grid, .guides-grid { grid-template-columns: 1fr; }
   .lab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1152,6 +1155,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mobile-drawer { max-height: calc(100dvh - 74px); overflow-y: auto; }
 .mobile-drawer a[aria-current] { color: var(--gold); }
 .family-grid { display: grid; grid-template-columns: 1.16fr 1fr; gap: clamp(32px,6vw,84px); align-items: center; position: relative; }
+.family .hero-bg-plate { opacity: 0.38; }
 .family .card-swirlbud { grid-column: auto; }
 .family .kicker, .parent-notes dt { color: var(--sb-sage); }
 .family .kicker, .parent-lede, .parent-notes { margin: 0; }
@@ -1238,6 +1242,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #swirlbud-card .parent-notes dt { margin-top: 10px; padding-top: 10px; }
 #swirlbud-card .parent-notes dt:first-child { margin-top: 0; }
 @media (max-width: 440px) {
-  .trust-chip { padding-inline: 7px; gap: 4px; }
+  .trust-chip { padding-inline: 5px; gap: 3px; letter-spacing: -0.015em; }
+  .home-hero { padding-top: 20px; }
+  .home-hero .hero-copy { gap: 12px; }
+  .home-hero .hero-subline { font-size: 15px; letter-spacing: -0.01em; }
+  .home-hero .lead-copy { line-height: 1.5; }
+  .home-hero .hero-cta-row { gap: 8px; }
   .trust-chips { column-gap: 4px; }
 }

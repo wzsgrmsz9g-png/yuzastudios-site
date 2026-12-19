@@ -36,9 +36,9 @@
     </div>
 
     <div class="hero-visual">
-      <div class="ui-showcase-frame">
+      <div class="ui-showcase-frame scan-frame">
         <div class="ui-showcase-inner">
-          <img src="/assets/studio/xray.webp" width="720" height="637" alt="Receipt X-Ray reads the total and tax on a fictional Vellorin Grocers receipt">
+          <img src="/assets/studio/scan.webp" width="740" height="1252" alt="Receipt X-Ray reads the total and tax on a fictional Vellorin Grocers receipt">
         </div>
       </div>
       <div class="ui-caption-pill">
@@ -62,14 +62,14 @@
 
     <div class="switcher-shell">
       <div class="switcher-tabs" id="switcherTabs" role="tablist" aria-label="Pocketslip features" aria-orientation="vertical">
-        <button class="feat-tab" id="feat-tab-scan" role="tab" data-feat="scan" aria-controls="feat-panel" aria-selected="true" aria-label="01 Scan and Stitch" tabindex="0">
+        <button class="feat-tab" id="feat-tab-scan" role="tab" data-feat="scan" aria-controls="feat-panel" aria-selected="false" aria-label="01 Scan and Stitch" tabindex="-1">
           <span class="feat-tab-short"><span class="feat-tab-num">01</span>Scan</span>
           <span class="feat-tab-kicker">01 · Receipt X-Ray &amp; Stitch</span>
           <span class="feat-tab-title">Scan &amp; Stitch up to 10 photos</span>
           <span class="feat-tab-desc">See totals, tax shown, and price shifts before you snap with deterministic on-device Apple Vision OCR, long-receipt stitching, and Camera Roll Receipt Rescue.</span>
         </button>
 
-        <button class="feat-tab" id="feat-tab-outlook" role="tab" data-feat="outlook" aria-controls="feat-panel" aria-selected="false" aria-label="02 Outlook Sync and Email Capture" tabindex="-1">
+        <button class="feat-tab" id="feat-tab-outlook" role="tab" data-feat="outlook" aria-controls="feat-panel" aria-selected="true" aria-label="02 Outlook Sync and Email Capture" tabindex="0">
           <span class="feat-tab-short"><span class="feat-tab-num">02</span>Email</span>
           <span class="feat-tab-kicker">02 · Direct Email Capture</span>
           <span class="feat-tab-title">1-Tap Outlook Sync + Share from Gmail &amp; Mail</span>
@@ -91,11 +91,11 @@
         </button>
       </div>
 
-      <div class="switcher-stage" tabindex="0" id="feat-panel" role="tabpanel" aria-labelledby="feat-tab-scan">
+      <div class="switcher-stage" tabindex="0" id="feat-panel" role="tabpanel" aria-labelledby="feat-tab-outlook">
         <div class="switcher-frame">
           <div class="switcher-screen" id="switcherScreen" data-screen-theme="dark">
-            <img class="is-shown" data-feat-img="scan" src="/assets/studio/scan.webp" width="740" height="1252" alt="Pocketslip Receipt X-Ray scanning Vellorin Grocers receipt for $52.40 with $2.50 tax shown">
-            <img data-feat-img="outlook" src="/assets/studio/outlook.webp" width="740" height="1252" alt="Pocketslip Auto-Email Capture showing Outlook 1-Tap Auto-Save, Apple Mail, Share from Gmail, and Any Email App">
+            <img data-feat-img="scan" src="/assets/studio/scan.webp" width="740" height="1252" alt="Pocketslip Receipt X-Ray scanning Vellorin Grocers receipt for $52.40 with $2.50 tax shown">
+            <img class="is-shown" data-feat-img="outlook" src="/assets/studio/outlook.webp" width="740" height="1252" alt="Pocketslip Auto-Email Capture showing Outlook 1-Tap Auto-Save, Apple Mail, Share from Gmail, and Any Email App">
             <img data-feat-img="returns" src="/assets/studio/returns.webp" width="740" height="1252" alt="Pocketslip Returns and Warranties view showing Meadowbrook Kids 5-day return window ($64.00) and Vellorin Grocers 21-day return window ($184.60) with 1-tap Counter Pass buttons">
             <img data-feat-img="export" src="/assets/studio/export.webp" width="740" height="1252" alt="Pocketslip Trips screen showing Montreal Trip with 4 receipts totaling $412.60 and $21.40 tax shown">
           </div>

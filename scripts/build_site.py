@@ -37,7 +37,7 @@ def apple_id(slug):
 def page(dest, route, title, description, body, *, guide=None):
     url = HOST + route
     header = partial('header')
-    if route.rstrip('/') in LAB:
+    if route.rstrip('/') in LAB or route.startswith('swirlbud/'):
         header = re.sub(r' *<a [^>]*data-app-store-link.*?</a>\n', '', header)
     current = '/' + route
     header = re.sub(r'(<a href="' + re.escape(current) + r'")(?= class="nav-link")', r'\1 aria-current="page"', header)
@@ -139,8 +139,8 @@ def product():
     # Stack all four notes in one grid cell to reserve the longest note's height.
     body = partial('pocketslip')
     notes = []
-    for key, title, desc in re.findall(r'data-feat="(.*?)".*?class="feat-tab-title">(.*?)</span>.*?class="feat-tab-desc">(.*?)</span>', body, re.S):
-        active = ' class="active"' if not notes else ''
+    for key, selected, title, desc in re.findall(r'data-feat="(.*?)".*?aria-selected="(.*?)".*?class="feat-tab-title">(.*?)</span>.*?class="feat-tab-desc">(.*?)</span>', body, re.S):
+        active = ' class="active"' if selected == 'true' else ''
         notes.append(f'<span id="note-{key}"{active}><strong>{title}:</strong> {desc}</span>')
     return body.replace('{{notes}}', ''.join(notes))
 

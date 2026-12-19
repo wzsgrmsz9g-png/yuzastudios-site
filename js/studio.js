@@ -24,6 +24,11 @@ const ct = new URLSearchParams(location.search).get('ct');
 if (ct && /^[a-z0-9-]{2,40}$/.test(ct)) {
   for (const a of document.querySelectorAll('a[data-app-store-link], a[href="/pocketslip/"]')) {
     const url = new URL(a.href);
+    const hub = url.origin === location.origin && url.pathname === '/pocketslip/';
+    const pocketslip = url.protocol === 'https:' && url.host === 'apps.apple.com'
+      && url.pathname === '/app/apple-store/id6820168505'
+      && url.searchParams.get('pt') === '119193405';
+    if (!hub && !pocketslip) continue;
     url.searchParams.set('ct', ct);
     a.href = url.href;
   }
