@@ -135,23 +135,10 @@ def guide_section(section: dict) -> str:
     return "\n".join(parts + ["</section>"])
 
 
-def product():
-    # Stack all four notes in one grid cell to reserve the longest note's height.
-    body = partial('pocketslip')
-    notes = []
-    for key, selected, title, desc in re.findall(r'data-feat="(.*?)".*?aria-selected="(.*?)".*?class="feat-tab-title">(.*?)</span>.*?class="feat-tab-desc">(.*?)</span>', body, re.S):
-        active = ' class="active"' if selected == 'true' else ''
-        notes.append(f'<span id="note-{key}"{active}><strong>{title}:</strong> {desc}</span>')
-    return body.replace('{{notes}}', ''.join(notes))
-
-
 def build(dest):
-    page(dest, '', 'Quiet, private iOS apps | Yuza Studios',
-         'Explore Pocketslip for iPhone receipts and Swirlbud for family coloring pages. No accounts or ad tracking.', partial('home'))
-    page(dest, 'pocketslip/', 'Pocketslip: Private iPhone Receipt Scanner | Yuza Studios',
-         'Scan receipts, import PDFs, sync Outlook and track returns on iPhone. Free CSV and summary PDF exports. No bank login.', product())
-    page(dest, 'swirlbud/', 'Swirlbud: Family coloring pages | Yuza Studios',
-         'A guide for parents on iPhone and iPad. Turn family photos into coloring pages offline with Swirlbud.', partial('swirlbud'))
+    # Flagship templates include their product-specific head, navigation and footer.
+    for route, name in (('', 'home'), ('pocketslip/', 'pocketslip'), ('swirlbud/', 'swirlbud')):
+        write(dest / route / 'index.html', partial(name))
     page(dest, '404.html', 'Page not found | Yuza Studios', 'Page not found.',
          '<article class="reader"><h1>Page not found</h1><a href="/">Visit Yuza Studios →</a></article>')
     for slug, (name, desc) in LAB.items():

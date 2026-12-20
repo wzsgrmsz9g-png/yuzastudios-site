@@ -15,6 +15,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ERRORS: list[str] = []
+FLAGSHIP = {
+    "index.html": ("Organization", "Yuza Studios", "#05070B"),
+    "pocketslip/index.html": ("SoftwareApplication", "Pocketslip", "#05070B"),
+    "swirlbud/index.html": ("SoftwareApplication", "Swirlbud", "#FAF6EE"),
+}
 GUIDE_CAMPAIGNS = {
     "pocketslip/private-receipt-scanner/index.html": "seo-private-scanner",
     "pocketslip/holiday-return-tracker/index.html": "seo-return-tracker",
@@ -116,6 +121,8 @@ class PageParser(HTMLParser):
 
 def resolve_href(page: Path, href: str, root: Path) -> Path | None:
     raw = href.split("#", 1)[0]
+    if raw.startswith("https://yuzastudios.com/"):
+        raw = raw[len("https://yuzastudios.com"):]
     if raw == "" or raw.startswith(("mailto:", "http://", "https://")):
         return None
     if raw.startswith("/"):
@@ -277,10 +284,29 @@ def check_html(pages: list[Path]) -> None:
         inline_count = len(parser.inline_scripts)
         if rel in GUIDE_CAMPAIGNS:
             check_guide(rel, text, parser)
+        elif rel in FLAGSHIP:
+            kind, name, _ = FLAGSHIP[rel]
+            canonical = "https://yuzastudios.com/" + rel[:-len("index.html")]
+            if f'<link rel="canonical" href="{canonical}">' not in text:
+                fail(f"{rel} incorrect canonical")
+            try:
+                [block] = parser.schemas
+                schema = json.loads(block)
+                if (schema["@context"], schema["@type"], schema["name"], schema["url"]) != (
+                        "https://schema.org", kind, name, canonical):
+                    fail(f"{rel} incorrect flagship metadata")
+                if kind == "SoftwareApplication":
+                    store = schema["downloadUrl"]
+                    if not any(href.split("?")[0] == store for href in parser.hrefs):
+                        fail(f"{rel} download URL differs from store link")
+            except (KeyError, TypeError, ValueError) as exc:
+                fail(f"{rel} invalid JSON-LD: {exc}")
         elif parser.schemas:
             fail(f"{rel} unexpected inline JSON-LD")
         legacy = rel.startswith("receiptly/")
         expected_js = "js/site.js" if legacy else "js/studio.js"
+        if rel in FLAGSHIP:
+            expected_js = "js/flagship.js"
         if len(ext_scripts) != 1 or not ext_scripts[0].endswith(expected_js):
             fail(f"{rel} must load only {expected_js}, found {parser.script_srcs}")
         elif ext_scripts[0].startswith(("http://", "https://", "//")):
@@ -333,18 +359,24 @@ def check_html(pages: list[Path]) -> None:
             target = resolve_href(page, src, ROOT)
             if target is not None and not target.exists():
                 fail(f"{rel} missing image {src}")
-            if "/icons/" not in src and "download-on-the-app-store" not in src and "yuza-lockup" not in src and src and src != "/assets/studio/pocketslip.webp":
+            if "/icons/" not in src and "download-on-the-app-store" not in src and "yuza-lockup" not in src and src and src not in ("/assets/studio/pocketslip.webp", "../assets/studio/pocketslip.webp"):
                 alt = (img.get("alt") or "").strip()
                 if len(alt) < 12:
                     fail(f"{rel} screenshot alt is too short: {src}")
         if not legacy:
+            support = "https://yuzastudios.com/support/" if rel in FLAGSHIP else "/support/"
+            wordmark = "wordmark-paper" if rel == "swirlbud/index.html" else "wordmark"
+            theme = FLAGSHIP[rel][2] if rel in FLAGSHIP else "#0B101B"
+            styles = ["/css/tokens.css", "/css/studio.css"]
+            if rel in FLAGSHIP:
+                styles = ["./css/flagship.css" if rel == "index.html" else "../css/flagship.css"]
             for required in ("No tracking cookies, ad pixels, or third-party trackers.",
                              "Yuza Studios is the studio name of Clay Cavanagh, the developer listed on the App Store.",
-                             'href="/support/"', 'id="wordmark"', 'href="#main-content"',
-                             'name="theme-color" content="#0B101B"'):
+                             f'href="{support}"', f'id="{wordmark}"', 'href="#main-content"',
+                             f'name="theme-color" content="{theme}"'):
                 if required not in text:
                     fail(f"{rel} missing {required}")
-            if parser.css != ["/css/tokens.css", "/css/studio.css"] or text.count('class="social-btn"') != 5:
+            if parser.css != styles or text.count('class="social-btn"') != 5:
                 fail(f"{rel} shared assets or footer missing")
             if re.search(r'YuZa Studio\b|\+1 587|proto-tab|data-nav-view|\{\{|Calgary|\bLLC\b|®', text):
                 fail(f"{rel} stale brand, contact or prototype content")
@@ -606,8 +638,6 @@ def check_studio(module, pages):
             url = module.HOST + str(page.relative_to(ROOT))[:-len("index.html")]
             if sitemap.count(f"<loc>{url}</loc>") != 1:
                 fail(f"sitemap expected exactly one {url}")
-    js = (ROOT / "js/studio.js").read_text()
-    css = (ROOT / "css/studio.css").read_text()
     tokens = css_variables((ROOT / "css/tokens.css").read_text())
     for bg in ("--bg-ground", "--bg-surface", "--bg-elevated"):
         for ink in ("--ink-primary", "--ink-secondary", "--ink-muted", "--gold"):
@@ -615,14 +645,17 @@ def check_studio(module, pages):
                 fail(f"low contrast {ink} on {bg}")
     if contrast(tokens["--ink-on-gold"], tokens["--gold"]) < 4.5:
         fail("low contrast store button")
-    if "prefers-reduced-motion" not in css or re.search(r'https?://|@import', css):
-        fail("motion fallback missing or remote CSS")
-    for token in ("IntersectionObserver", "URLSearchParams", "/^[a-z0-9-]{2,40}$/", "aria-pressed", "aria-selected"):
-        if token not in js:
-            fail(f"studio.js missing {token}")
-    for token in ("document.cookie", "localStorage", "sessionStorage", "indexedDB", "sendBeacon", "fetch(", "XMLHttpRequest", "gtag", "https://", "http://"):
-        if token in js:
-            fail(f"studio.js contains {token}")
+    for bundle in ("studio", "flagship"):
+        js = (ROOT / f"js/{bundle}.js").read_text()
+        css = (ROOT / f"css/{bundle}.css").read_text()
+        if "prefers-reduced-motion" not in css or re.search(r'https?://|@import', css.replace("http://www.w3.org/2000/svg", "")):
+            fail("motion fallback missing or remote CSS")
+        for token in ("IntersectionObserver", "URLSearchParams", "/^[a-z0-9-]{2,40}$/", "aria-pressed", "aria-selected"):
+            if token not in js:
+                fail(f"{bundle}.js missing {token}")
+        for token in ("document.cookie", "localStorage", "sessionStorage", "indexedDB", "sendBeacon", "fetch(", "XMLHttpRequest", "gtag", "https://", "http://"):
+            if token in js:
+                fail(f"{bundle}.js contains {token}")
     live = {slug for slug, app in module.APPS.items() if app["live"] and app["appleId"]}
     if live != {"swirlbud", "pocketslip"}:
         fail("unexpected live app list")
@@ -631,11 +664,23 @@ def check_studio(module, pages):
         if "Coming soon" not in text or "apps.apple.com" in text or "$" in text:
             fail(f"{slug} is not a coming-soon page")
     parent = re.sub(r"<svg.*?</svg>", "", (ROOT / "swirlbud/index.html").read_text(), flags=re.S)
-    if re.search(r'\b(?:Miso|Duo|AI|IAP|trial)\b|1\.1\b|iCloud sync|<form', parent, re.I) or parent.count("<img ") != 1:
+    # The parent demo is limited to the shipped icon and fictional cat artwork.
+    expected_images = ["../assets/studio/swirlbud.webp"] + [
+        f"../assets/swirlbud/{key}.webp"
+        for key in ("photo", "wash-sunlit", "wash-meadow", "wash-berry", "wash-coast", "ink")
+    ]
+    parent_parser = PageParser()
+    parent_parser.feed(parent)
+    if sorted(img.get("src") or "" for img in parent_parser.imgs) != sorted(expected_images):
+        fail("unexpected Swirlbud parent demo assets")
+    if re.search(r'\b(?:Miso|Duo|AI|IAP|trial)\b|1\.1\b|iCloud sync|<form', parent, re.I):
         fail("Swirlbud parent hub scope")
     for path in ["pocketslip/index.html", *GUIDE_CAMPAIGNS]:
         text = (ROOT / path).read_text()
-        for bit in ('id="psHeroCtaRow"', 'id="mobileGetBar"', 'href="/pocketslip/privacy/"',
+        privacy = "/pocketslip/privacy/"
+        if path in FLAGSHIP:
+            privacy = "https://yuzastudios.com" + privacy
+        for bit in ('id="psHeroCtaRow"', 'id="mobileGetBar"', f'href="{privacy}"',
                     'For personal records only; not tax, legal, or financial advice.', 'check store rules',
                     "Work/school Microsoft 365 may require IT approval", "Share from Gmail &amp; Apple Mail today"):
             if bit not in text:
