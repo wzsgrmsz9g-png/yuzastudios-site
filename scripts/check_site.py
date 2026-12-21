@@ -436,14 +436,15 @@ def check_legal() -> None:
         "upload progress or recordings",
     ]
     receipt_bits = [
-        # Pocketslip 1.3 (33) (Legal POCKETSLIP-1.3-ONDEVICE-GMAIL-OUTLOOK-OAUTH-COMPLIANCE-2026-12-03.md): same label and date as the app.
-        "Effective date:</strong> 3 December 2026",
+        # Pocketslip web privacy policy, 21 December 2026 (Google Workspace disclosures).
+        "Effective date:</strong> 21 December 2026",
         "Pocketslip (formerly called Receiptly) is published by YuZa Studio, the studio name of Clay Cavanagh (the App Store seller).",
         "Pocketslip reads your receipts <strong>on your iPhone</strong>.",
         "Pocketslip Pro subscriptions and Lifetime purchases are not shared through Family Sharing.",
         "Apart from optional iCloud sync and any optional on-device email account you choose to connect (Gmail or Outlook), described below, Pocketslip makes no network requests of its own.",
-        "Pocketslip's use and transfer of information received from Google APIs to any other app will adhere to the Google API Services User Data Policy",
-        "Pocketslip does not use data obtained from Google Workspace / Gmail APIs to develop, improve, or train generalized artificial intelligence or machine learning models.",
+        "The use of raw or derived user data received from Workspace APIs will adhere to the Google API Services User Data Policy (<a href=\"https://developers.google.com/terms/api-services-user-data-policy\">https://developers.google.com/terms/api-services-user-data-policy</a>), including the Limited Use requirements.",
+        "Raw, derived, or aggregated/anonymized Google user data is never used for targeted advertising, lending, or creditworthiness, is never transferred to any third-party AI or ML service, and is never used to develop, improve, or train generalized AI or ML models.",
+        "offline-rendered email receipt images (<code>isExcludedFromBackup</code>)",
         "If you connect an optional Gmail or Outlook account, your iPhone communicates directly with Google or Microsoft under their respective privacy policies, with zero YuZa Studio servers in between.",
         "The Write a review link in Settings opens Pocketslip's page in the App Store",
         "reportaproblem.apple.com (<a href=\"https://reportaproblem.apple.com/\">https://reportaproblem.apple.com/</a>).",
@@ -619,7 +620,7 @@ def check_guide(rel: str, text: str, parser: PageParser) -> None:
 # Frozen verification routes, their original styles/script and the reviewed guide data.
 PINNED = {
     "receiptly/index.html": "226c5257efa9f9425fb170c163e1ad7f08e48bf0a9c3fb75783c283f34975c2d",
-    "receiptly/privacy/index.html": "7a39c756b1066f5b61950df9d5c3c039363623d1914001355b01ae80cdea1db7",
+    "receiptly/privacy/index.html": "8650acf0cf752df1b96fa592b085876ddbdfdad539c5faa51d5c9b67b2f06b25",
     "receiptly/support/index.html": "948d0c237ab03fea671b3d008338d1dd7238addbc04e586f5077858aa9c763d5",
     "google94a97da9f76f3a51.html": "1c9a7b0c7feade5d70564381f245772d42969864ce216391997d104058ff2073",
     "data/pocketslip-guides.json": "37f0d7ea49752fc7ab2217b76aee9c1e48f44cec28b751fa8720475e867d51cd",
