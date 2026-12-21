@@ -220,6 +220,57 @@
         ]
       },
       {
+        "title": "Hide Prices When Sharing a Gift Receipt on iPhone",
+        "blocks": [
+          {
+            "paragraph": "Need to hand over proof of purchase on iPhone without revealing what you paid? Pocketslip lets you send a clean <code>.pocketslip</code> gift receipt directly through Apple's native iOS Share Sheet (AirDrop, Messages, or Mail — zero Yuza Studios servers), with prices, tax, and the original receipt photo automatically hidden."
+          },
+          {
+            "paragraph": "<strong>Send a price-hidden gift receipt (3 taps on iPhone):</strong>"
+          },
+          {
+            "tag": "ol",
+            "items": [
+              "<strong>Open the receipt and tap Share Receipt:</strong> Pick the scanned paper slip or saved order receipt inside Pocketslip.",
+              "<strong>Switch on Hide prices (gift receipt):</strong> Toggle gift mode on and add an optional note (such as <em>For return</em>).",
+              "<strong>Tap Share to Pocketslip:</strong> Send the <code>.pocketslip</code> file via AirDrop, Messages, or Mail through Apple's native iOS Share Sheet — zero Yuza Studios servers."
+            ]
+          },
+          {
+            "paragraph": "<strong>What your recipient does (2 taps, free):</strong> Tap the <code>.pocketslip</code> file on iPhone to open an instant <strong>Quick Look preview</strong> with prices hidden, then tap <strong>Save to My Receipts</strong> in Pocketslip free without counting toward their <strong>5-scan monthly free limit</strong>."
+          },
+          {
+            "paragraph": "<em><strong>Scope &amp; store rules:</strong> <strong>Hide prices (gift receipt)</strong> applies to <strong>Share to Pocketslip</strong> (<code>.pocketslip</code>) files on iPhone only in Pocketslip 1.3; <strong>Share Photo or PDF</strong> does not hide prices. Store return rules still apply — some retailers require the original receipt or payment card.</em>"
+          }
+        ],
+        "table": [
+          [
+            "Gift Receipt Detail",
+            "Gift Mode (.pocketslip)"
+          ],
+          [
+            "<strong>Totals, line prices, tax &amp; tip</strong>",
+            "Stripped automatically"
+          ],
+          [
+            "<strong>Payment method &amp; last 4</strong>",
+            "Stripped automatically"
+          ],
+          [
+            "<strong>Original receipt photo &amp; extra pages</strong>",
+            "Omitted so printed prices never leak"
+          ],
+          [
+            "<strong>Store name, purchase date &amp; item names</strong>",
+            "Kept for exchanges and records"
+          ],
+          [
+            "<strong>Detected return barcode &amp; return/warranty deadlines</strong>",
+            "Kept alongside your optional note"
+          ]
+        ]
+      },
+      {
         "title": "How It Works in 3 Steps",
         "blocks": [
           {
@@ -256,7 +307,7 @@
           },
           {
             "question": "Can I share a receipt with a family member without showing what I paid?",
-            "answer": "Yes. Pocketslip lets you export a .pocketslip Quick Look receipt file with an option to hide gift prices."
+            "answer": "Yes. On iPhone, tap Share Receipt, switch on Hide prices (gift receipt), add an optional note, and tap Share to Pocketslip via Apple's native iOS Share Sheet (AirDrop, Messages, or Mail — zero Yuza Studios servers). The .pocketslip file strips totals, line prices, tax/tip, and payment method/last 4, and omits the original receipt photo and extra pages while keeping the store name, purchase date, item names, detected return barcode, return and warranty deadlines, and your note. Recipients preview via Quick Look and tap Save to My Receipts free without counting toward their 5-scan monthly free limit. Hide prices applies to Share to Pocketslip (.pocketslip) only (not Share Photo or PDF). Store return rules still apply — some retailers require the original receipt or payment card."
           },
           {
             "question": "Do I need to create an account or link my credit card?",
@@ -309,10 +360,10 @@
             },
             {
               "@type": "Question",
-              "name": "Can I share a gift receipt without revealing the price?",
+              "name": "Can I share a receipt with a family member without showing what I paid?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. You can share a .pocketslip Quick Look receipt file with optional hidden gift prices."
+                "text": "Yes. On iPhone, tap Share Receipt, switch on Hide prices (gift receipt), add an optional note, and tap Share to Pocketslip via Apple's native iOS Share Sheet (AirDrop, Messages, or Mail — zero Yuza Studios servers). The .pocketslip file strips totals, line prices, tax/tip, and payment method/last 4, and omits the original receipt photo and extra pages while keeping the store name, purchase date, item names, detected return barcode, return and warranty deadlines, and your note. Recipients preview via Quick Look and tap Save to My Receipts free without counting toward their 5-scan monthly free limit. Hide prices applies to Share to Pocketslip (.pocketslip) only (not Share Photo or PDF). Store return rules still apply — some retailers require the original receipt or payment card."
               }
             }
           ]

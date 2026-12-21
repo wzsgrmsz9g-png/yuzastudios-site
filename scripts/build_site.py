@@ -169,7 +169,12 @@ def build(dest):
     routes.extend(f'pocketslip/{slug}/' for slug in GUIDES)
     entries = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path in routes:
-        modified = '2026-10-15' if path.startswith('receiptly/') else '2026-12-19'
+        if path.startswith('receiptly/'):
+            modified = '2026-10-15'
+        elif path == 'pocketslip/holiday-return-tracker/':
+            modified = '2026-12-21'
+        else:
+            modified = '2026-12-19'
         entries.append(f'  <url><loc>{HOST}{path}</loc><lastmod>{modified}</lastmod></url>')
     write(dest / 'sitemap.xml', '\n'.join(entries + ['</urlset>']))
 
