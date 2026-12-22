@@ -386,7 +386,8 @@ def check_html(pages: list[Path]) -> None:
             if rel in FLAGSHIP:
                 prefix = "./" if rel == "index.html" else "../" * rel.count("/")
                 styles = [prefix + "css/flagship.css"] + ([prefix + "css/v3-instruments.css"] if rel in INSTRUMENTED else [])
-            for required in ("No tracking cookies, ad pixels, or third-party trackers.",
+            for required in ("No tracking cookies, ad pixels, or cross-site trackers.",
+                             "Cookieless site analytics via Cloudflare.",
                              "Yuza Studios is the studio name of Clay Cavanagh, the developer listed on the App Store.",
                              f'href="{support}"', f'id="{wordmark}"', 'href="#main-content"',
                              f'name="theme-color" content="{theme}"'):
