@@ -1,24 +1,26 @@
 # Yuza Studios
 
-> Yuza Studios makes iOS apps. Clay Cavanagh is the developer listed on the App Store.
+> Yuza Studios builds private, on-device iOS apps. Clay Cavanagh is the developer listed on the App Store.
 
 ## Available on the App Store
 
-- [Pocketslip 1.3](https://yuzastudios.com/pocketslip/): An iPhone receipt scanner with return reminders and free CSV and summary PDF exports. Apple Vision OCR and SwiftData run locally. Optional iCloud sync and direct Outlook connections use zero Yuza Studios servers. Data Not Collected.
-- [Swirlbud 1.0](https://yuzastudios.com/swirlbud/): For parents on iPhone and iPad. Create coloring pages from family photos offline. Sample pages and the first three photos are free. Optional one-time unlock behind a parent gate. Data Not Collected.
+- [Pocketslip 1.3](https://yuzastudios.com/pocketslip/): An iPhone receipt scanner with price-hidden .pocketslip gift receipt sharing (AirDrop/Messages/Mail; store rules apply), return and 1-year warranty reminders, and free CSV and summary PDF exports. Apple Vision OCR and SwiftData run locally. Optional iCloud sync and direct Outlook connections use zero Yuza Studios servers. Free (5 scans/mo) or optional Pro (US$4.99/mo, US$29.99/yr with 7-day trial, or US$49.99 Lifetime single account). Data Not Collected.
+- [Swirlbud 1.0](https://yuzastudios.com/swirlbud/): For parents on iPhone and iPad (ages 5 and under). Turn family photos into calm coloring pages completely offline. Bundled sample pages and the first 3 own photos are free; optional US$4.99 one-time Unlock Swirlbud behind a parent gate (no subscription, Family Sharing ON). Zero-Network, Data Not Collected.
 
 ## Pocketslip guides
 
-- [Private receipt scanning](https://yuzastudios.com/pocketslip/private-receipt-scanner/)
-- [Holiday returns](https://yuzastudios.com/pocketslip/holiday-return-tracker/)
-- [Tax prep exports](https://yuzastudios.com/pocketslip/tax-receipt-csv-export/)
+- [Private receipt scanning](https://yuzastudios.com/pocketslip/private-receipt-scanner/): How Pocketslip scans paper slips and personal Outlook receipts locally on iPhone with no account, no bank login, and optional one-time Lifetime Pro.
+- [Holiday returns & gift receipts](https://yuzastudios.com/pocketslip/holiday-return-tracker/): Track gift return windows and 1-year warranties with 3-day and 1-day local alerts, Counter Pass, and price-hidden .pocketslip gift receipt sharing.
+- [Tax prep CSV & PDF exports](https://yuzastudios.com/pocketslip/tax-receipt-csv-export/): Export date-range CSV, line-items CSV, and summary PDF files with tax totals by type (sales tax, VAT, or GST/HST) free on iPhone.
 
 ## Coming soon
 
-- [Forge Strength](https://yuzastudios.com/forge/)
-- [CantoTalk](https://yuzastudios.com/cantotalk/) (outside mainland China)
-- [Little Atlas](https://yuzastudios.com/littleatlas/)
-- [ChromaClear](https://yuzastudios.com/chromaclear/)
+- [Forge Strength](https://yuzastudios.com/forge/): Offline barbell and dumbbell strength training log for iPhone with a 100% free Apple Watch companion. No account, no ads, Data Not Collected. General workout logging only; not medical advice.
+  - [Offline workout tracker guide](https://yuzastudios.com/forge/offline-workout-tracker/): Why lifters log sets offline on iPhone with no account, no ads, and free core logging.
+  - [Free Apple Watch workout tracker guide](https://yuzastudios.com/forge/free-apple-watch-workout-tracker/): Log barbell and dumbbell sets, run rest timers with wrist haptics, and sync to iPhone and Apple Health with Forge Strength's 100% free Apple Watch companion.
+- [CantoTalk](https://yuzastudios.com/cantotalk/): Practice everyday Hong Kong Cantonese offline on iPhone and iPad with Jyutping, built-in iOS Hong Kong system voice, and on-device recording. Planned for regions outside Mainland China. Data Not Collected.
+- [Little Atlas](https://yuzastudios.com/littleatlas/): Coming soon.
+- Bytekin: An original game in development at Yuza Studios. Coming Soon.
 
 ## Studio and support
 

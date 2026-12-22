@@ -1,3 +1,6 @@
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../fonts/plus-jakarta-sans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../fonts/plus-jakarta-sans-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -1249,4 +1252,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .home-hero .lead-copy { line-height: 1.5; }
   .home-hero .hero-cta-row { gap: 8px; }
   .trust-chips { column-gap: 4px; }
+}
+
+/* Flagship v3 coming-soon stubs: canonical icon + verified feature list */
+.lab-hero-icon { width: 96px; height: 96px; border-radius: 22.37%; box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14); margin-bottom: 20px; }
+.lab-points { margin: 20px 0 0; padding-left: 1.2em; display: grid; gap: 8px; color: var(--ink-secondary); }
+.lab-note { margin: 16px 0 0; color: var(--ink-secondary); }
+body.page-cantotalk {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans);
 }

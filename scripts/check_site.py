@@ -19,7 +19,34 @@ FLAGSHIP = {
     "index.html": ("Organization", "Yuza Studios", "#05070B"),
     "pocketslip/index.html": ("SoftwareApplication", "Pocketslip", "#05070B"),
     "swirlbud/index.html": ("SoftwareApplication", "Swirlbud", "#FAF6EE"),
+    "forge/index.html": ("MobileApplication", "Forge Strength", "#090B0A"),
+    "forge/offline-workout-tracker/index.html": ("MobileApplication", "Forge Strength", "#090B0A"),
+    "forge/free-apple-watch-workout-tracker/index.html": ("MobileApplication", "Forge Strength", "#090B0A"),
 }
+# Flagship pages that mount the v3 interactive instruments (js/v3-instruments.js + css/v3-instruments.css).
+INSTRUMENTED = {"index.html", "pocketslip/index.html", "swirlbud/index.html", "forge/index.html"}
+# Pre-launch Forge Strength pages: coming soon, no store links or downloadUrl until READY_FOR_SALE.
+PRELAUNCH = ("forge/index.html", "forge/offline-workout-tracker/index.html", "forge/free-apple-watch-workout-tracker/index.html")
+SWIRLBUD_STORE = "https://apps.apple.com/app/id6820383163"
+FORGE_BANNED = re.compile(
+    r"\b(?:AI|Smart|Algorithm|Coach|Ready|Readiness|HRV|Epley|Rogue|Eleiko|Garmin|Whoop|freeweek)\b|recovery score|"
+    r"Progression Advisor|Live Activit|Plate Sleeve|Muscle Map|PR Share|iPhone Duo|\$1\.99|\$2\.50|\$19\.99|\b1\.4\b",
+    re.IGNORECASE,
+)
+POCKETSLIP_BANNED = ("Core Data", "native AI", "100% free", "Most receipt apps", "Share Gift PDF", "Android", "1.3.1")
+CANTOTALK_BANNED = re.compile(
+    r"native speaker|real speaker|recorded in Hong Kong|studio recording|\bAI\b|live partner|\bDuo\b|14\.99", re.IGNORECASE)
+LOCALE_BANNED = re.compile(r"\bCanadian\b|Built in Canada|CA\$|\bCAD\b|YuZa")
+
+
+def strip_comments(markup: str) -> str:
+    """Launch-day swap comments may hold future store links and prices; visible markup may not."""
+    return re.sub(r"<!--.*?-->", "", markup, flags=re.S)
+
+
+def visible_text(markup: str) -> str:
+    body = re.sub(r"<(script|style)\b.*?</\1>", " ", strip_comments(markup), flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body)))
 GUIDE_CAMPAIGNS = {
     "pocketslip/private-receipt-scanner/index.html": "seo-private-scanner",
     "pocketslip/holiday-return-tracker/index.html": "seo-return-tracker",
@@ -235,6 +262,7 @@ def check_pages() -> list[Path]:
         ROOT / ".github" / "workflows" / "pages.yml",
     ]
     expected.extend(ROOT / rel for rel in GUIDE_CAMPAIGNS)
+    expected.extend(ROOT / rel for rel in PRELAUNCH[1:])
     for slug in slugs:
         expected.append(ROOT / slug / "index.html")
         expected.append(ROOT / slug / "privacy" / "index.html")
@@ -285,36 +313,23 @@ def check_html(pages: list[Path]) -> None:
         if rel in GUIDE_CAMPAIGNS:
             check_guide(rel, text, parser)
         elif rel in FLAGSHIP:
-            kind, name, _ = FLAGSHIP[rel]
-            canonical = "https://yuzastudios.com/" + rel[:-len("index.html")]
-            if f'<link rel="canonical" href="{canonical}">' not in text:
-                fail(f"{rel} incorrect canonical")
-            try:
-                [block] = parser.schemas
-                schema = json.loads(block)
-                if (schema["@context"], schema["@type"], schema["name"], schema["url"]) != (
-                        "https://schema.org", kind, name, canonical):
-                    fail(f"{rel} incorrect flagship metadata")
-                if kind == "SoftwareApplication":
-                    store = schema["downloadUrl"]
-                    if not any(href.split("?")[0] == store for href in parser.hrefs):
-                        fail(f"{rel} download URL differs from store link")
-            except (KeyError, TypeError, ValueError) as exc:
-                fail(f"{rel} invalid JSON-LD: {exc}")
+            check_flagship_schema(rel, text, parser)
         elif parser.schemas:
             fail(f"{rel} unexpected inline JSON-LD")
         legacy = rel.startswith("receiptly/")
-        expected_js = "js/site.js" if legacy else "js/studio.js"
+        expected_js = ["js/site.js" if legacy else "js/studio.js"]
         if rel in FLAGSHIP:
-            expected_js = "js/flagship.js"
-        if len(ext_scripts) != 1 or not ext_scripts[0].endswith(expected_js):
+            expected_js = ["js/flagship.js"] + (["js/v3-instruments.js"] if rel in INSTRUMENTED else [])
+        if len(ext_scripts) != len(expected_js) or not all(s.endswith(e) for s, e in zip(ext_scripts, expected_js)):
             fail(f"{rel} must load only {expected_js}, found {parser.script_srcs}")
-        elif ext_scripts[0].startswith(("http://", "https://", "//")):
-            fail(f"{rel} loads a remote script")
         else:
-            script_target = resolve_href(page, ext_scripts[0], ROOT)
-            if script_target is None or not script_target.exists():
-                fail(f"{rel} missing local script {ext_scripts[0]}")
+            for src in ext_scripts:
+                if src.startswith(("http://", "https://", "//")):
+                    fail(f"{rel} loads a remote script")
+                    continue
+                script_target = resolve_href(page, src, ROOT)
+                if script_target is None or not script_target.exists():
+                    fail(f"{rel} missing local script {src}")
         if rel == "receiptly/index.html":
             if inline_count != 1 or len(parser.inline_scripts) != 1:
                 fail(f"{rel} must have exactly one inline ct/banner script, found {inline_count}")
@@ -369,7 +384,8 @@ def check_html(pages: list[Path]) -> None:
             theme = FLAGSHIP[rel][2] if rel in FLAGSHIP else "#0B101B"
             styles = ["/css/tokens.css", "/css/studio.css"]
             if rel in FLAGSHIP:
-                styles = ["./css/flagship.css" if rel == "index.html" else "../css/flagship.css"]
+                prefix = "./" if rel == "index.html" else "../" * rel.count("/")
+                styles = [prefix + "css/flagship.css"] + ([prefix + "css/v3-instruments.css"] if rel in INSTRUMENTED else [])
             for required in ("No tracking cookies, ad pixels, or third-party trackers.",
                              "Yuza Studios is the studio name of Clay Cavanagh, the developer listed on the App Store.",
                              f'href="{support}"', f'id="{wordmark}"', 'href="#main-content"',
@@ -380,6 +396,10 @@ def check_html(pages: list[Path]) -> None:
                 fail(f"{rel} shared assets or footer missing")
             if re.search(r'YuZa Studio\b|\+1 587|proto-tab|data-nav-view|\{\{|Calgary|\bLLC\b|®', text):
                 fail(f"{rel} stale brand, contact or prototype content")
+            if LOCALE_BANNED.search(visible_text(text)):
+                fail(f"{rel} non-global locale or legacy YuZa brand string")
+            if "<!--" in text:
+                fail(f"{rel} built HTML must not contain HTML comments")
             if ("Alberta, Canada" in text) != (rel == "privacy/index.html"):
                 fail(f"{rel} incorrect legal location")
         if 'property="og:image" content="https://yuzastudios.com/og-image.png"' not in text:
@@ -586,6 +606,48 @@ def check_deploy_files() -> None:
             fail(f"sitemap missing {path}")
 
 
+def check_flagship_schema(rel: str, text: str, parser: PageParser) -> None:
+    kind, name, _ = FLAGSHIP[rel]
+    canonical = "https://yuzastudios.com/" + rel[:-len("index.html")]
+    if f'<link rel="canonical" href="{canonical}">' not in text:
+        fail(f"{rel} incorrect canonical")
+    try:
+        [block] = parser.schemas
+        schema = json.loads(block)
+        if schema["@context"] != "https://schema.org":
+            fail(f"{rel} JSON-LD context must be https://schema.org")
+        nodes = schema["@graph"]
+        types = [node["@type"] for node in nodes]
+        [main] = [node for node in nodes if node["@type"] == kind]
+        if (main["name"], main["url"]) != (name, canonical):
+            fail(f"{rel} incorrect flagship metadata")
+        if rel == "index.html":
+            if "WebSite" not in types or main.get("email") != "support@yuzastudios.com":
+                fail(f"{rel} needs Organization + WebSite JSON-LD")
+        elif "FAQPage" not in types:
+            fail(f"{rel} missing FAQPage JSON-LD")
+        if kind == "SoftwareApplication":
+            store = main["downloadUrl"]
+            if not any(href.split("?")[0] == store for href in parser.hrefs):
+                fail(f"{rel} download URL differs from store link")
+        if rel in PRELAUNCH:
+            if {"downloadUrl", "installUrl"} & set(main):
+                fail(f"{rel} pre-launch JSON-LD must omit downloadUrl and installUrl")
+            offers = main.get("offers")
+            offer_list = offers if isinstance(offers, list) else ([offers] if isinstance(offers, dict) else [])
+            if any(str(o.get("price", "")) != "0" for o in offer_list):
+                fail(f"{rel} pre-launch JSON-LD must only include Free Core price 0 offer")
+        visible = visible_text(text)
+        for node in nodes:
+            if node["@type"] != "FAQPage":
+                continue
+            for item in node["mainEntity"]:
+                if item["name"] not in visible or item["acceptedAnswer"]["text"] not in visible:
+                    fail(f"{rel} FAQ JSON-LD not mirrored by visible text: {item['name']}")
+    except (KeyError, TypeError, ValueError) as exc:
+        fail(f"{rel} invalid JSON-LD: {exc}")
+
+
 def check_guide(rel: str, text: str, parser: PageParser) -> None:
     canonical = "https://yuzastudios.com/" + rel[:-len("index.html")]
     store = f"https://apps.apple.com/app/apple-store/id6820168505?pt=119193405&ct={GUIDE_CAMPAIGNS[rel]}&mt=8"
@@ -599,7 +661,7 @@ def check_guide(rel: str, text: str, parser: PageParser) -> None:
             app, faq = schema["@graph"]
             if (schema["@context"] != "https://schema.org" or app["@type"] != "MobileApplication"
                     or app["url"] != canonical or app["installUrl"] != store
-                    or app["image"] != "https://yuzastudios.com/assets/apps/icons/receiptly.webp"
+                    or app["image"] != "https://yuzastudios.com/assets/studio/pocketslip.webp"
                     or faq["@type"] != "FAQPage" or not faq["mainEntity"]):
                 fail(f"{rel} invalid app or FAQ metadata")
         except (ValueError, KeyError, TypeError) as exc:
@@ -623,7 +685,7 @@ PINNED = {
     "receiptly/privacy/index.html": "8650acf0cf752df1b96fa592b085876ddbdfdad539c5faa51d5c9b67b2f06b25",
     "receiptly/support/index.html": "948d0c237ab03fea671b3d008338d1dd7238addbc04e586f5077858aa9c763d5",
     "google94a97da9f76f3a51.html": "1c9a7b0c7feade5d70564381f245772d42969864ce216391997d104058ff2073",
-    "data/pocketslip-guides.json": "b6fd3b9cddc951c4c6f2b342847e89d247248b5537fae6853af485e71d831aa2",
+    "data/pocketslip-guides.json": "d54ac909f80ed1f3eb273735abbbb957a2b8f1ccd1da78d2a309c430be2c0696",
     "css/site.css": "5dc4130a461cce8f30e6d87070aa302beb02245d7001823fe2a454144ac06ebb",
     "js/site.js": "67115045daeb4100453852a4dd9c1f90555365824f8dc1d61733494ff910332b",
 }
@@ -646,27 +708,57 @@ def check_studio(module, pages):
                 fail(f"low contrast {ink} on {bg}")
     if contrast(tokens["--ink-on-gold"], tokens["--gold"]) < 4.5:
         fail("low contrast store button")
-    for bundle in ("studio", "flagship"):
+    for bundle in ("studio", "flagship", "v3-instruments"):
         js = (ROOT / f"js/{bundle}.js").read_text()
         css = (ROOT / f"css/{bundle}.css").read_text()
         if "prefers-reduced-motion" not in css or re.search(r'https?://|@import', css.replace("http://www.w3.org/2000/svg", "")):
-            fail("motion fallback missing or remote CSS")
-        for token in ("IntersectionObserver", "URLSearchParams", "/^[a-z0-9-]{2,40}$/", "aria-pressed", "aria-selected"):
-            if token not in js:
-                fail(f"{bundle}.js missing {token}")
+            fail(f"{bundle}: motion fallback missing or remote CSS")
+        if bundle != "v3-instruments":
+            for token in ("IntersectionObserver", "URLSearchParams", "/^[a-z0-9-]{2,40}$/", "aria-pressed", "aria-selected"):
+                if token not in js:
+                    fail(f"{bundle}.js missing {token}")
         for token in ("document.cookie", "localStorage", "sessionStorage", "indexedDB", "sendBeacon", "fetch(", "XMLHttpRequest", "gtag", "https://", "http://"):
-            if token in js:
+            if token in js.replace("http://www.w3.org/2000/svg", ""):
                 fail(f"{bundle}.js contains {token}")
+    for path in ("assets/apps/icons/bytekin.webp", "assets/apps/forge/watch-active-set.webp",
+                 "assets/apps/forge/watch-rest-ring.webp", "assets/apps/forge/watch-workout-done.webp",
+                 "assets/apps/icons/receiptly.webp"):
+        if not (ROOT / path).exists():
+            fail(f"missing asset {path}")
     live = {slug for slug, app in module.APPS.items() if app["live"] and app["appleId"]}
     if live != {"swirlbud", "pocketslip"}:
         fail("unexpected live app list")
-    for slug in module.LAB:
-        text = (ROOT / slug / "index.html").read_text()
-        if "Coming soon" not in text or "apps.apple.com" in text or "$" in text:
-            fail(f"{slug} is not a coming-soon page")
-    parent = re.sub(r"<svg.*?</svg>", "", (ROOT / "swirlbud/index.html").read_text(), flags=re.S)
-    # The parent demo is limited to the shipped icon and fictional cat artwork.
-    expected_images = ["../assets/studio/swirlbud.webp"] + [
+    for rel in [f"{slug}/index.html" for slug in module.LAB] + list(PRELAUNCH):
+        text = (ROOT / rel).read_text()
+        if ("Coming soon" not in text or "apps.apple.com" in text or "$" in text
+                or "download-on-the-app-store" in text or "data-app-store-link" in text):
+            fail(f"{rel} is not a coming-soon page")
+        if rel.startswith("forge/"):
+            if FORGE_BANNED.search(visible_text(text)) or "General workout logging only; not medical advice." not in text:
+                fail(f"{rel} Forge Strength 1.3 scope or banned term")
+            if re.search(r"\bForge\b(?! Strength| Plus| servers)", visible_text(text)):
+                fail(f"{rel} uses bare Forge instead of Forge Strength")
+    if CANTOTALK_BANNED.search(visible_text((ROOT / "cantotalk/index.html").read_text())):
+        fail("cantotalk claim sheet banned term")
+    for path in ["index.html", "pocketslip/index.html", *GUIDE_CAMPAIGNS]:
+        page_text = visible_text((ROOT / path).read_text())
+        # The homepage also lists Forge Strength's free Watch app, so "100% free" is scoped to Pocketslip pages.
+        for bad in (b for b in POCKETSLIP_BANNED if not (path == "index.html" and b == "100% free")):
+            if bad in page_text:
+                fail(f"{path} Pocketslip 1.3 claim gate: {bad}")
+    home = (ROOT / "index.html").read_text()
+    if "chroma-clear.webp" in home or "bytekin.webp" not in home or "An original game in development at Yuza Studios." not in home:
+        fail("homepage lab ledger must show the Bytekin teaser instead of ChromaClear")
+    kids = (ROOT / "swirlbud/index.html").read_text()
+    kids_parser = PageParser()
+    kids_parser.feed(kids)
+    store_links = [h for h in kids_parser.hrefs if "apps.apple.com" in h]
+    if ("data-app-store-link" in kids or "data-ct-hub" in kids or not store_links
+            or any(h != SWIRLBUD_STORE for h in store_links)):
+        fail("Swirlbud store links must stay bare with zero attribution hooks")
+    parent = re.sub(r"<svg.*?</svg>", "", kids, flags=re.S)
+    # The parent demo is limited to the shipped icon, fictional cat artwork and the official Apple badge.
+    expected_images = ["../assets/studio/swirlbud.webp", "../assets/badges/download-on-the-app-store.svg"] + [
         f"../assets/swirlbud/{key}.webp"
         for key in ("photo", "wash-sunlit", "wash-meadow", "wash-berry", "wash-coast", "ink")
     ]

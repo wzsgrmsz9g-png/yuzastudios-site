@@ -2,12 +2,12 @@
   <div class="nav-inner">
     <a href="/" class="brand-lockup" aria-label="Yuza Studios Home">
       {{brand}}
-      <span class="brand-sub-word">Studios</span>
     </a>
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="/" class="nav-link">Home</a>
       <a href="/pocketslip/" class="nav-link">Pocketslip</a>
       <a href="/swirlbud/" class="nav-link">Swirlbud</a>
+      <a href="/forge/" class="nav-link">Forge Strength</a>
       <a href="/privacy/" class="nav-link">Privacy</a>
       <a href="/support/" class="nav-link">Support</a>
     </nav>
@@ -22,6 +22,7 @@
     <a href="/">Home <span aria-hidden="true">→</span></a>
     <a href="/pocketslip/">Pocketslip <span aria-hidden="true">→</span></a>
     <a href="/swirlbud/">Swirlbud <span aria-hidden="true">→</span></a>
+    <a href="/forge/">Forge Strength <span aria-hidden="true">→</span></a>
     <a href="/privacy/">Privacy <span aria-hidden="true">→</span></a>
     <a href="/support/">Support <span aria-hidden="true">→</span></a>
     <a class="btn btn-primary" data-app-store-link href="{{store}}">Get Pocketslip on the App Store</a>

@@ -142,7 +142,7 @@
           "description": "Private on-device iPhone receipt scanner with no account, no bank login, Outlook email sync, return reminders, and free CSV/PDF export.",
           "url": "https://yuzastudios.com/pocketslip/private-receipt-scanner/",
           "installUrl": "https://apps.apple.com/app/apple-store/id6820168505?pt=119193405&ct=seo-private-scanner&mt=8",
-          "image": "https://yuzastudios.com/assets/apps/icons/receiptly.webp",
+          "image": "https://yuzastudios.com/assets/studio/pocketslip.webp",
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -327,7 +327,7 @@
           "description": "Track holiday gift returns, exchange deadlines, and 1-year warranties on iPhone with 3-day and 1-day local alerts, Counter Pass view, and on-device privacy.",
           "url": "https://yuzastudios.com/pocketslip/holiday-return-tracker/",
           "installUrl": "https://apps.apple.com/app/apple-store/id6820168505?pt=119193405&ct=seo-return-tracker&mt=8",
-          "image": "https://yuzastudios.com/assets/apps/icons/receiptly.webp",
+          "image": "https://yuzastudios.com/assets/studio/pocketslip.webp",
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -464,7 +464,7 @@
           "description": "Scan paper and Outlook email receipts on iPhone and export date-range CSV, line-items CSV, and summary PDF files with tax totals free. No bank login required.",
           "url": "https://yuzastudios.com/pocketslip/tax-receipt-csv-export/",
           "installUrl": "https://apps.apple.com/app/apple-store/id6820168505?pt=119193405&ct=seo-tax-csv-export&mt=8",
-          "image": "https://yuzastudios.com/assets/apps/icons/receiptly.webp",
+          "image": "https://yuzastudios.com/assets/studio/pocketslip.webp",
           "offers": {
             "@type": "Offer",
             "price": "0",

@@ -2,8 +2,7 @@
   <div class="container">
     <div class="footer-top">
       <a href="/" class="brand-lockup" aria-label="Yuza Studios">
-        <svg viewBox="0 0 1260 512" aria-hidden="true"><use href="#wordmark"/></svg>
-        <span class="brand-sub-word">Studios</span>
+        <svg viewBox="0 0 2508 512" aria-hidden="true" focusable="false"><use href="#wordmark"/></svg>
       </a>
       <div class="social-row" aria-label="Yuza Studios social channels">
         <a class="social-btn" href="https://x.com/realYuzaStudios" aria-label="Yuza Studios on X">

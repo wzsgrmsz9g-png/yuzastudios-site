@@ -1,0 +1,254 @@
+{
+  "": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://yuzastudios.com/#organization",
+        "name": "Yuza Studios",
+        "url": "https://yuzastudios.com/",
+        "email": "support@yuzastudios.com",
+        "logo": "https://yuzastudios.com/apple-touch-icon.png",
+        "sameAs": [
+          "https://x.com/realYuzaStudios",
+          "https://www.instagram.com/yuzastudios/",
+          "https://www.tiktok.com/@yuzastudios",
+          "https://www.youtube.com/@yuzastudios",
+          "https://www.facebook.com/people/Yuza-Studios/61597131833299/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://yuzastudios.com/#website",
+        "name": "Yuza Studios",
+        "url": "https://yuzastudios.com/",
+        "publisher": {
+          "@id": "https://yuzastudios.com/#organization"
+        }
+      }
+    ]
+  },
+  "pocketslip/": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Pocketslip",
+        "softwareVersion": "1.3",
+        "operatingSystem": "iOS",
+        "applicationCategory": "FinanceApplication",
+        "url": "https://yuzastudios.com/pocketslip/",
+        "downloadUrl": "https://apps.apple.com/app/apple-store/id6820168505",
+        "offers": [
+          { "@type": "Offer", "name": "Free Forever Tier", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Pocketslip Pro Monthly", "price": "4.99", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Pocketslip Pro Yearly", "price": "29.99", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Pocketslip Pro Lifetime", "price": "49.99", "priceCurrency": "USD" }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Yuza Studios",
+          "url": "https://yuzastudios.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Pocketslip upload my receipts to Yuza Studios servers?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Pocketslip 1.3 runs deterministic Apple Vision OCR and SwiftData storage locally on your iPhone with zero Yuza Studios servers and no bank login. Its App Store privacy label is Data Not Collected. Optional Pro iCloud Sync uses your own private Apple iCloud container." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is CSV and summary PDF export free in Pocketslip?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Date-range CSV, line-items CSV, and summary PDF exports with tax totals by type (sales tax, VAT, or GST/HST as printed on your receipts) are included on the free tier alongside 5 free scans or imports per month. Optional Pro adds unlimited scans and Accountant Pack ZIP bundles." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does price-hidden gift receipt sharing work in Pocketslip 1.3?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Tap Share Receipt on iPhone, turn on Hide prices (gift receipt), and tap Share to Pocketslip via Apple's native iOS Share Sheet (AirDrop, Messages, or Mail). The .pocketslip file strips totals, line prices, tax, tip, payment details, and original receipt photos while keeping store name, date, items, return barcode, deadlines, and your note. Recipients preview in Quick Look and save free without using monthly scans. Hide prices applies only to .pocketslip files, not Share Photo or PDF. Store return rules still apply — some retailers require the original receipt or payment card." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I buy Pocketslip Pro once instead of paying monthly?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Optional Pocketslip Pro is available as US$4.99/month, US$29.99/year with a 7-day free trial for eligible new subscribers, or a one-time US$49.99 Lifetime purchase for a single Apple Account (Family Sharing OFF). App Store shows local currency." }
+          }
+        ]
+      }
+    ]
+  },
+  "swirlbud/": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Swirlbud",
+        "softwareVersion": "1.0",
+        "operatingSystem": "iOS, iPadOS",
+        "applicationCategory": "EntertainmentApplication",
+        "url": "https://yuzastudios.com/swirlbud/",
+        "downloadUrl": "https://apps.apple.com/app/id6820383163",
+        "offers": [
+          { "@type": "Offer", "name": "Free to Start", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Unlock Swirlbud", "price": "4.99", "priceCurrency": "USD" }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Yuza Studios",
+          "url": "https://yuzastudios.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do my family photos leave my iPhone or iPad in Swirlbud 1.0?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Swirlbud 1.0 is Zero-Network and converts your family photos into coloring pages directly on your device. There are no ads, no accounts, no tracking, and its App Store privacy label is Data Not Collected." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is included free in Swirlbud 1.0, and what does Unlock Swirlbud cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Swirlbud 1.0 is free to download and includes all bundled sample coloring pages plus your first 3 own photos free. An optional US$4.99 one-time Unlock Swirlbud purchase unlocks unlimited own photos behind a parent gate, with no subscription and Family Sharing ON. App Store shows local currency." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the parent gate protect young children?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Unlock Swirlbud, Share, Save to Photos, Delete, Rate, and external links are placed behind a parent gate designed for grown-ups. The parent gate re-locks automatically whenever you leave or background the app." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Swirlbud 1.0 work offline on flights and road trips?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Because Swirlbud 1.0 makes zero network calls, sample pages, photo conversion, coloring, and your saved Album all work completely offline on iPhone and iPad." }
+          }
+        ]
+      }
+    ]
+  },
+  "forge/": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "name": "Forge Strength",
+        "softwareVersion": "1.3",
+        "operatingSystem": "iOS, watchOS",
+        "applicationCategory": "HealthApplication",
+        "description": "Offline barbell and dumbbell strength training logbook for iPhone with a 100% free Apple Watch companion. No account, no ads, Data Not Collected.",
+        "url": "https://yuzastudios.com/forge/",
+        "offers": {
+          "@type": "Offer",
+          "name": "Free Core & Apple Watch Companion",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Yuza Studios",
+          "url": "https://yuzastudios.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When will Forge Strength by Yuza Studios be available?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Forge Strength 1.3 is coming soon to the App Store for iPhone and Apple Watch. No account or pre-order is required; local pricing and download links will appear on this page as soon as it goes live." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the Forge Strength Apple Watch app free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Apple Watch companion is 100% free in Forge Strength 1.3, including set logging, a countdown rest timer with a rest-end wrist haptic, automatic iPhone sync, and optional Apple Health workout saving." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Forge Strength collect workout or health data?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Forge Strength runs offline with zero Forge servers, no account, and no ads, and carries Apple's Data Not Collected privacy label. Optional Apple Health syncing and iCloud plan-template sync remain inside your own Apple account." }
+          }
+        ]
+      }
+    ]
+  },
+  "forge/offline-workout-tracker/": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "name": "Forge Strength",
+        "softwareVersion": "1.3",
+        "operatingSystem": "iOS, watchOS",
+        "applicationCategory": "HealthApplication",
+        "description": "Offline workout tracker for iPhone and Apple Watch with no account, no ads, Data Not Collected, free core logging, and a 100% free Apple Watch companion.",
+        "url": "https://yuzastudios.com/forge/offline-workout-tracker/",
+        "offers": { "@type": "Offer", "name": "Free Core & Apple Watch Companion", "price": "0", "priceCurrency": "USD" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Yuza Studios",
+          "url": "https://yuzastudios.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Forge Strength work completely offline without an account?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Forge Strength by Yuza Studios requires no account, displays no ads, runs zero Forge servers, and carries Apple's Data Not Collected privacy label. You can log sets, run rest timers, and browse all 122 built-in exercises completely offline on iPhone and Apple Watch." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I buy Forge Strength once instead of paying a monthly subscription?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Core logging and the Apple Watch companion are free forever. If you want Forge Plus features (unlimited custom workouts, full chart history, Paste-a-Session import, rest-pause and drop sets, and the barbell plate calculator), you can choose a one-time Lifetime unlock (single Apple Account, Family Sharing not included) instead of Monthly or Yearly plans. App Store shows local currency at launch." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is included free vs. in Forge Plus?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Free includes unlimited workout logging, rest timers, the 100% free Apple Watch companion, 122 built-in exercises, the 4-session Home Gym Muscle Builder, 3 starter plans, up to 2 custom workouts, and the last 4 weeks of strength trends. Optional Forge Plus adds unlimited custom workouts and programs, full all-time chart history, Paste-a-Session text import, rest-pause and drop sets, and the barbell plate calculator." }
+          }
+        ]
+      }
+    ]
+  },
+  "forge/free-apple-watch-workout-tracker/": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "name": "Forge Strength",
+        "softwareVersion": "1.3",
+        "operatingSystem": "iOS, watchOS",
+        "applicationCategory": "HealthApplication",
+        "description": "Free Apple Watch barbell and dumbbell strength tracker with wrist set logging, countdown rest timers with rest-end haptic, iPhone sync, and optional Apple Health.",
+        "url": "https://yuzastudios.com/forge/free-apple-watch-workout-tracker/",
+        "offers": { "@type": "Offer", "name": "Free Core & Apple Watch Companion", "price": "0", "priceCurrency": "USD" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Yuza Studios",
+          "url": "https://yuzastudios.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the Forge Strength Apple Watch app really free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Apple Watch companion (set logging, countdown rest timer with rest-end haptic, iPhone sync, and optional Apple Health save) is 100% free in Forge Strength 1.3. Optional Forge Plus unlocks iPhone power features including unlimited custom workouts, full all-time chart history, Paste-a-Session import, rest-pause and drop sets, and the barbell plate calculator." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Forge Strength sync workouts to Apple Health?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. When you turn Apple Health integration on, Forge Strength saves completed workouts along with heart-rate and Activity ring data to Apple Health. Forge Strength never collects or sends health data to Yuza Studios servers (App Store privacy label: Data Not Collected)." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account or Wi-Fi at the gym to use the Apple Watch app?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Forge Strength runs offline on iPhone and Apple Watch with no account, no ads, and zero Yuza Studios servers." }
+          }
+        ]
+      }
+    ]
+  }
+}

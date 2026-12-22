@@ -20,8 +20,12 @@ function resize() {
 addEventListener('resize', resize);
 resize();
 
-const ct = new URLSearchParams(location.search).get('ct');
-if (ct && /^[a-z0-9-]{2,40}$/.test(ct)) {
+const params = new URLSearchParams(location.search);
+const ct = params.get('ct');
+const ppid = params.get('ppid');
+const validCt = ct && /^[a-z0-9-]{2,40}$/.test(ct);
+const validPpid = ppid && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(ppid);
+if (validCt || validPpid) {
   for (const a of document.querySelectorAll('a[data-app-store-link], a[href="/pocketslip/"]')) {
     const url = new URL(a.href);
     const hub = url.origin === location.origin && url.pathname === '/pocketslip/';
@@ -29,7 +33,8 @@ if (ct && /^[a-z0-9-]{2,40}$/.test(ct)) {
       && url.pathname === '/app/apple-store/id6820168505'
       && url.searchParams.get('pt') === '119193405';
     if (!hub && !pocketslip) continue;
-    url.searchParams.set('ct', ct);
+    if (validCt) url.searchParams.set('ct', ct);
+    if (validPpid) url.searchParams.set('ppid', ppid);
     a.href = url.href;
   }
 }

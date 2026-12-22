@@ -1,30 +1,56 @@
 #!/usr/bin/env python3
-"""Render Yuza Studios pages. The OAuth routes and their dependencies stay read-only."""
+"""Render Yuza Studios pages (Flagship v3). The OAuth routes and their dependencies stay read-only."""
 import json
 import re
-from html import escape as esc
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = 'https://yuzastudios.com/'
 GUIDES = json.loads((ROOT / 'data/pocketslip-guides.json').read_text())
 EDITORIAL = json.loads((ROOT / 'data/editorial.json').read_text())
+SCHEMA = json.loads((ROOT / 'data/schema.json').read_text())
 APPS = {a['slug']: a for a in json.loads((ROOT / 'data/apps.json').read_text())['apps']}
+
+# Minimal coming-soon routes rendered with the shared studio shell.
 LAB = {
-    'forge': ('Forge Strength', 'Plan strength workouts and log sets on iPhone and Apple Watch.'),
-    'cantotalk': ('CantoTalk', 'Practice everyday Hong Kong Cantonese on iPhone and iPad. Planned for regions outside mainland China.'),
-    'littleatlas': ('Little Atlas', 'Find family-friendly places, playgrounds and nursing rooms wherever you are.'),
-    'chromaclear': ('ChromaClear', 'A bright, satisfying color-matching puzzle game.'),
+    'cantotalk': ('CantoTalk', 'CantoTalk: Offline Hong Kong Cantonese | Yuza Studios',
+                  'Practice everyday Hong Kong Cantonese offline on iPhone and iPad with Jyutping, slow system voice, and on-device recording. Outside Mainland China.'),
+    'littleatlas': ('Little Atlas', 'Little Atlas | Coming Soon from Yuza Studios',
+                    'Little Atlas is coming soon from Yuza Studios. View support contact details and published privacy information.'),
+    'chromaclear': ('ChromaClear', 'ChromaClear | Coming soon from Yuza Studios',
+                    'A bright, satisfying color-matching puzzle game.'),
 }
+# Pre-launch Forge Strength pages: no store links until READY_FOR_SALE.
+PRELAUNCH = ('forge/', 'forge/offline-workout-tracker/', 'forge/free-apple-watch-workout-tracker/')
+# Sitemap dates: routes changed in Flagship v3 (bump to the deploy date at release).
+V3_LASTMOD = '2026-12-22'
+V3_ROUTES = {'', 'pocketslip/', 'swirlbud/', 'cantotalk/', 'littleatlas/', *PRELAUNCH}
+
+
+def esc(text):
+    return escape(str(text), quote=True)
+
+
+def text(value):
+    return escape(str(value), quote=False)
 
 
 def partial(name):
     return (ROOT / 'templates' / (name + '.inc')).read_text().strip()
 
 
-def write(path, text):
+def strip_html_comments(markup):
+    # Keep launch-day swap comments in templates/source only; strip from built production HTML.
+    cleaned = re.sub(r'^[ \t]*<!--.*?-->[ \t]*\n?', '', markup, flags=re.S | re.M)
+    return re.sub(r'<!--.*?-->', '', cleaned, flags=re.S)
+
+
+def write(path, markup):
+    if path.suffix == '.html':
+        markup = strip_html_comments(markup)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text.rstrip() + '\n', encoding='utf-8')
+    path.write_text(markup.rstrip() + '\n', encoding='utf-8')
 
 
 def apple_id(slug):
@@ -34,6 +60,275 @@ def apple_id(slug):
     return app['appleId']
 
 
+PS_STORE = f'https://apps.apple.com/app/apple-store/id{apple_id("pocketslip")}?pt=119193405&ct=yuzastudios-web&mt=8'
+SB_STORE = f'https://apps.apple.com/app/id{apple_id("swirlbud")}'
+
+
+def compact_path(match):
+    # Inline copy only: integer path units are sub-0.03px at the 28px lockup height (asset file untouched).
+    data = re.sub(r'-?\d+\.\d+', lambda n: str(round(float(n.group()))), match.group(1))
+    data = re.sub(r'(L(-?\d+) (-?\d+) )(?:L\2 \3 )+', r'\1', data + ' ')
+    return 'd="' + data.strip() + '"'
+
+
+def lockup(group_id, variant='dark'):
+    svg = (ROOT / f'svg/yuza-lockup-{variant}.svg').read_text().strip()
+    inner = re.sub(r'd="([^"]*)"', compact_path, re.sub(r'^<svg[^>]*>', '', svg).replace('</svg>', ''))
+    return f'<svg viewBox="0 0 2508 512" aria-hidden="true" focusable="false"><g id="{group_id}">{inner}</g></svg>'
+
+
+def schema_block(route, indent='  '):
+    data = json.dumps(SCHEMA[route], ensure_ascii=False, indent=2).replace('<', '\\u003c')
+    return f'{indent}<script type="application/ld+json">\n{data}\n{indent}</script>'
+
+
+def faq(route):
+    """Visible FAQ rendered from the same JSON-LD source for exact parity."""
+    graph = SCHEMA[route]['@graph']
+    items = next(node for node in graph if node['@type'] == 'FAQPage')['mainEntity']
+    rows = [
+        f'      <details>\n        <summary>{text(q["name"])}</summary>\n        <p>{text(q["acceptedAnswer"]["text"])}</p>\n      </details>'
+        for q in items
+    ]
+    return '<div class="faq">\n' + '\n'.join(rows) + '\n    </div>'
+
+
+# ---------------------------------------------------------------------------
+# Receipt X-Ray static fallbacks (fictional Apple 2.3.9 demo data, COPY-DECK 2.3)
+# ---------------------------------------------------------------------------
+RECEIPTS = {
+    'vellorin': {
+        'merchant': 'Vellorin Grocers', 'sub': '418 ALDERBROOK LANE · STORE #014 · REG 03',
+        'lock': 'LOCKED · APPLE VISION OCR', 'date': 'Dec 10, 2026', 'category': 'Groceries',
+        'lines': [('2% MILK 4L', '6.49', True), ('SOURDOUGH BOULE', '5.50', False), ('FREE RANGE EGGS 12', '6.29', False),
+                  ('HONEYCRISP APPLES', '7.15', False), ('ROASTED COFFEE 340G', '13.99', False),
+                  ('BABY SPINACH 142G', '4.99', False), ('SALTED BUTTER 454G', '5.49', False)],
+        'totals': [('SUBTOTAL', '$49.90'), ('Tax (5%)', '$2.50'), ('TOTAL', '$52.40')], 'tax': '$2.50', 'total': '$52.40',
+        'badge': 'PRICE SHIFT DETECTED · LOCAL HISTORY', 'headline': '2% Milk 4L +18% ($5.49 → $6.49)',
+        'detail': 'Compared automatically against your prior Vellorin Grocers slips stored in local SwiftData with zero cloud lookup.',
+        'csv': ('date,merchant,subtotal,tax,total,note', '"2026-12-10","Vellorin Grocers",49.90,2.50,52.40,"Milk +18%"'),
+    },
+    'kestrelby': {
+        'merchant': 'Kestrelby Hardware', 'sub': '210 CEDAR MILL RD · REGISTER 02',
+        'lock': 'LOCKED · RETURN & WARRANTY DETECTED', 'date': 'Dec 7, 2026', 'category': 'Tools & Home',
+        'lines': [('ORBITAL DETAIL SANDER', '112.00', True), ('120-GRIT SANDING PADS', '10.86', False),
+                  ('RETURN WINDOW: 14 DAYS', 'DEC 21', True), ('1-YR MFR WARRANTY', 'DEC 2027', False)],
+        'totals': [('SUBTOTAL', '$122.86'), ('Tax (5%)', '$6.14'), ('TOTAL', '$129.00')], 'tax': '$6.14', 'total': '$129.00',
+        'badge': 'RETURN COUNTDOWN · 1 DAY LEFT', 'headline': 'Return window ends tomorrow · Counter Pass ready',
+        'detail': 'Local 3-day and 1-day alerts plus a 1-tap Counter Pass till view. Return dates are estimates — check store rules.',
+        'csv': ('date,merchant,subtotal,tax,total,return_by', '"2026-12-07","Kestrelby Hardware",122.86,6.14,129.00,"Dec 21"'),
+    },
+}
+
+
+def xray_fallback(key):
+    r = RECEIPTS[key]
+    flagged = ' class="is-flagged"'
+    grand = ' class="grand"'
+    lines = '\n'.join(
+        f'              <li{flagged if flag else ""}><span>{text(name)}</span><span>{text(price)}</span></li>'
+        for name, price, flag in r['lines'])
+    totals = '\n'.join(
+        f'              <div{grand if i == 2 else ""}><span>{text(label)}</span><span>{text(value)}</span></div>'
+        for i, (label, value) in enumerate(r['totals']))
+    return f'''<div class="v3-fallback xr-fallback" data-v3-fallback>
+        <div class="xr-bay">
+          <div class="xr-status"><span class="lock">{text(r["lock"])}</span><span>LOCAL SWIFTDATA · ZERO SERVERS</span></div>
+          <div class="xr-paper" role="img" aria-label="Fictional {esc(r["merchant"])} thermal receipt, total {esc(r["total"])}">
+            <div class="xr-merchant">{text(r["merchant"])}</div>
+            <div class="xr-meta">{text(r["sub"])}</div>
+            <ul class="xr-lines">
+{lines}
+            </ul>
+            <div class="xr-totals">
+{totals}
+            </div>
+          </div>
+        </div>
+        <div class="xr-out">
+          <div class="xr-head">
+            <div><h3>{text(r["merchant"])}</h3><p>{text(r["sub"])}</p></div>
+            <div class="xr-total">{text(r["total"])}</div>
+          </div>
+          <dl class="xr-metrics">
+            <div><dt>Tax shown</dt><dd>{text(r["tax"])}</dd></div>
+            <div><dt>Date</dt><dd>{text(r["date"])}</dd></div>
+            <div><dt>Category</dt><dd>{text(r["category"])}</dd></div>
+          </dl>
+          <div class="xr-alert">
+            <span class="badge">{text(r["badge"])}</span>
+            <p class="headline">{text(r["headline"])}</p>
+            <p class="detail">{text(r["detail"])}</p>
+          </div>
+          <div class="xr-csv">
+            <div class="bar"><span>EXTRACTED CSV · INCLUDED FREE</span></div>
+            <pre><span class="head">{text(r["csv"][0])}</span><span>{text(r["csv"][1])}</span></pre>
+          </div>
+        </div>
+      </div>'''
+
+
+# ---------------------------------------------------------------------------
+# Flagship v3 shell
+# ---------------------------------------------------------------------------
+NAV = [('', 'Home'), ('pocketslip/', 'Pocketslip'), ('swirlbud/', 'Swirlbud'),
+       ('forge/', 'Forge Strength'), ('privacy/', 'Privacy'), ('support/', 'Support')]
+FONT_SETS = {
+    'studio': ('plus-jakarta-sans-700', 'plus-jakarta-sans-400', 'instrument-serif-400-italic'),
+    'paper': ('fraunces-700', 'plus-jakarta-sans-400', 'plus-jakarta-sans-600'),
+    'forge': ('plus-jakarta-sans-700', 'plus-jakarta-sans-400', 'jetbrains-mono-600'),
+}
+FLAGSHIP = {
+    '': dict(tpl='home', fonts='studio', theme='#05070B', body='', instruments=True,
+             title='Pocketslip, Swirlbud & Private iOS Apps | Yuza Studios',
+             desc='Private iPhone and iPad apps built on-device first. Scan receipts with Pocketslip 1.3 or make family coloring pages with Swirlbud 1.0. Data Not Collected.'),
+    'pocketslip/': dict(tpl='pocketslip', fonts='studio', theme='#05070B', body='has-mobile-get-bar', instruments=True,
+                        title='Pocketslip 1.3: Private iPhone Receipt Scanner | Yuza',
+                        desc='Scan paper receipts, share price-hidden .pocketslip gift receipts, sync personal Outlook, and export free CSV and PDF files on iPhone. No bank login.'),
+    'swirlbud/': dict(tpl='swirlbud', fonts='paper', theme='#FAF6EE', body='theme-paper', instruments=True,
+                      title='Swirlbud 1.0: Family Photo Coloring Pages for Parents',
+                      desc='Parent guide for Swirlbud 1.0 on iPhone and iPad. Turn family photos into coloring pages offline for ages 5 and under. Zero-Network, Data Not Collected.'),
+    'forge/': dict(tpl='forge', fonts='forge', theme='#090B0A', body='theme-forge', instruments=True,
+                   title='Forge Strength: Offline Gym & Watch Log | Yuza Studios',
+                   desc='Log barbell and dumbbell sets offline on iPhone with a 100% free Apple Watch companion. No account, no ads, Data Not Collected. Optional Forge Plus.'),
+    'forge/offline-workout-tracker/': dict(tpl='forge-offline', fonts='forge', theme='#090B0A', body='theme-forge', instruments=False,
+                                           title='Offline Workout Tracker for iPhone (No Account) | Yuza',
+                                           desc='Log barbell and dumbbell workouts completely offline on iPhone with no account, no ads, and Data Not Collected. Free core log + free Apple Watch app.'),
+    'forge/free-apple-watch-workout-tracker/': dict(tpl='forge-watch', fonts='forge', theme='#090B0A', body='theme-forge', instruments=False,
+                                                    title='Free Apple Watch Strength & Barbell Tracker | Yuza Studios',
+                                                    desc="Log barbell and dumbbell sets, run rest timers with wrist haptics, and sync to iPhone and Apple Health with Forge Strength's 100% free Apple Watch app."),
+}
+SOCIAL = partial('social')
+
+
+def flagship_header(route, root, kids):
+    links, drawer = [], []
+    for path, label in NAV:
+        cur = ' aria-current="page"' if path == route else ''
+        hub = ' data-ct-hub' if path == 'pocketslip/' and not kids else ''
+        links.append(f'      <a href="{root}{path}" class="nav-link"{cur}{hub}>{label}</a>')
+        drawer.append(f'    <a href="{root}{path}"{cur}{hub}>{label} <span aria-hidden="true">→</span></a>')
+    cta = drawer_cta = ''
+    if route in ('', 'pocketslip/'):
+        cta = f'\n      <a class="btn btn-primary btn-sm nav-cta-desktop" data-app-store-link href="{esc(PS_STORE)}">Get Pocketslip</a>'
+        drawer_cta = f'\n    <a class="btn btn-primary" data-app-store-link href="{esc(PS_STORE)}">Get Pocketslip on the App Store</a>'
+    group = 'wordmark-paper' if kids else 'wordmark'
+    return f'''<header class="site-nav">
+  <div class="nav-inner">
+    <a href="{root}" class="brand-lockup" aria-label="Yuza Studios home">
+      {lockup(group, 'light' if kids else 'dark')}
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+{chr(10).join(links)}
+    </nav>
+    <div class="nav-actions">{cta}
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open menu">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+{chr(10).join(drawer)}{drawer_cta}
+  </nav>
+</header>'''
+
+
+def flagship_footer(root, kids):
+    group = 'wordmark-paper' if kids else 'wordmark'
+    hub = '' if kids else ' data-ct-hub'
+    return f'''<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a href="{root}" class="brand-lockup" aria-label="Yuza Studios">
+        <svg viewBox="0 0 2508 512" aria-hidden="true" focusable="false"><use href="#{group}"/></svg>
+      </a>
+{SOCIAL}
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="{root}">Home</a>
+      <a href="{root}pocketslip/"{hub}>Pocketslip</a>
+      <a href="{root}swirlbud/">Swirlbud</a>
+      <a href="{root}forge/">Forge Strength</a>
+      <a href="{root}cantotalk/">CantoTalk</a>
+      <a href="{root}littleatlas/">Little Atlas</a>
+      <a href="{root}chromaclear/">ChromaClear</a>
+      <a href="{root}privacy/">Privacy</a>
+      <a href="https://yuzastudios.com/support/">Support</a>
+      <a href="mailto:support@yuzastudios.com">support@yuzastudios.com</a>
+    </nav>
+    <div class="footer-legal">
+      <div><strong>No tracking cookies, ad pixels, or third-party trackers.</strong></div>
+      <div>© 2026 Yuza Studios. Yuza Studios is the studio name of Clay Cavanagh, the developer listed on the App Store.</div>
+    </div>
+  </div>
+</footer>'''
+
+
+def flagship(dest, route, cfg):
+    depth = route.count('/')
+    root = './' if depth == 0 else '../' * depth
+    kids = route.startswith('swirlbud/')
+    url = HOST + route
+    preloads = '\n'.join(
+        f'  <link rel="preload" href="{root}fonts/{name}.woff2" as="font" type="font/woff2" crossorigin>'
+        for name in FONT_SETS[cfg['fonts']])
+    styles = [f'{root}css/flagship.css'] + ([f'{root}css/v3-instruments.css'] if cfg['instruments'] else [])
+    scripts = [f'{root}js/flagship.js'] + ([f'{root}js/v3-instruments.js'] if cfg['instruments'] else [])
+    extra = []
+    if route == '':
+        extra.append('  <meta name="google-site-verification" content="hkSEmheCsskOZkzci46e88JAhGOCTA2gwxCjX9pZquE" />')
+    if route == 'pocketslip/':
+        extra.append(f'  <meta name="apple-itunes-app" content="app-id={apple_id("pocketslip")}">')
+    body = partial(cfg['tpl'])
+    for key, value in (('{{root}}', root), ('{{ps_store}}', esc(PS_STORE)), ('{{sb_store}}', SB_STORE),
+                       ('{{faq}}', faq(route) if '{{faq}}' in body else ''),
+                       ('{{xray:vellorin}}', xray_fallback('vellorin')), ('{{xray:kestrelby}}', xray_fallback('kestrelby'))):
+        body = body.replace(key, value)
+    head_links = '\n'.join(f'  <link rel="stylesheet" href="{href}">' for href in styles)
+    head_scripts = '\n'.join(f'  <script src="{src}" defer></script>' for src in scripts)
+    body_class = f' class="{cfg["body"]}"' if cfg['body'] else ''
+    markup = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{text(cfg["title"])}</title>
+  <meta name="description" content="{esc(cfg["desc"])}">
+  <meta name="theme-color" content="{cfg["theme"]}">
+{chr(10).join(extra) + chr(10) if extra else ''}  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yuza Studios">
+  <meta property="og:title" content="{esc(cfg["title"])}">
+  <meta property="og:description" content="{esc(cfg["desc"])}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{HOST}og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{HOST}og-image.png">
+  <link rel="canonical" href="{url}">
+  <link rel="icon" type="image/svg+xml" href="{root}svg/yuza-favicon-tile.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="{root}favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="{root}apple-touch-icon.png">
+{preloads}
+{head_links}
+{head_scripts}
+{schema_block(route)}
+</head>
+<body{body_class}>
+<a class="skip-link" href="#main-content">Skip to content</a>
+{flagship_header(route, root, kids)}
+<main id="main-content" tabindex="-1">
+{body}
+</main>
+{flagship_footer(root, kids)}
+</body>
+</html>'''
+    write(dest / route / 'index.html', markup)
+
+
+# ---------------------------------------------------------------------------
+# Studio shell (editorial, coming-soon stubs, Pocketslip guides, 404)
+# ---------------------------------------------------------------------------
 def page(dest, route, title, description, body, *, guide=None):
     url = HOST + route
     header = partial('header')
@@ -42,22 +337,24 @@ def page(dest, route, title, description, body, *, guide=None):
     current = '/' + route
     header = re.sub(r'(<a href="' + re.escape(current) + r'")(?= class="nav-link")', r'\1 aria-current="page"', header)
     header = header.replace(f'<a href="{current}">', f'<a href="{current}" aria-current="page">')
-    brand = (ROOT / 'svg/yuza-lockup-dark.svg').read_text().strip()
-    brand = re.sub(r'^<svg[^>]*>', '<svg viewBox="0 0 1260 512" aria-hidden="true"><g id="wordmark">', brand).replace('</svg>', '</g></svg>')
-    header = header.replace('{{brand}}', brand)
+    header = header.replace('{{brand}}', lockup('wordmark'))
     extra = ''
-    if route == '':
-        extra = '<meta name="google-site-verification" content="hkSEmheCsskOZkzci46e88JAhGOCTA2gwxCjX9pZquE" />'
     if route == '404.html':
         extra = '<meta name="robots" content="noindex">'
+    if route == 'cantotalk/':
+        extra = (
+            '  <link rel="preload" href="/fonts/plus-jakarta-sans-700.woff2" as="font" type="font/woff2" crossorigin>\n'
+            '  <link rel="preload" href="/fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin>'
+        )
     if guide or route == 'pocketslip/':
         extra = f'<meta name="apple-itunes-app" content="app-id={apple_id("pocketslip")}">'
         body += '\n' + partial('get')
-    store = f'https://apps.apple.com/app/apple-store/id{apple_id("pocketslip")}?pt=119193405&ct=yuzastudios-web&mt=8'
+    store = PS_STORE
     if guide:
         schema = json.dumps(guide['schema'], ensure_ascii=False, indent=2).replace('<', '\\u003c')
         extra += f'\n  <script type="application/ld+json">{schema}</script>'
         store = guide['schema']['@graph'][0]['installUrl']
+    body_cls = 'has-mobile-get-bar' if 'id="mobileGetBar"' in body else ('studio page-cantotalk' if route == 'cantotalk/' else 'studio')
     markup = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,7 +379,7 @@ def page(dest, route, title, description, body, *, guide=None):
   <link rel="stylesheet" href="/css/studio.css">
   <script src="/js/studio.js" defer></script>
 </head>
-<body class="{'has-mobile-get-bar' if 'id="mobileGetBar"' in body else 'studio'}">
+<body class="{body_cls}">
 <a class="skip-link" href="#main-content">Skip to content</a>
 {header}
 <main id="main-content" tabindex="-1">
@@ -91,8 +388,7 @@ def page(dest, route, title, description, body, *, guide=None):
 {partial('footer')}
 </body>
 </html>'''
-    parents = f'https://apps.apple.com/app/id{apple_id("swirlbud")}'
-    markup = markup.replace('{{store}}', esc(store)).replace('{{parents}}', parents)
+    markup = markup.replace('{{store}}', esc(store)).replace('{{parents}}', SB_STORE)
     write(dest / ('404.html' if route == '404.html' else route + 'index.html'), markup)
 
 
@@ -135,23 +431,48 @@ def guide_section(section: dict) -> str:
     return "\n".join(parts + ["</section>"])
 
 
+LAB_BODY = {
+    'cantotalk': '''<p class="lead-copy">Practice everyday Hong Kong Cantonese offline on iPhone and iPad with Jyutping, Traditional Chinese, and on-device speaking practice. Planned for regions outside Mainland China.</p>
+    <ul class="lab-points">
+      <li>27 guided everyday Hong Kong Cantonese conversations across 6 stages (Cantonese, not Mandarin)</li>
+      <li>Jyutping romanization, Traditional Chinese, word-by-word meanings, and spaced flashcard review</li>
+      <li>Slow and extra-slow playback powered by the built-in iOS Cantonese (Hong Kong) system voice</li>
+      <li>On-device hold-to-record playback so you can hear your own pronunciation offline</li>
+      <li>Works offline with no account required (App Store privacy label: Data Not Collected)</li>
+    </ul>
+    <p class="lab-note">Lesson 1 ("Nice to meet you", 3 turns) is free offline with no account. Optional Full Course monthly or annual subscription unlocks all 27 conversations in-app; local pricing appears on the App Store at launch.</p>
+    <!-- LAUNCH-DAY PRICING SWAP: Lesson 1 ("Nice to meet you", 3 turns) is free offline. Optional Full Course subscription: US$4.99/mo (US$1.99 first-month intro for eligible new subscribers) or US$29.99/yr (verify current intro offer in App Store Connect before launch). Subscriptions auto-renew unless canceled at least 24 hours before renewal in Apple Account Settings. App Store shows local currency. Apple's Standard EULA applies. Family Sharing is not included. -->
+    <p class="lab-note">Planned for App Store regions outside Mainland China.</p>
+    <div class="card-links"><a href="privacy/">CantoTalk Privacy Policy →</a><a href="support/">CantoTalk Support →</a></div>''',
+    'littleatlas': '''<p class="lead-copy">Find family-friendly places, playgrounds, and nursing rooms wherever you are.</p>
+    <div class="card-links"><a href="privacy/">Privacy</a><a href="support/">Support</a></div>''',
+    'chromaclear': '''<p class="lead-copy">A bright, satisfying color-matching puzzle game.</p>
+    <div class="card-links"><a href="privacy/">Privacy</a><a href="support/">Support</a></div>''',
+}
+LAB_ICON = {'cantotalk': 'cantotalk', 'littleatlas': 'little-atlas'}
+
+
 def build(dest):
-    # Flagship templates include their product-specific head, navigation and footer.
-    for route, name in (('', 'home'), ('pocketslip/', 'pocketslip'), ('swirlbud/', 'swirlbud')):
-        write(dest / route / 'index.html', partial(name))
+    for route, cfg in FLAGSHIP.items():
+        flagship(dest, route, cfg)
     page(dest, '404.html', 'Page not found | Yuza Studios', 'Page not found.',
          '<article class="reader"><h1>Page not found</h1><a href="/">Visit Yuza Studios →</a></article>')
-    for slug, (name, desc) in LAB.items():
+    for slug, (name, title, desc) in LAB.items():
+        icon = ''
+        if slug in LAB_ICON:
+            icon = (f'\n    <img class="lab-hero-icon" src="/assets/apps/icons/{LAB_ICON[slug]}.webp" width="96" height="96" '
+                    f'alt="{esc(name)} app icon">')
+        status = 'Coming soon to the App Store' if slug == 'cantotalk' else 'Coming soon'
         body = f"""<section class="hero-stage">
   <div class="hero-bg-plate" aria-hidden="true"></div>
   <div class="hero-bg-scrim" aria-hidden="true"></div>
-  <article class="reader card lab-intro">
-    <span class="badge badge-soon">Coming soon</span>
-    <h1>{name}</h1><p class="lead-copy">{desc}</p>
-    <div class="card-links"><a href="privacy/">Privacy</a><a href="support/">Support</a></div>
+  <article class="reader card lab-intro">{icon}
+    <span class="badge badge-soon">{status}</span>
+    <h1>{name}</h1>
+    {LAB_BODY[slug]}
   </article>
 </section>"""
-        page(dest, slug + '/', name + ' | Coming soon from Yuza Studios', desc, body)
+        page(dest, slug + '/', title, desc, body)
     for route, (title, desc) in EDITORIAL.items():
         article = partial('editorial/' + route.strip('/').replace('/', '-'))
         page(dest, route, title, desc, f'<article class="reader">\n{article}\n</article>')
@@ -167,12 +488,13 @@ def build(dest):
     for slug in ('forge', 'cantotalk', 'littleatlas', 'pocketslip', 'receiptly', 'chromaclear', 'swirlbud'):
         routes.extend(slug + '/' + sub for sub in ('', 'privacy/', 'support/'))
     routes.extend(f'pocketslip/{slug}/' for slug in GUIDES)
+    routes.extend(PRELAUNCH[1:])
     entries = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path in routes:
         if path.startswith('receiptly/'):
             modified = '2026-10-15'
-        elif path == 'pocketslip/holiday-return-tracker/':
-            modified = '2026-12-21'
+        elif path in V3_ROUTES or path == 'pocketslip/holiday-return-tracker/':
+            modified = V3_LASTMOD
         else:
             modified = '2026-12-19'
         entries.append(f'  <url><loc>{HOST}{path}</loc><lastmod>{modified}</lastmod></url>')
