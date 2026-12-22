@@ -77,7 +77,7 @@
         </div>
         <div class="fd-side">
           <div class="fd-timer">
-            <svg viewBox="0 0 120 120" role="img" aria-label="Rest timer ring at 1:30">
+            <svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Rest timer ring at 1:30">
               <circle cx="60" cy="60" r="50" fill="none" stroke="#232925" stroke-width="9"/>
               <circle cx="60" cy="60" r="50" fill="none" stroke="#C7F559" stroke-width="9" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
             </svg>
@@ -89,7 +89,7 @@
           </div>
           <figure class="fd-trend">
             <h3>Last 4 weeks · Free tier</h3>
-            <svg viewBox="0 0 320 132" role="img" aria-label="Fictional estimated strength trend: week 1 185 lb, week 2 190 lb, week 3 195 lb, week 4 202 lb">
+            <svg width="320" height="132" viewBox="0 0 320 132" role="img" aria-label="Fictional estimated strength trend: week 1 185 lb, week 2 190 lb, week 3 195 lb, week 4 202 lb">
               <line x1="16" y1="108" x2="304" y2="108" stroke="rgba(245,247,246,0.17)" stroke-width="1"/>
               <rect x="34" y="69" width="40" height="39" rx="6" fill="rgba(199,245,89,0.22)"/>
               <rect x="106" y="56" width="40" height="52" rx="6" fill="rgba(199,245,89,0.32)"/>

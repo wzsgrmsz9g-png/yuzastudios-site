@@ -10,9 +10,9 @@
         <a class="btn btn-secondary" href="#receipt-xray">Try Receipt X-Ray <span aria-hidden="true">↓</span></a>
       </div>
       <ul class="truth-strip" aria-label="Privacy and pricing summary">
-        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Data Not Collected</li>
-        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Zero accounts, zero bank login</li>
-        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>5 free scans/mo + free CSV &amp; PDF</li>
+        <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Data Not Collected</li>
+        <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Zero accounts, zero bank login</li>
+        <li><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>5 free scans/mo + free CSV &amp; PDF</li>
       </ul>
     </div>
 
@@ -107,7 +107,7 @@
           <p class="swirl-headline">Turn family photos into calm coloring pages.</p>
           <p>Pick a sleepy pet, a birthday cake, or a backyard afternoon on your iPhone or iPad to create a clean coloring page together offline.</p>
           <div class="swatch-ribbon">
-            <svg viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <svg width="400" height="64" viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <defs>
                 <filter id="featherWash" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter>
               </defs>

@@ -102,8 +102,12 @@ class PageParser(HTMLParser):
         self.iframes = 0
         self.imgs_missing_alt: list[str] = []
         self.imgs: list[dict[str, str | None]] = []
+        self.svgs: list[dict[str, str | None]] = []
         self.hrefs: list[str] = []
         self.css: list[str] = []
+        self.icon_links: list[str] = []
+        self.preload_assets: list[str] = []
+        self.data_art_urls: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         data = {key: value for key, value in attrs}
@@ -131,8 +135,17 @@ class PageParser(HTMLParser):
             classes = data.get("class") or ""
             if set(classes.split()) & {"skip", "skip-link"}:
                 self.skip = True
+        for k, v in attrs:
+            if k.startswith("data-art-") and k != "data-art-key" and v:
+                self.data_art_urls.append(v)
+        if tag == "svg":
+            self.svgs.append(data)
         if tag == "link" and data.get("rel") == "stylesheet" and data.get("href"):
             self.css.append(data["href"])
+        if tag == "link" and data.get("rel") in ("icon", "apple-touch-icon", "shortcut icon") and data.get("href"):
+            self.icon_links.append(data["href"])
+        if tag == "link" and data.get("rel") == "preload" and data.get("as") in ("style", "script", "image") and data.get("href"):
+            self.preload_assets.append(data["href"])
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "script" and self._in_inline_script:
@@ -147,7 +160,7 @@ class PageParser(HTMLParser):
 
 
 def resolve_href(page: Path, href: str, root: Path) -> Path | None:
-    raw = href.split("#", 1)[0]
+    raw = href.split("#", 1)[0].split("?", 1)[0]
     if raw.startswith("https://yuzastudios.com/"):
         raw = raw[len("https://yuzastudios.com"):]
     if raw == "" or raw.startswith(("mailto:", "http://", "https://")):
@@ -320,7 +333,7 @@ def check_html(pages: list[Path]) -> None:
         expected_js = ["js/site.js" if legacy else "js/studio.js"]
         if rel in FLAGSHIP:
             expected_js = ["js/flagship.js"] + (["js/v3-instruments.js"] if rel in INSTRUMENTED else [])
-        if len(ext_scripts) != len(expected_js) or not all(s.endswith(e) for s, e in zip(ext_scripts, expected_js)):
+        if len(ext_scripts) != len(expected_js) or not all(s.split("?", 1)[0].endswith(e) for s, e in zip(ext_scripts, expected_js)):
             fail(f"{rel} must load only {expected_js}, found {parser.script_srcs}")
         else:
             for src in ext_scripts:
@@ -330,6 +343,11 @@ def check_html(pages: list[Path]) -> None:
                 script_target = resolve_href(page, src, ROOT)
                 if script_target is None or not script_target.exists():
                     fail(f"{rel} missing local script {src}")
+                elif not legacy:
+                    m_ver = re.search(r"\?v=([0-9a-f]{8})$", src)
+                    expected_hash = hashlib.sha256(script_target.read_bytes()).hexdigest()[:8]
+                    if not m_ver or m_ver.group(1) != expected_hash:
+                        fail(f"{rel} local script {src} missing matching ?v={expected_hash}")
         if rel == "receiptly/index.html":
             if inline_count != 1 or len(parser.inline_scripts) != 1:
                 fail(f"{rel} must have exactly one inline ct/banner script, found {inline_count}")
@@ -374,7 +392,13 @@ def check_html(pages: list[Path]) -> None:
             target = resolve_href(page, src, ROOT)
             if target is not None and not target.exists():
                 fail(f"{rel} missing image {src}")
-            if "/icons/" not in src and "download-on-the-app-store" not in src and "yuza-lockup" not in src and src and src not in ("/assets/studio/pocketslip.webp", "../assets/studio/pocketslip.webp"):
+            elif not legacy and target is not None:
+                m_ver = re.search(r"\?v=([0-9a-f]{8})$", src)
+                expected_hash = hashlib.sha256(target.read_bytes()).hexdigest()[:8]
+                if not m_ver or m_ver.group(1) != expected_hash:
+                    fail(f"{rel} local image {src} missing matching ?v={expected_hash}")
+            src_path = src.split("?", 1)[0]
+            if "/icons/" not in src_path and "download-on-the-app-store" not in src_path and "yuza-lockup" not in src_path and src_path and src_path not in ("/assets/studio/pocketslip.webp", "../assets/studio/pocketslip.webp"):
                 alt = (img.get("alt") or "").strip()
                 if len(alt) < 12:
                     fail(f"{rel} screenshot alt is too short: {src}")
@@ -382,10 +406,13 @@ def check_html(pages: list[Path]) -> None:
             support = "https://yuzastudios.com/support/" if rel in FLAGSHIP else "/support/"
             wordmark = "wordmark-paper" if rel == "swirlbud/index.html" else "wordmark"
             theme = FLAGSHIP[rel][2] if rel in FLAGSHIP else "#0B101B"
-            styles = ["/css/tokens.css", "/css/studio.css"]
+            def _ver(prefix: str, asset_rel: str) -> str:
+                digest = hashlib.sha256((ROOT / asset_rel).read_bytes()).hexdigest()[:8]
+                return f"{prefix}{asset_rel}?v={digest}"
+            styles = [_ver("/", "css/tokens.css"), _ver("/", "css/studio.css")]
             if rel in FLAGSHIP:
                 prefix = "./" if rel == "index.html" else "../" * rel.count("/")
-                styles = [prefix + "css/flagship.css"] + ([prefix + "css/v3-instruments.css"] if rel in INSTRUMENTED else [])
+                styles = [_ver(prefix, "css/flagship.css")] + ([_ver(prefix, "css/v3-instruments.css")] if rel in INSTRUMENTED else [])
             for required in ("No tracking cookies, ad pixels, or cross-site trackers.",
                              "Cookieless site analytics via Cloudflare.",
                              "Yuza Studios is the studio name of Clay Cavanagh, the developer listed on the App Store.",
@@ -395,6 +422,22 @@ def check_html(pages: list[Path]) -> None:
                     fail(f"{rel} missing {required}")
             if parser.css != styles or text.count('class="social-btn"') != 5:
                 fail(f"{rel} shared assets or footer missing")
+            for asset_ref in parser.css + parser.icon_links + parser.preload_assets + parser.data_art_urls:
+                if asset_ref.startswith(("http://", "https://", "//")):
+                    fail(f"{rel} remote asset {asset_ref}")
+                    continue
+                asset_target = resolve_href(page, asset_ref, ROOT)
+                if asset_target is None or not asset_target.exists():
+                    fail(f"{rel} missing local asset {asset_ref}")
+                else:
+                    m_ver = re.search(r"\?v=([0-9a-f]{8})$", asset_ref)
+                    expected_hash = hashlib.sha256(asset_target.read_bytes()).hexdigest()[:8]
+                    if not m_ver or m_ver.group(1) != expected_hash:
+                        fail(f"{rel} local asset {asset_ref} missing matching ?v={expected_hash}")
+            for svg in parser.svgs:
+                sw, sh = svg.get("width") or "", svg.get("height") or ""
+                if not re.fullmatch(r"\d+(?:\.\d+)?", sw) or not re.fullmatch(r"\d+(?:\.\d+)?", sh):
+                    fail(f"{rel} inline <svg> missing explicit numeric width/height: {svg}")
             if re.search(r'YuZa Studio\b|\+1 587|proto-tab|data-nav-view|\{\{|Calgary|\bLLC\b|®', text):
                 fail(f"{rel} stale brand, contact or prototype content")
             if LOCALE_BANNED.search(visible_text(text)):
@@ -403,8 +446,10 @@ def check_html(pages: list[Path]) -> None:
                 fail(f"{rel} built HTML must not contain HTML comments")
             if ("Alberta, Canada" in text) != (rel == "privacy/index.html"):
                 fail(f"{rel} incorrect legal location")
-        if 'property="og:image" content="https://yuzastudios.com/og-image.png"' not in text:
-            fail(f"{rel} missing og:image")
+        og_hash = hashlib.sha256((ROOT / "og-image.png").read_bytes()).hexdigest()[:8]
+        expected_og = "https://yuzastudios.com/og-image.png" if legacy else f"https://yuzastudios.com/og-image.png?v={og_hash}"
+        if f'property="og:image" content="{expected_og}"' not in text:
+            fail(f"{rel} missing og:image {expected_og}")
         if 'name="twitter:card" content="summary_large_image"' not in text:
             fail(f"{rel} missing twitter card")
         if "support@yuzastudios.com" not in text:
@@ -765,7 +810,7 @@ def check_studio(module, pages):
     ]
     parent_parser = PageParser()
     parent_parser.feed(parent)
-    if sorted(img.get("src") or "" for img in parent_parser.imgs) != sorted(expected_images):
+    if sorted((img.get("src") or "").split("?", 1)[0] for img in parent_parser.imgs) != sorted(expected_images):
         fail("unexpected Swirlbud parent demo assets")
     if re.search(r'\b(?:Miso|Duo|AI|IAP|trial)\b|1\.1\b|iCloud sync|<form', parent, re.I):
         fail("Swirlbud parent hub scope")

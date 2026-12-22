@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Render Yuza Studios pages (Flagship v3). The OAuth routes and their dependencies stay read-only."""
+import hashlib
 import json
 import re
 from html import escape
@@ -46,9 +47,32 @@ def strip_html_comments(markup):
     return re.sub(r'<!--.*?-->', '', cleaned, flags=re.S)
 
 
-def write(path, markup):
+def version_local_assets(dest_file, dest_root, markup):
+    rel_dir = dest_file.relative_to(dest_root).parent
+    pattern = re.compile(
+        r'(\b(?:src|href|data-art-[a-z-]+)=")'
+        r'([^"?#]+\.(?:css|js|webp|png|svg|ico|jpe?g))'
+        r'(")'
+    )
+    def repl(match):
+        prefix, url, suffix = match.groups()
+        if url.startswith(('http://', 'https://', '//')):
+            return match.group(0)
+        if url.startswith('/'):
+            target = (ROOT / url.lstrip('/')).resolve()
+        else:
+            target = (ROOT / rel_dir / url).resolve()
+        if not target.exists():
+            raise FileNotFoundError(f'Missing local asset {url} referenced from {dest_file.relative_to(dest_root)}')
+        digest = hashlib.sha256(target.read_bytes()).hexdigest()[:8]
+        return f'{prefix}{url}?v={digest}{suffix}'
+    return pattern.sub(repl, markup)
+
+
+def write(path, markup, dest_root=ROOT):
     if path.suffix == '.html':
         markup = strip_html_comments(markup)
+        markup = version_local_assets(path, dest_root, markup)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(markup.rstrip() + '\n', encoding='utf-8')
 
@@ -71,10 +95,18 @@ def compact_path(match):
     return 'd="' + data.strip() + '"'
 
 
+def asset_hash(rel_path):
+    return hashlib.sha256((ROOT / rel_path.lstrip('/')).read_bytes()).hexdigest()[:8]
+
+
+def versioned(prefix, rel_path):
+    return f'{prefix}{rel_path}?v={asset_hash(rel_path)}'
+
+
 def lockup(group_id, variant='dark'):
     svg = (ROOT / f'svg/yuza-lockup-{variant}.svg').read_text().strip()
     inner = re.sub(r'd="([^"]*)"', compact_path, re.sub(r'^<svg[^>]*>', '', svg).replace('</svg>', ''))
-    return f'<svg viewBox="0 0 2508 512" aria-hidden="true" focusable="false"><g id="{group_id}">{inner}</g></svg>'
+    return f'<svg width="137" height="28" viewBox="0 0 2508 512" aria-hidden="true" focusable="false"><g id="{group_id}">{inner}</g></svg>'
 
 
 def schema_block(route, indent='  '):
@@ -240,7 +272,7 @@ def flagship_footer(root, kids):
   <div class="container">
     <div class="footer-top">
       <a href="{root}" class="brand-lockup" aria-label="Yuza Studios">
-        <svg viewBox="0 0 2508 512" aria-hidden="true" focusable="false"><use href="#{group}"/></svg>
+        <svg width="137" height="28" viewBox="0 0 2508 512" aria-hidden="true" focusable="false"><use href="#{group}"/></svg>
       </a>
 {SOCIAL}
     </div>
@@ -272,8 +304,8 @@ def flagship(dest, route, cfg):
     preloads = '\n'.join(
         f'  <link rel="preload" href="{root}fonts/{name}.woff2" as="font" type="font/woff2" crossorigin>'
         for name in FONT_SETS[cfg['fonts']])
-    styles = [f'{root}css/flagship.css'] + ([f'{root}css/v3-instruments.css'] if cfg['instruments'] else [])
-    scripts = [f'{root}js/flagship.js'] + ([f'{root}js/v3-instruments.js'] if cfg['instruments'] else [])
+    styles = [versioned(root, 'css/flagship.css')] + ([versioned(root, 'css/v3-instruments.css')] if cfg['instruments'] else [])
+    scripts = [versioned(root, 'js/flagship.js')] + ([versioned(root, 'js/v3-instruments.js')] if cfg['instruments'] else [])
     extra = []
     if route == '':
         extra.append('  <meta name="google-site-verification" content="hkSEmheCsskOZkzci46e88JAhGOCTA2gwxCjX9pZquE" />')
@@ -300,11 +332,11 @@ def flagship(dest, route, cfg):
   <meta property="og:title" content="{esc(cfg["title"])}">
   <meta property="og:description" content="{esc(cfg["desc"])}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{HOST}og-image.png">
+  <meta property="og:image" content="{HOST}og-image.png?v={asset_hash('og-image.png')}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{HOST}og-image.png">
+  <meta name="twitter:image" content="{HOST}og-image.png?v={asset_hash('og-image.png')}">
   <link rel="canonical" href="{url}">
   <link rel="icon" type="image/svg+xml" href="{root}svg/yuza-favicon-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="{root}favicon-32.png">
@@ -323,7 +355,7 @@ def flagship(dest, route, cfg):
 {flagship_footer(root, kids)}
 </body>
 </html>'''
-    write(dest / route / 'index.html', markup)
+    write(dest / route / 'index.html', markup, dest)
 
 
 # ---------------------------------------------------------------------------
@@ -366,18 +398,18 @@ def page(dest, route, title, description, body, *, guide=None):
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{HOST}og-image.png">
+  <meta property="og:image" content="{HOST}og-image.png?v={asset_hash('og-image.png')}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{HOST}og-image.png">
+  <meta name="twitter:image" content="{HOST}og-image.png?v={asset_hash('og-image.png')}">
   <title>{esc(title)}</title>
   <link rel="canonical" href="{url}">
   <link rel="icon" type="image/svg+xml" href="/svg/yuza-favicon-tile.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/studio.css">
-  <script src="/js/studio.js" defer></script>
+  <link rel="stylesheet" href="{versioned('/', 'css/tokens.css')}">
+  <link rel="stylesheet" href="{versioned('/', 'css/studio.css')}">
+  <script src="{versioned('/', 'js/studio.js')}" defer></script>
 </head>
 <body class="{body_cls}">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -389,7 +421,7 @@ def page(dest, route, title, description, body, *, guide=None):
 </body>
 </html>'''
     markup = markup.replace('{{store}}', esc(store)).replace('{{parents}}', SB_STORE)
-    write(dest / ('404.html' if route == '404.html' else route + 'index.html'), markup)
+    write(dest / ('404.html' if route == '404.html' else route + 'index.html'), markup, dest)
 
 
 def guide_links(current: str = "") -> str:
