@@ -415,7 +415,7 @@ def check_html(pages: list[Path]) -> None:
                 styles = [_ver(prefix, "css/flagship.css")] + ([_ver(prefix, "css/v3-instruments.css")] if rel in INSTRUMENTED else [])
             for required in ("No tracking cookies, ad pixels, or cross-site trackers.",
                              "Cookieless site analytics via Cloudflare.",
-                             "Yuza Studios is the studio name of Clay Cavanagh, the developer listed on the App Store.",
+                             "<div>© 2026 Yuza Studios.</div>",
                              f'href="{support}"', f'id="{wordmark}"', 'href="#main-content"',
                              f'name="theme-color" content="{theme}"'):
                 if required not in text:
@@ -444,8 +444,17 @@ def check_html(pages: list[Path]) -> None:
                 fail(f"{rel} non-global locale or legacy YuZa brand string")
             if "<!--" in text:
                 fail(f"{rel} built HTML must not contain HTML comments")
-            if ("Alberta, Canada" in text) != (rel == "privacy/index.html"):
-                fail(f"{rel} incorrect legal location")
+            loc_check_text = text
+            if rel in ("pocketslip/privacy/index.html", "cantotalk/privacy/index.html"):
+                # Neutral global user-rights statute example ("Canada's PIPEDA"), not founder location.
+                loc_check_text = re.sub(r"Canada['’]s PIPEDA", "", loc_check_text)
+            if re.search(r"Alberta, Canada|\b(?:Alberta|Edmonton|Calgary|Canada|Canadian)\b", loc_check_text, re.I):
+                fail(f"{rel} contains banned geographic location string")
+            seller_allowed = rel in ("privacy/index.html", "pocketslip/privacy/index.html") or rel.endswith("support/index.html")
+            if not seller_allowed and re.search(r"Clay Cavanagh|\bClay\b", text, re.I):
+                fail(f"{rel} contains founder personal name outside permitted legal/support pages")
+            if rel == "privacy/index.html" and "These policies are provided by Clay Cavanagh, operating as Yuza Studios (the developer listed on the App Store)." not in text:
+                fail(f"{rel} missing trimmed App Store seller attribution line")
         og_hash = hashlib.sha256((ROOT / "og-image.png").read_bytes()).hexdigest()[:8]
         expected_og = "https://yuzastudios.com/og-image.png" if legacy else f"https://yuzastudios.com/og-image.png?v={og_hash}"
         if f'property="og:image" content="{expected_og}"' not in text:
@@ -630,6 +639,11 @@ def check_deploy_files() -> None:
     if re.search(r"https?://", css):
         fail("CSS loads a remote URL")
     check_contrast(css)
+    llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    if "> Yuza Studios builds private, on-device iOS apps.\n" not in llms:
+        fail("llms.txt missing trimmed summary line")
+    if re.search(r"Alberta, Canada|\b(?:Alberta|Edmonton|Calgary|Canada|Canadian|Clay|Cavanagh)\b", llms, re.I):
+        fail("llms.txt contains banned founder name or geographic location")
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     for path in (
         "https://yuzastudios.com/",

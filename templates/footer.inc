@@ -38,7 +38,7 @@
 
     <div class="footer-legal">
       <div><strong>No tracking cookies, ad pixels, or cross-site trackers.</strong> Cookieless site analytics via Cloudflare.</div>
-      <div>© 2026 Yuza Studios. Yuza Studios is the studio name of Clay Cavanagh, the developer listed on the App Store.</div>
+      <div>© 2026 Yuza Studios.</div>
     </div>
   </div>
 </footer>

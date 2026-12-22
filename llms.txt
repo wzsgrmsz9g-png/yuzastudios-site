@@ -1,6 +1,6 @@
 # Yuza Studios
 
-> Yuza Studios builds private, on-device iOS apps. Clay Cavanagh is the developer listed on the App Store.
+> Yuza Studios builds private, on-device iOS apps.
 
 ## Available on the App Store
 
