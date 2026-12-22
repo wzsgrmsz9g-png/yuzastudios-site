@@ -12,17 +12,51 @@
     {
       "@type": "MobileApplication",
       "name": "Pocketslip: Receipt Keeper",
+      "softwareVersion": "1.3",
       "operatingSystem": "iOS",
       "applicationCategory": "FinanceApplication",
-      "description": "Private on-device iPhone receipt scanner with no account, no bank login, Outlook email sync, return reminders, and free CSV/PDF export.",
+      "isAccessibleForFree": true,
+      "description": "Private on-device iPhone receipt scanner with no account, no bank login, Outlook email sync, return reminders, free CSV/PDF export, and optional one-time Lifetime Pro.",
       "url": "https://yuzastudios.com/pocketslip/private-receipt-scanner/",
       "installUrl": "https://apps.apple.com/app/apple-store/id6820168505?pt=119193405&ct=seo-private-scanner&mt=8",
       "image": "https://yuzastudios.com/assets/studio/pocketslip.webp",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
+      "featureList": [
+        "Deterministic on-device Apple Vision OCR and local SwiftData storage with zero Yuza Studios servers",
+        "No Pocketslip account required and no bank or credit card login",
+        "App Store privacy label: Data Not Collected",
+        "Live Receipt X-Ray, up to 10-photo stitching, and Camera Roll Receipt Rescue",
+        "Direct on-device personal Outlook, Hotmail, and Live.com sync plus Share from Gmail and Apple Mail",
+        "Return, exchange, store-credit, and 1-year warranty reminders (3-day and 1-day local alerts) with Counter Pass",
+        "Price-hidden .pocketslip gift receipt sharing via native iOS Share Sheet (AirDrop, Messages, or Mail)",
+        "Free date-range CSV, line-items CSV, and summary PDF export with tax totals by type",
+        "Optional Pocketslip Pro Monthly, Yearly (7-day trial), or one-time US$49.99 Lifetime purchase"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free Forever Tier",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pocketslip Pro Monthly",
+          "price": "4.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pocketslip Pro Yearly",
+          "price": "29.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pocketslip Pro Lifetime",
+          "price": "49.99",
+          "priceCurrency": "USD"
+        }
+      ],
       "publisher": {
         "@type": "Organization",
         "name": "Yuza Studios",
@@ -37,7 +71,7 @@
           "name": "Does Pocketslip upload my receipts to Yuza Studios servers?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Receipt text recognition runs on your iPhone using Apple Vision and records save locally in SwiftData. Pocketslip declares Data Not Collected and uses zero Yuza Studios servers. Optional Pro iCloud Sync uses your private Apple iCloud."
+            "text": "No. Receipt text recognition runs deterministically on your iPhone using Apple Vision, and records save locally in SwiftData. Pocketslip's App Store privacy label is Data Not Collected, and Yuza Studios operates zero receipt servers. Optional Pro iCloud Sync uses your own private Apple iCloud storage."
           }
         },
         {
@@ -45,7 +79,7 @@
           "name": "Can I use Pocketslip without paying a monthly subscription?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Pocketslip includes 5 free scans or imports each month plus free CSV and summary PDF export. Optional Pocketslip Pro is available as US$4.99/month, US$29.99/year with a 7-day free trial, or a US$49.99 one-time Lifetime purchase."
+            "text": "Yes. Every download includes 5 free scans or imports per month plus free CSV and summary PDF export. If you want unlimited scans without a recurring bill, Pocketslip Pro Lifetime is a one-time US$49.99 purchase for a single Apple Account."
           }
         },
         {
@@ -53,7 +87,15 @@
           "name": "Does Pocketslip work with Outlook, Gmail, and Apple Mail?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Personal Outlook.com, Hotmail, and Live.com accounts sync directly on your iPhone in one tap (work or school Microsoft 365 may need IT approval). You can share receipts from Gmail, Apple Mail, and other inboxes today with zero email passwords."
+            "text": "Yes. Personal Outlook.com, Hotmail, and Live.com accounts sync directly on your iPhone in one tap (work or school Microsoft 365 accounts may need IT approval). For Gmail, Apple Mail, and other inboxes, you can share receipts or PDFs directly into Pocketslip today with zero email passwords. Direct 1-tap Gmail inbox sync is planned for a future update."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Pocketslip meant to replace corporate expense software like Expensify or QuickBooks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. If your employer requires corporate reimbursement workflows or direct accounting-ledger integrations, a team platform is built for that job. Pocketslip is built for personal records, household purchases, returns, warranties, and solo CSV/PDF tax preparation."
           }
         }
       ]
@@ -134,42 +176,42 @@
 </ul>
 </section>
 <section><h2>Factual Architecture Comparison — Pocketslip vs. Cloud &amp; Team Expense Platforms</h2>
-<p><em>Note: Cloud platforms such as Expensify, Dext, and Shoeboxed are designed for team expense reporting, employer reimbursements, and accounting-firm integrations. This table compares how a local-first iPhone utility differs in everyday personal use (public product architecture as of December 2026; check each provider's current site for latest terms).</em></p>
-<table><thead><tr><th scope="col">Feature / Architecture</th><th scope="col">Pocketslip 1.3 (iPhone)</th><th scope="col">Typical Cloud / Team Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed)</em></th><th scope="col">Apple Notes / Photos Alone</th></tr></thead><tbody>
+<p><em>Note: Cloud platforms such as Expensify, Dext, Shoeboxed, and Smart Receipts are designed for team expense reporting, employer reimbursements, mail-in archiving, or accounting-firm integrations. This table compares how a local-first iPhone utility differs in everyday personal use (public product architecture as of December 2026; check each provider's current site or App Store listing for latest terms).</em></p>
+<table><thead><tr><th scope="col">Feature / Architecture</th><th scope="col">Pocketslip 1.3 (iPhone)</th><th scope="col">Typical Cloud / Subscription Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed, Smart Receipts)</em></th><th scope="col">iPhone Camera Roll / Apple Notes</th></tr></thead><tbody>
 <tr><th scope="row"><strong>Account required to scan</strong></th>
 <td><span aria-hidden="true">Pocketslip 1.3 (iPhone)</span>None (start scanning immediately)</td>
-<td><span aria-hidden="true">Typical Cloud / Team Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed)</em></span>Account required</td>
-<td><span aria-hidden="true">Apple Notes / Photos Alone</span>Apple Account (device)</td>
+<td><span aria-hidden="true">Typical Cloud / Subscription Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed, Smart Receipts)</em></span>Account required (for cloud OCR / sync)</td>
+<td><span aria-hidden="true">iPhone Camera Roll / Apple Notes</span>Apple Account (device)</td>
 </tr>
 <tr><th scope="row"><strong>Bank or credit card login</strong></th>
 <td><span aria-hidden="true">Pocketslip 1.3 (iPhone)</span>Never requested</td>
-<td><span aria-hidden="true">Typical Cloud / Team Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed)</em></span>Commonly offered for auto-feeds</td>
-<td><span aria-hidden="true">Apple Notes / Photos Alone</span>None</td>
+<td><span aria-hidden="true">Typical Cloud / Subscription Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed, Smart Receipts)</em></span>Commonly offered for auto-feeds</td>
+<td><span aria-hidden="true">iPhone Camera Roll / Apple Notes</span>None</td>
 </tr>
 <tr><th scope="row"><strong>Where OCR runs</strong></th>
 <td><span aria-hidden="true">Pocketslip 1.3 (iPhone)</span>On-device Apple Vision OCR (zero Yuza servers)</td>
-<td><span aria-hidden="true">Typical Cloud / Team Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed)</em></span>External cloud servers</td>
-<td><span aria-hidden="true">Apple Notes / Photos Alone</span>On-device Live Text (manual copy)</td>
+<td><span aria-hidden="true">Typical Cloud / Subscription Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed, Smart Receipts)</em></span>External cloud servers (for AI/cloud OCR)</td>
+<td><span aria-hidden="true">iPhone Camera Roll / Apple Notes</span>On-device Live Text (manual copy)</td>
 </tr>
 <tr><th scope="row"><strong>App Store Privacy Label</strong></th>
 <td><span aria-hidden="true">Pocketslip 1.3 (iPhone)</span>Data Not Collected</td>
-<td><span aria-hidden="true">Typical Cloud / Team Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed)</em></span>Varies by provider (typically collects account/usage data)</td>
-<td><span aria-hidden="true">Apple Notes / Photos Alone</span>Built-in Apple app</td>
+<td><span aria-hidden="true">Typical Cloud / Subscription Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed, Smart Receipts)</em></span>Varies by provider (typically collects account/usage data)</td>
+<td><span aria-hidden="true">iPhone Camera Roll / Apple Notes</span>Built-in Apple app</td>
 </tr>
 <tr><th scope="row"><strong>Structured vendor, tax &amp; CSV export</strong></th>
 <td><span aria-hidden="true">Pocketslip 1.3 (iPhone)</span>Included free (date-range CSV, line-items CSV, summary PDF)</td>
-<td><span aria-hidden="true">Typical Cloud / Team Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed)</em></span>Included (often tied to paid plan)</td>
-<td><span aria-hidden="true">Apple Notes / Photos Alone</span>Manual entry into a spreadsheet</td>
+<td><span aria-hidden="true">Typical Cloud / Subscription Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed, Smart Receipts)</em></span>Included (often tied to paid plan)</td>
+<td><span aria-hidden="true">iPhone Camera Roll / Apple Notes</span>Manual entry into a spreadsheet</td>
 </tr>
 <tr><th scope="row"><strong>Return &amp; warranty deadline reminders</strong></th>
 <td><span aria-hidden="true">Pocketslip 1.3 (iPhone)</span>Included (3-day &amp; 1-day local alerts + Counter Pass)</td>
-<td><span aria-hidden="true">Typical Cloud / Team Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed)</em></span>Rarely built for retail return windows</td>
-<td><span aria-hidden="true">Apple Notes / Photos Alone</span>Manual calendar reminders</td>
+<td><span aria-hidden="true">Typical Cloud / Subscription Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed, Smart Receipts)</em></span>Rarely built for retail return windows</td>
+<td><span aria-hidden="true">iPhone Camera Roll / Apple Notes</span>Manual calendar reminders</td>
 </tr>
 <tr><th scope="row"><strong>One-time Lifetime purchase option</strong></th>
 <td><span aria-hidden="true">Pocketslip 1.3 (iPhone)</span>Yes (US$49.99, single account)</td>
-<td><span aria-hidden="true">Typical Cloud / Team Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed)</em></span>Typically recurring monthly/annual subscriptions</td>
-<td><span aria-hidden="true">Apple Notes / Photos Alone</span>Free built-in</td>
+<td><span aria-hidden="true">Typical Cloud / Subscription Expense Apps <em>(e.g., Expensify, Dext, Shoeboxed, Smart Receipts)</em></span>Typically recurring monthly/annual subscriptions</td>
+<td><span aria-hidden="true">iPhone Camera Roll / Apple Notes</span>Free built-in</td>
 </tr>
 </tbody></table>
 </section>
@@ -198,6 +240,8 @@
   <nav class="guide-links" aria-label="Pocketslip guides">
 <a href="../holiday-return-tracker/">Holiday return tracker<span aria-hidden="true">→</span></a>
 <a href="../tax-receipt-csv-export/">Tax receipt exports<span aria-hidden="true">→</span></a>
+<a href="../offline-receipt-scanner-no-subscription/">Offline scanner (no subscription)<span aria-hidden="true">→</span></a>
+<a href="../expensify-dext-alternative-iphone/">Expensify &amp; Dext alternative<span aria-hidden="true">→</span></a>
 </nav>
   <a href="/pocketslip/support/">Pocketslip support</a>
 </article>

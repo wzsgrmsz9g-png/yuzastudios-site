@@ -51,6 +51,8 @@ GUIDE_CAMPAIGNS = {
     "pocketslip/private-receipt-scanner/index.html": "seo-private-scanner",
     "pocketslip/holiday-return-tracker/index.html": "seo-return-tracker",
     "pocketslip/tax-receipt-csv-export/index.html": "seo-tax-csv-export",
+    "pocketslip/offline-receipt-scanner-no-subscription/index.html": "seo-offline-no-sub",
+    "pocketslip/expensify-dext-alternative-iphone/index.html": "seo-expensify-dext-alt",
 }
 
 
@@ -724,6 +726,10 @@ def check_guide(rel: str, text: str, parser: PageParser) -> None:
                     or app["image"] != "https://yuzastudios.com/assets/studio/pocketslip.webp"
                     or faq["@type"] != "FAQPage" or not faq["mainEntity"]):
                 fail(f"{rel} invalid app or FAQ metadata")
+            visible = visible_text(text)
+            for item in faq["mainEntity"]:
+                if item["name"] not in visible or item["acceptedAnswer"]["text"] not in visible:
+                    fail(f"{rel} FAQ JSON-LD not mirrored by visible text: {item['name']}")
         except (ValueError, KeyError, TypeError) as exc:
             fail(f"{rel} malformed JSON-LD: {exc}")
     if "holiday-return" in rel:
@@ -732,7 +738,7 @@ def check_guide(rel: str, text: str, parser: PageParser) -> None:
         notice = ("Subscriptions auto-renew until canceled in Apple Account Settings at least 24 hours "
                   "before the current period or trial ends. Pocketslip is a personal records tool; "
                   "it does not guarantee store refunds or provide tax, legal, or financial advice.")
-        if text.count(caveat) != 2 or notice not in text:
+        if visible_text(text).count(caveat) != 2 or notice not in text:
             fail(f"{rel} required disclosures missing")
     if "tax-receipt" in rel and ("Tax-Ready" in text or
             "<h1>Scan iPhone Receipts to Clean CSV and PDF Files for Tax Prep</h1>" not in text):
@@ -745,7 +751,7 @@ PINNED = {
     "receiptly/privacy/index.html": "8650acf0cf752df1b96fa592b085876ddbdfdad539c5faa51d5c9b67b2f06b25",
     "receiptly/support/index.html": "948d0c237ab03fea671b3d008338d1dd7238addbc04e586f5077858aa9c763d5",
     "google94a97da9f76f3a51.html": "1c9a7b0c7feade5d70564381f245772d42969864ce216391997d104058ff2073",
-    "data/pocketslip-guides.json": "d54ac909f80ed1f3eb273735abbbb957a2b8f1ccd1da78d2a309c430be2c0696",
+    "data/pocketslip-guides.json": "8eeaef8cc6dd16bedfb92d9445c19f15b2b971191bba0f2c06411b9b8ce58164",
     "css/site.css": "5dc4130a461cce8f30e6d87070aa302beb02245d7001823fe2a454144ac06ebb",
     "js/site.js": "67115045daeb4100453852a4dd9c1f90555365824f8dc1d61733494ff910332b",
 }

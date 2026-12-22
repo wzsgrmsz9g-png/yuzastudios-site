@@ -269,6 +269,20 @@
           <span class="ledger-end"><span class="ledger-arrow">Read guide <span aria-hidden="true">→</span></span></span>
         </a>
       </li>
+      <li>
+        <a class="ledger-row" href="offline-receipt-scanner-no-subscription/">
+          <span class="ledger-idx">04</span>
+          <div class="ledger-info"><span class="ledger-tag">Offline &amp; Lifetime</span><h3>Offline iPhone Receipt Scanner (No Subscription)</h3></div>
+          <span class="ledger-end"><span class="ledger-arrow">Read guide <span aria-hidden="true">→</span></span></span>
+        </a>
+      </li>
+      <li>
+        <a class="ledger-row" href="expensify-dext-alternative-iphone/">
+          <span class="ledger-idx">05</span>
+          <div class="ledger-info"><span class="ledger-tag">Switcher Comparison</span><h3>Expensify &amp; Dext Alternative for Personal iPhone Receipts</h3></div>
+          <span class="ledger-end"><span class="ledger-arrow">Read guide <span aria-hidden="true">→</span></span></span>
+        </a>
+      </li>
     </ul>
   </div>
 </section>
