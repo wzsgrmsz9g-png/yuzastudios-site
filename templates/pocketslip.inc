@@ -1,17 +1,17 @@
-<!-- HERO STAGE · Pocketslip 1.3 (live 1.3 only; 1.3.1 Share Gift PDF on HOLD) -->
+<!-- HERO STAGE · Pocketslip 1.3.1 (live 1.3.1 including Share Gift PDF) -->
 <section class="hero" aria-labelledby="psHeading">
   <div class="container hero-grid">
     <div class="hero-copy">
       <div class="app-strip">
         <div class="app-icon app-icon--sm"><img src="{{root}}assets/studio/pocketslip.webp" width="48" height="48" fetchpriority="high" alt="Pocketslip app icon"></div>
         <div class="app-meta">
-          <strong>Pocketslip 1.3</strong>
+          <strong>Pocketslip 1.3.1</strong>
           <span class="app-url">yuzastudios.com/pocketslip · iPhone</span>
         </div>
         <a class="chip" href="https://yuzastudios.com/pocketslip/privacy/">Privacy Policy <span aria-hidden="true">→</span></a>
       </div>
       <h1 class="h1" id="psHeading">Keep every receipt <em>organized on your iPhone.</em></h1>
-      <p class="lead">Scan paper slips, stitch up to 10 photos, connect personal Outlook directly on device, share price-hidden .pocketslip gift receipts, and export clean CSV or summary PDF files free.</p>
+      <p class="lead">Scan paper slips, stitch up to 10 photos, connect personal Outlook directly on device, share price-hidden Gift PDFs or .pocketslip gift receipts, and export clean CSV or summary PDF files free.</p>
       <div class="hero-cta" id="psHeroCtaRow">
         <a class="btn btn-primary" data-app-store-link href="{{ps_store}}">Download Free on the App Store</a>
         <a class="store-badge" data-app-store-link href="{{ps_store}}"><img src="{{root}}assets/badges/download-on-the-app-store.svg" width="120" height="40" alt="Download on the App Store"></a>
@@ -25,7 +25,7 @@
     </div>
     <div class="specimen-solo">
       <figure class="specimen">
-        <img src="{{root}}assets/studio/scan.webp" width="740" height="1252" fetchpriority="high" alt="Pocketslip 1.3 Receipt X-Ray reading a fictional Vellorin Grocers receipt total of $52.40 with $2.50 tax on device">
+        <img src="{{root}}assets/studio/scan.webp" width="740" height="1252" fetchpriority="high" alt="Pocketslip Receipt X-Ray reading a fictional Vellorin Grocers receipt total of $52.40 with $2.50 tax on device">
       </figure>
       <div class="telemetry-card">
         <span class="tag">APPLE VISION OCR · ON DEVICE</span>
@@ -40,8 +40,8 @@
 <section class="section--tight" aria-labelledby="psGeoHeading">
   <div class="container">
     <div class="geo-card" data-v3-reveal>
-      <h2 class="h3" id="psGeoHeading">What is Pocketslip 1.3?</h2>
-      <p>Pocketslip 1.3 by Yuza Studios is a private iPhone receipt scanner and return tracker that runs Apple Vision OCR and SwiftData storage locally with zero Yuza Studios servers. It requires no account and no bank login, includes 5 free scans per month plus free CSV and summary PDF exports, and declares Data Not Collected.</p>
+      <h2 class="h3" id="psGeoHeading">What is Pocketslip 1.3.1?</h2>
+      <p>Pocketslip 1.3.1 by Yuza Studios is a private iPhone receipt scanner and return tracker that runs Apple Vision OCR and SwiftData storage locally with zero Yuza Studios servers. It requires no account and no bank login, includes 5 free scans per month plus free CSV, summary PDF, and price-hidden Gift PDF sharing, and declares Data Not Collected.</p>
     </div>
   </div>
 </section>
@@ -59,7 +59,7 @@
     <div id="receiptXrayStage" class="v3-mount" data-v3-mount="receipt-xray" data-default-receipt="kestrelby" data-v3-reveal>
       {{xray:kestrelby}}
     </div>
-    <p class="demo-note">Fictional demo receipts shown. Inside Pocketslip 1.3 on iPhone, Apple Vision OCR and SwiftData run entirely on your device.</p>
+    <p class="demo-note">Fictional demo receipts shown. Inside Pocketslip 1.3.1 on iPhone, Apple Vision OCR and SwiftData run entirely on your device.</p>
   </div>
 </section>
 
@@ -71,26 +71,26 @@
         <p class="kicker">Real App Walkthrough</p>
         <h2 class="h2" id="walkHeading">Four everyday receipt jobs, <em>handled on device.</em></h2>
       </div>
-      <p class="lead">Captured directly from Pocketslip 1.3 on iPhone using fictional demo receipts.</p>
+      <p class="lead">Captured directly from Pocketslip on iPhone using fictional demo receipts.</p>
     </div>
     <div class="walk" data-v3-reveal>
       <div class="walk-tabs" role="tablist" aria-label="Pocketslip workflows" aria-orientation="vertical">
-        <button type="button" class="walk-tab" role="tab" id="walkTabScan" aria-controls="walkPanel" data-walk="scan" aria-selected="true" tabindex="0" data-caption="Pocketslip 1.3 Receipt X-Ray scanning a fictional Vellorin Grocers receipt ($52.40 total, $2.50 tax shown).">
+        <button type="button" class="walk-tab" role="tab" id="walkTabScan" aria-controls="walkPanel" data-walk="scan" aria-selected="true" tabindex="0" data-caption="Pocketslip Receipt X-Ray scanning a fictional Vellorin Grocers receipt ($52.40 total, $2.50 tax shown).">
           <span class="walk-num">01 · SCAN &amp; STITCH</span>
           <span class="walk-title">Scan and stitch up to 10 photos</span>
           <span class="walk-desc">Deterministic on-device Apple Vision OCR reads merchants, totals, tax shown, and local price shifts before you tap, with long-receipt stitching and Camera Roll Receipt Rescue.</span>
         </button>
-        <button type="button" class="walk-tab" role="tab" id="walkTabEmail" aria-controls="walkPanel" data-walk="outlook" aria-selected="false" tabindex="-1" data-caption="Pocketslip 1.3 Email Capture showing personal Outlook sync plus Share from Gmail and Apple Mail.">
+        <button type="button" class="walk-tab" role="tab" id="walkTabEmail" aria-controls="walkPanel" data-walk="outlook" aria-selected="false" tabindex="-1" data-caption="Pocketslip Email Capture showing personal Outlook sync plus Share from Gmail and Apple Mail.">
           <span class="walk-num">02 · EMAIL CAPTURE</span>
           <span class="walk-title">Direct Outlook sync + Share from Gmail &amp; Mail</span>
           <span class="walk-desc">Connect personal Outlook, Hotmail, or Live.com directly from your iPhone via PKCE and iOS Keychain (Work/school Microsoft 365 may require IT approval). Share from Gmail &amp; Apple Mail today; direct 1-tap Gmail sync is planned for a future update.</span>
         </button>
-        <button type="button" class="walk-tab" role="tab" id="walkTabReturns" aria-controls="walkPanel" data-walk="returns" aria-selected="false" tabindex="-1" data-caption="Pocketslip 1.3 Returns and Warranties view tracking fictional return deadlines with a 1-tap Counter Pass.">
+        <button type="button" class="walk-tab" role="tab" id="walkTabReturns" aria-controls="walkPanel" data-walk="returns" aria-selected="false" tabindex="-1" data-caption="Pocketslip Returns and Warranties view tracking fictional return deadlines with a 1-tap Counter Pass.">
           <span class="walk-num">03 · RETURNS &amp; WARRANTIES</span>
           <span class="walk-title">Return and 1-year warranty alerts + Counter Pass</span>
           <span class="walk-desc">Track return, exchange, store-credit, and 1-year warranty deadlines with local 3-day and 1-day alerts plus a bright Counter Pass view at the checkout desk. Return and warranty dates are estimates — check store rules.</span>
         </button>
-        <button type="button" class="walk-tab" role="tab" id="walkTabExport" aria-controls="walkPanel" data-walk="export" aria-selected="false" tabindex="-1" data-caption="Pocketslip 1.3 Trips view grouping a fictional Montreal Trip ($412.60 across 4 receipts) with CSV and PDF export.">
+        <button type="button" class="walk-tab" role="tab" id="walkTabExport" aria-controls="walkPanel" data-walk="export" aria-selected="false" tabindex="-1" data-caption="Pocketslip Trips view grouping a fictional Montreal Trip ($412.60 across 4 receipts) with CSV and PDF export.">
           <span class="walk-num">04 · TRIPS &amp; FREE EXPORT</span>
           <span class="walk-title">Smart Trips + free CSV and summary PDF export</span>
           <span class="walk-desc">Group travel receipts opt-in on device with zero GPS tracking and export date-range CSV, line-items CSV, and summary PDF files with tax totals by type (sales tax, VAT, or GST/HST) free.</span>
@@ -98,55 +98,56 @@
       </div>
       <div class="walk-stage" id="walkPanel" role="tabpanel" aria-labelledby="walkTabScan">
         <div class="walk-screen">
-          <img class="is-shown" data-walk-img="scan" src="{{root}}assets/studio/scan.webp" width="740" height="1252" loading="lazy" alt="Pocketslip 1.3 Receipt X-Ray scanning a fictional Vellorin Grocers receipt for $52.40">
-          <img data-walk-img="outlook" src="{{root}}assets/studio/outlook.webp" width="740" height="1252" loading="lazy" alt="Pocketslip 1.3 Email Capture showing personal Outlook, Apple Mail, and Share from Gmail">
-          <img data-walk-img="returns" src="{{root}}assets/studio/returns.webp" width="740" height="1252" loading="lazy" alt="Pocketslip 1.3 Returns and Warranties tracking fictional Meadowbrook Kids and Vellorin Grocers deadlines">
-          <img data-walk-img="export" src="{{root}}assets/studio/export.webp" width="740" height="1252" loading="lazy" alt="Pocketslip 1.3 Trips view grouping fictional Montreal Trip receipts with Export CSV and PDF">
+          <img class="is-shown" data-walk-img="scan" src="{{root}}assets/studio/scan.webp" width="740" height="1252" loading="lazy" alt="Pocketslip Receipt X-Ray scanning a fictional Vellorin Grocers receipt for $52.40">
+          <img data-walk-img="outlook" src="{{root}}assets/studio/outlook.webp" width="740" height="1252" loading="lazy" alt="Pocketslip Email Capture showing personal Outlook, Apple Mail, and Share from Gmail">
+          <img data-walk-img="returns" src="{{root}}assets/studio/returns.webp" width="740" height="1252" loading="lazy" alt="Pocketslip Returns and Warranties tracking fictional Meadowbrook Kids and Vellorin Grocers deadlines">
+          <img data-walk-img="export" src="{{root}}assets/studio/export.webp" width="740" height="1252" loading="lazy" alt="Pocketslip Trips view grouping fictional Montreal Trip receipts with Export CSV and PDF">
         </div>
-        <p class="walk-caption" id="walkCaption" aria-live="polite">Pocketslip 1.3 Receipt X-Ray scanning a fictional Vellorin Grocers receipt ($52.40 total, $2.50 tax shown).</p>
+        <p class="walk-caption" id="walkCaption" aria-live="polite">Pocketslip Receipt X-Ray scanning a fictional Vellorin Grocers receipt ($52.40 total, $2.50 tax shown).</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- LIVE 1.3 SPOTLIGHT · PRICE-HIDDEN .pocketslip GIFT RECEIPT SHARING -->
+<!-- LIVE 1.3.1 SPOTLIGHT · PRICE-HIDDEN GIFT PDF & .pocketslip SHARING -->
 <section class="section section--elevated" id="gift-receipts" aria-labelledby="giftHeading">
   <div class="container gift">
     <div class="gift-copy" data-v3-reveal>
-      <p class="kicker">New in Pocketslip 1.3 · iPhone Share Sheet</p>
-      <h2 class="h2" id="giftHeading">Share a gift receipt <em>without showing the price.</em></h2>
-      <p class="lead">In Pocketslip 1.3, tap Share Receipt on iPhone, switch on Hide prices (gift receipt), and send a .pocketslip file through Apple's native iOS Share Sheet (AirDrop, Messages, or Mail) with zero Yuza Studios servers. Recipients preview via Quick Look and save free without counting against their 5-scan monthly limit.</p>
+      <p class="kicker">New in Pocketslip 1.3.1 · iPhone Share Sheet</p>
+      <h2 class="h2" id="giftHeading">Turn any receipt into a gift receipt <em>without showing the price.</em></h2>
+      <p class="lead">Open any saved receipt on iPhone, tap <strong>Share Receipt</strong>, switch on <strong>Hide prices (gift receipt)</strong>, add an optional note, and tap <strong>Share Gift PDF</strong> via Apple's native iOS Share Sheet (AirDrop, Messages, or Mail — zero Yuza Studios servers, no cloud links). <strong>The Gift PDF opens on Android, iPhone, or any computer — no app needed.</strong> Sending to another iPhone user? Choose <strong>Share to Pocketslip</strong> (<code>.pocketslip</code>) so recipients can preview via Quick Look and save free without counting against their 5-scan monthly limit.</p>
       <table class="gift-matrix">
-        <caption class="sr-only">Fields stripped and kept in a .pocketslip gift receipt</caption>
-        <thead><tr><th scope="col">Receipt field</th><th scope="col">.pocketslip gift mode (1.3)</th></tr></thead>
+        <caption class="sr-only">Fields stripped and kept in a Share Gift PDF or .pocketslip gift receipt</caption>
+        <thead><tr><th scope="col">Receipt field</th><th scope="col">Gift PDF &amp; .pocketslip (1.3.1)</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Totals, line prices, tax &amp; tip</th><td><span class="state state--strip">STRIPPED</span>Stripped automatically</td></tr>
+          <tr><th scope="row">Totals, subtotal, line prices, tax &amp; tip</th><td><span class="state state--strip">STRIPPED</span>Stripped automatically</td></tr>
           <tr><th scope="row">Payment method &amp; card last 4</th><td><span class="state state--strip">STRIPPED</span>Stripped automatically</td></tr>
           <tr><th scope="row">Original receipt photo &amp; extra pages</th><td><span class="state state--strip">STRIPPED</span>Omitted so printed prices never leak</td></tr>
-          <tr><th scope="row">Store name, purchase date &amp; item names</th><td><span class="state state--keep">KEPT</span>Kept for exchanges and records</td></tr>
-          <tr><th scope="row">Detected return barcode, deadlines &amp; your note</th><td><span class="state state--keep">KEPT</span>Kept for the return counter</td></tr>
+          <tr><th scope="row">Store, date, items &amp; quantities</th><td><span class="state state--keep">KEPT</span>Kept for exchanges and records</td></tr>
+          <tr><th scope="row">Return barcode, deadlines &amp; your note</th><td><span class="state state--keep">KEPT</span>Kept for the return counter</td></tr>
         </tbody>
       </table>
     </div>
     <div class="gift-panel" data-v3-reveal>
-      <div class="gift-file" role="img" aria-label="Illustration of a fictional kestrelby-gift.pocketslip file with prices hidden">
+      <div class="gift-file" role="img" aria-label="Illustration of a fictional Kestrelby Hardware price-hidden Gift PDF and .pocketslip gift receipt">
         <div class="gift-file-head">
           <span class="gift-file-glyph" aria-hidden="true"></span>
           <div>
-            <div class="gift-file-name">kestrelby-gift.pocketslip</div>
-            <div class="gift-file-meta">Quick Look ready · Zero Yuza Studios servers</div>
+            <div class="gift-file-name">Gift-Receipt-Kestrelby.pdf</div>
+            <div class="gift-file-meta">Gift PDF opens on any phone or computer (no app needed) · .pocketslip for iPhone · Zero servers</div>
           </div>
         </div>
         <dl>
           <div><dt>STORE</dt><dd>Kestrelby Hardware</dd></div>
           <div><dt>DATE</dt><dd>Dec 7, 2026</dd></div>
-          <div><dt>ITEM</dt><dd>Orbital Detail Sander</dd></div>
+          <div><dt>ITEM</dt><dd>Orbital Detail Sander (Qty 1)</dd></div>
           <div><dt>RETURN BY</dt><dd>Dec 21</dd></div>
           <div><dt>TOTAL</dt><dd class="hidden-val">Hidden</dd></div>
           <div><dt>CARD</dt><dd class="hidden-val">Hidden</dd></div>
         </dl>
       </div>
-      <p class="scope-note">Hide prices (gift receipt) applies only to Share to Pocketslip (.pocketslip) files on iPhone in Pocketslip 1.3; Share Photo or PDF does not hide prices. Store return rules still apply — some retailers require the original receipt or payment card.</p>
+      <p class="scope-note"><strong>Scope &amp; store rules:</strong> <strong>Hide prices (gift receipt)</strong> applies to single-receipt <strong>Share Gift PDF</strong> and <strong>Share to Pocketslip</strong> (<code>.pocketslip</code>) shares when the toggle is on. Regular photo shares and multi-receipt summary PDF exports still show prices. Store return rules still apply — some retailers require the original receipt or payment card.</p>
+      <div><a class="text-link" href="holiday-return-tracker/">Read the step-by-step gift receipt guide <span aria-hidden="true">→</span></a></div>
     </div>
   </div>
 </section>
@@ -196,7 +197,7 @@
           <li>2 active return and warranty reminders</li>
           <li>1 active trip + 1 category budget + 4 starter Ask prompts</li>
           <li>On-device Apple Vision OCR + local SwiftData storage</li>
-          <li>Receive and save shared .pocketslip gift receipts free (does not count toward monthly scans)</li>
+          <li>Free Share Gift PDF &amp; .pocketslip gift receipts (saving a shared .pocketslip does not count toward monthly scans)</li>
         </ul>
         <a class="btn btn-secondary" data-app-store-link href="{{ps_store}}">Download Free on the App Store</a>
       </article>
@@ -291,7 +292,7 @@
   <div class="mobile-get-left">
     <span class="app-icon app-icon--xs"><img src="{{root}}assets/studio/pocketslip.webp" width="40" height="40" alt=""></span>
     <div class="mobile-get-meta">
-      <strong>Pocketslip 1.3</strong>
+      <strong>Pocketslip 1.3.1</strong>
       <span>Free · Data Not Collected</span>
     </div>
   </div>

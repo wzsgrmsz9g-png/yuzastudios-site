@@ -215,8 +215,8 @@ FLAGSHIP = {
              title='Pocketslip, Swirlbud & Private iOS Apps | Yuza Studios',
              desc='Private iPhone and iPad apps built on-device first. Scan receipts with Pocketslip 1.3 or make family coloring pages with Swirlbud 1.0. Data Not Collected.'),
     'pocketslip/': dict(tpl='pocketslip', fonts='studio', theme='#05070B', body='has-mobile-get-bar', instruments=True,
-                        title='Pocketslip 1.3: Private iPhone Receipt Scanner | Yuza',
-                        desc='Scan paper receipts, share price-hidden .pocketslip gift receipts, sync personal Outlook, and export free CSV and PDF files on iPhone. No bank login.'),
+                        title='Pocketslip 1.3.1: Private iPhone Receipt Scanner | Yuza',
+                        desc='Scan paper receipts, share price-hidden Gift PDFs or .pocketslip gift receipts, sync personal Outlook, and export free CSV and PDF files on iPhone.'),
     'swirlbud/': dict(tpl='swirlbud', fonts='paper', theme='#FAF6EE', body='theme-paper', instruments=True,
                       title='Swirlbud 1.0: Family Photo Coloring Pages for Parents',
                       desc='Parent guide for Swirlbud 1.0 on iPhone and iPad. Turn family photos into coloring pages offline for ages 5 and under. Zero-Network, Data Not Collected.'),
@@ -525,7 +525,7 @@ def build(dest):
     for path in routes:
         if path.startswith('receiptly/'):
             modified = '2026-10-15'
-        elif path == 'pocketslip/holiday-return-tracker/':
+        elif path in ('pocketslip/', 'pocketslip/holiday-return-tracker/'):
             modified = '2026-12-23'
         elif path in V3_ROUTES or path.startswith('pocketslip/') and path not in ('pocketslip/privacy/', 'pocketslip/support/'):
             modified = V3_LASTMOD

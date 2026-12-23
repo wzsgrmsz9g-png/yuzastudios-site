@@ -814,6 +814,9 @@ def check_studio(module, pages):
         for bad in (b for b in POCKETSLIP_BANNED if not (path == "index.html" and b == "100% free")):
             if bad in page_text:
                 fail(f"{path} Pocketslip 1.3.1 claim gate: {bad}")
+        if path == "pocketslip/index.html":
+            if "does not hide prices" in page_text or "Share Gift PDF" not in page_text:
+                fail(f"{path} missing 1.3.1 Share Gift PDF wording or retains outdated 1.3 PDF caveat")
     home = (ROOT / "index.html").read_text()
     if "chroma-clear.webp" in home or "bytekin.webp" not in home or "An original game in development at Yuza Studios." not in home:
         fail("homepage lab ledger must show the Bytekin teaser instead of ChromaClear")
