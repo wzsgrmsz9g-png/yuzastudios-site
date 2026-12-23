@@ -129,7 +129,7 @@
           {
             "@type": "Question",
             "name": "Do my family photos leave my iPhone or iPad in Swirlbud 1.0?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Swirlbud 1.0 is Zero-Network and converts your family photos into coloring pages directly on your device. There are no ads, no accounts, no tracking, and its App Store privacy label is Data Not Collected." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Swirlbud 1.0 converts your family photos into coloring pages directly on your device. There are no ads, no accounts, no tracking, and its App Store privacy label is Data Not Collected." }
           },
           {
             "@type": "Question",
@@ -144,7 +144,7 @@
           {
             "@type": "Question",
             "name": "Does Swirlbud 1.0 work offline on flights and road trips?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Because Swirlbud 1.0 makes zero network calls, sample pages, photo conversion, coloring, and your saved Album all work completely offline on iPhone and iPad." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Sample pages, photo conversion, coloring, and your saved Album all work without internet. Buying or restoring the unlock needs a connection." }
           }
         ]
       }

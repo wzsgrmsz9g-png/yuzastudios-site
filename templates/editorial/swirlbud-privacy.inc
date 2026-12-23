@@ -1,5 +1,5 @@
 <h1>Swirlbud Privacy Policy</h1>
-<p>Effective date: 22 December 2026</p>
+<p>Effective date: 24 December 2026</p>
 <p>Swirlbud is a coloring app for young children and their parents, made by Yuza Studios. This policy explains what happens to the photos and other information you use in Swirlbud.</p>
 <h2>The short version</h2>
 <ul>
@@ -53,6 +53,6 @@
 <p>For questions about Swirlbud privacy, contact Yuza Studios at <a href="mailto:support@yuzastudios.com">support@yuzastudios.com</a>.</p>
 <p>If you email us, we receive what you choose to send, such as your email address and your message. We use it only to reply to you. We keep it only as long as we need it, and you can ask us to delete it. Please don't send photos of your child.</p>
 <h2>This website</h2>
-<p>This website is for parents (not for children) and is hosted on GitHub Pages and delivered through Cloudflare for security and privacy-first, aggregate traffic and page-performance measurement via Cloudflare Web Analytics (a lightweight, cookieless script that does not use cookies, local storage, cross-site tracking, or user fingerprinting, and discards visitor IP addresses at Cloudflare's edge). The Swirlbud app itself makes zero network calls and contains no analytics or third-party code. We add no advertising, ad pixels, or marketing/analytics cookies to this page. GitHub and Cloudflare may process standard technical connection details (such as IP addresses) under their own privacy statements, and Cloudflare may set a strictly necessary security cookie only if a security challenge is triggered.</p>
+<p>This website is for parents (not for children) and is hosted on GitHub Pages and delivered through Cloudflare for security and privacy-first, aggregate traffic and page-performance measurement via Cloudflare Web Analytics (a lightweight, cookieless script that does not use cookies, local storage, cross-site tracking, or user fingerprinting, and discards visitor IP addresses at Cloudflare's edge). The Swirlbud app itself contains no analytics or third-party code, and it does not send your photos or any other information to us. It uses Apple's App Store for the optional unlock, such as showing the price, buying it, or restoring it. We add no advertising, ad pixels, or marketing/analytics cookies to this page. GitHub and Cloudflare may process standard technical connection details (such as IP addresses) under their own privacy statements, and Cloudflare may set a strictly necessary security cookie only if a security challenge is triggered.</p>
 <h2>Changes to this policy</h2>
 <p>If we change this policy, we will update this page and its effective date.</p>
