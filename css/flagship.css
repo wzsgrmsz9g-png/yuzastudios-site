@@ -505,6 +505,7 @@ body.theme-paper .h3 { font-family: var(--font-display); letter-spacing: -0.02em
   font-family: var(--font-mono); font-size: var(--text-mono-min); line-height: 1.35;
   color: var(--ink-muted); text-wrap: balance;
 }
+@media (max-width: 389px) { .swatch-caption { letter-spacing: -0.06em; white-space: nowrap; } }
 @container (min-width: 600px) {
   .swatch-tray {
     grid-template-columns: 256px minmax(0, 1fr); align-items: stretch;
