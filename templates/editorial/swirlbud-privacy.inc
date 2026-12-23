@@ -1,5 +1,5 @@
 <h1>Swirlbud Privacy Policy</h1>
-<p>Effective date: 24 December 2026</p>
+<p>Effective date: 23 December 2026</p>
 <p>Swirlbud is a coloring app for young children and their parents, made by Yuza Studios. This policy explains what happens to the photos and other information you use in Swirlbud.</p>
 <h2>The short version</h2>
 <ul>

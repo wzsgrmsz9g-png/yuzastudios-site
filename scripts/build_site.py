@@ -27,7 +27,7 @@ PRELAUNCH = ('forge/', 'forge/offline-workout-tracker/', 'forge/free-apple-watch
 # Sitemap dates: routes changed in Flagship v3 (bump to the deploy date at release).
 V3_LASTMOD = '2026-12-22'
 # Swirlbud wording fix: sitemap date for /, /swirlbud/ and /swirlbud/privacy/. Match to the publish day.
-SB_WORDING_DATE = '2026-12-24'
+SB_WORDING_DATE = '2026-12-23'
 V3_ROUTES = {'', 'pocketslip/', 'swirlbud/', 'cantotalk/', 'littleatlas/', *PRELAUNCH}
 
 
