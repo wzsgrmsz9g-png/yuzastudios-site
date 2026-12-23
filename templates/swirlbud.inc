@@ -43,7 +43,7 @@
             <img data-art-key="meadow" src="{{root}}assets/swirlbud/wash-meadow.webp" width="1080" height="608" loading="lazy" hidden alt="Meadow Sage natural paint coloring page of a fictional sleepy tabby cat beside a daisy pot">
             <img data-art-key="berry" src="{{root}}assets/swirlbud/wash-berry.webp" width="1080" height="608" loading="lazy" hidden alt="Berry Picnic natural paint coloring page of a fictional sleepy tabby cat beside a daisy pot">
             <img data-art-key="coast" src="{{root}}assets/swirlbud/wash-coast.webp" width="1080" height="608" loading="lazy" hidden alt="Ocean Chalk natural paint coloring page of a fictional sleepy tabby cat beside a daisy pot">
-            <img data-art-key="photo" src="{{root}}assets/swirlbud/photo.webp" width="1080" height="608" loading="lazy" hidden alt="Original sunlit studio photo of a fictional sleepy tabby cat on a windowsill beside chamomile daisies">
+            <img data-art-key="photo" src="{{root}}assets/swirlbud/photo.webp" width="1080" height="608" loading="lazy" hidden alt="Made-up picture of a sleepy tabby cat on a windowsill beside chamomile daisies">
           </div>
           <ul class="sb-swatches" aria-label="Palettes">
             <li><i style="background:linear-gradient(135deg,#D86A3E,#F0B749)" aria-hidden="true"></i>Terracotta Sun</li>
