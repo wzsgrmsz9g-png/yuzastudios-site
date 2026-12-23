@@ -2,7 +2,7 @@
 <section class="hero" aria-labelledby="heroHeading">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="kicker"><span class="live-dot" aria-hidden="true"></span><span>Live on iOS: <span class="nowrap">Pocketslip 1.3.1</span> &amp; <span class="nowrap">Swirlbud 1.0</span></span></p>
+      <p class="kicker"><span class="live-dot" aria-hidden="true"></span><span>Live on <span class="as-typed">iOS</span>: <span class="nowrap">Pocketslip 1.3.1</span> <span class="nowrap">&amp; Swirlbud 1.0</span></span></p>
       <h1 class="h1" id="heroHeading">Private iOS tools, <em>built to stay on your device.</em></h1>
       <p class="lead">Scan paper receipts and track returns in Pocketslip 1.3.1, or turn family photos into coloring pages in Swirlbud 1.0, without cloud accounts.</p>
       <div class="hero-cta">
@@ -69,7 +69,7 @@
             <div class="app-icon"><img src="{{root}}assets/studio/pocketslip.webp" width="64" height="64" loading="lazy" alt="Pocketslip app icon"></div>
             <div>
               <h3 id="cardPocketslip">Pocketslip 1.3.1</h3>
-              <span class="app-url">yuzastudios.com/pocketslip</span>
+              <span class="app-url">yuzastudios.com/<wbr>pocketslip</span>
             </div>
           </div>
           <p class="app-status"><span class="live-dot" aria-hidden="true"></span>Live on iPhone · Data Not Collected · By Yuza Studios</p>
@@ -100,7 +100,7 @@
             <div class="app-icon"><img src="{{root}}assets/studio/swirlbud.webp" width="64" height="64" loading="lazy" alt="Swirlbud app icon"></div>
             <div>
               <h3 id="cardSwirlbud">Swirlbud 1.0</h3>
-              <span class="app-url">yuzastudios.com/swirlbud</span>
+              <span class="app-url">yuzastudios.com/<wbr>swirlbud</span>
             </div>
           </div>
           <p class="app-status"><span class="live-dot" aria-hidden="true"></span>For parents · iPhone &amp; iPad · Ages 5 and under</p>
@@ -115,7 +115,7 @@
                 <i class="swatch-pan swatch-pan--berry"></i>
                 <i class="swatch-pan swatch-pan--ocean"></i>
               </div>
-              <span class="swatch-caption">No ads · No accounts · No tracking</span>
+              <span class="swatch-caption"><span><span class="nowrap">No ads ·</span> <span class="nowrap">No accounts ·</span> <span class="nowrap">No tracking</span></span></span>
             </div>
           </div>
           <dl class="parent-dl">
