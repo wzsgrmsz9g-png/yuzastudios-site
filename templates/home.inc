@@ -2,9 +2,9 @@
 <section class="hero" aria-labelledby="heroHeading">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="kicker"><span class="live-dot" aria-hidden="true"></span><span>Live on <span class="as-typed">iOS</span>: <span class="nowrap">Pocketslip 1.3.1</span> <span class="nowrap">&amp; Swirlbud 1.0</span></span></p>
+      <p class="kicker"><span class="live-dot" aria-hidden="true"></span><span>Live on <span class="as-typed">iOS</span>: <span class="nowrap">Pocketslip 1.3.1</span> <span class="nowrap">&amp; Swirlbud 1.1</span></span></p>
       <h1 class="h1" id="heroHeading">Private iOS tools, <em>built to stay on your device.</em></h1>
-      <p class="lead">Scan paper receipts and track returns in Pocketslip 1.3.1, or turn family photos into coloring pages in Swirlbud 1.0, without cloud accounts.</p>
+      <p class="lead">Scan paper receipts and track returns in Pocketslip 1.3.1, or turn a photo your child loves into a coloring page in Swirlbud 1.1, without cloud accounts.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" data-app-store-link href="{{ps_store}}">Get Pocketslip on the App Store</a>
         <a class="btn btn-secondary" href="#receipt-xray">Try Receipt X-Ray <span aria-hidden="true">↓</span></a>
@@ -99,13 +99,13 @@
           <div class="app-head">
             <div class="app-icon"><img src="{{root}}assets/studio/swirlbud.webp" width="64" height="64" loading="lazy" alt="Swirlbud app icon"></div>
             <div>
-              <h3 id="cardSwirlbud">Swirlbud 1.0</h3>
+              <h3 id="cardSwirlbud">Swirlbud 1.1</h3>
               <span class="app-url">yuzastudios.com/<wbr>swirlbud</span>
             </div>
           </div>
           <p class="app-status"><span class="live-dot" aria-hidden="true"></span>For parents · iPhone &amp; iPad · Ages 5 and under</p>
-          <p class="swirl-headline">Turn family photos into calm coloring pages.</p>
-          <p>Pick a sleepy pet, a birthday cake, or a backyard afternoon on your iPhone or iPad to create a clean coloring page together offline.</p>
+          <p class="swirl-headline">Turn a photo your child loves into a coloring page.</p>
+          <p>Your child sweeps a finger or Apple Pencil across the page and the photo's own colors come back.</p>
           <div class="swatch-ribbon">
             <div class="swatch-tray">
               <div class="swatch-pans" aria-hidden="true">
@@ -120,7 +120,7 @@
           </div>
           <dl class="parent-dl">
             <div><dt>Free to start</dt><dd>Bundled sample pages and your first 3 own photos are free. Keep finished pages in the Album.</dd></div>
-            <div><dt>Optional one-time unlock</dt><dd>Unlock Swirlbud is US$4.99 once behind a parent gate. No subscription, Family Sharing ON, Data Not Collected.</dd></div>
+            <div><dt>Optional one-time unlock</dt><dd>Unlock Swirlbud is US$4.99 once behind a parent check. No subscription, Family Sharing included, Data Not Collected.</dd></div>
           </dl>
         </div>
         <div class="card-actions">
@@ -157,7 +157,7 @@
       <li class="principle" data-v3-reveal>
         <span class="idx">02</span>
         <h3>Portable exports and honest pricing</h3>
-        <p>Many receipt apps gate CSV exports behind recurring logins. Pocketslip includes free CSV and summary PDF export from day one, plus a single-account Lifetime option. Swirlbud includes sample pages and your first 3 photos free, with one optional US$4.99 parent-gated unlock and Family Sharing ON.</p>
+        <p>Many receipt apps gate CSV exports behind recurring logins. Pocketslip includes free CSV and summary PDF export from day one, plus a single-account Lifetime option. Swirlbud includes sample pages and your first 3 photos free, with one optional US$4.99 unlock behind a parent check, with Family Sharing included.</p>
       </li>
       <li class="principle" data-v3-reveal>
         <span class="idx">03</span>

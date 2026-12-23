@@ -108,7 +108,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "Swirlbud",
-        "softwareVersion": "1.0",
+        "softwareVersion": "1.1",
         "operatingSystem": "iOS, iPadOS",
         "applicationCategory": "EntertainmentApplication",
         "url": "https://yuzastudios.com/swirlbud/",
@@ -128,23 +128,23 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Do my family photos leave my iPhone or iPad in Swirlbud 1.0?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Swirlbud 1.0 converts your family photos into coloring pages directly on your device. There are no ads, no accounts, no tracking, and its App Store privacy label is Data Not Collected." }
+            "name": "Do my family photos leave my iPhone or iPad in Swirlbud 1.1?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Your photos stay on your device. Photos become coloring pages on your device. We never receive them. A picture leaves the app only if a parent saves or shares it. The App Store privacy label is Data Not Collected." }
           },
           {
             "@type": "Question",
-            "name": "What is included free in Swirlbud 1.0, and what does Unlock Swirlbud cost?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Swirlbud 1.0 is free to download and includes all bundled sample coloring pages plus your first 3 own photos free. An optional US$4.99 one-time Unlock Swirlbud purchase unlocks unlimited own photos behind a parent gate, with no subscription and Family Sharing ON. App Store shows local currency." }
+            "name": "What is included free in Swirlbud 1.1, and what does Unlock Swirlbud cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Free to download. Sample pages and your first 3 photos are free. One optional $4.99 purchase unlocks unlimited use of your own photos. No subscription. Family Sharing included. The App Store shows your local price. Deleting a page does not give back one of the 3 free photos." }
           },
           {
             "@type": "Question",
-            "name": "How does the parent gate protect young children?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Unlock Swirlbud, Share, Save to Photos, Delete, Rate, and external links are placed behind a parent gate designed for grown-ups. The parent gate re-locks automatically whenever you leave or background the app." }
+            "name": "What sits behind the parent check?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Saving, sharing, deleting, settings, purchases, and links out sit behind a parent check." }
           },
           {
             "@type": "Question",
-            "name": "Does Swirlbud 1.0 work offline on flights and road trips?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sample pages, photo conversion, coloring, and your saved Album all work without internet. Buying or restoring the unlock needs a connection." }
+            "name": "Does Swirlbud 1.1 work without internet?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sample pages, turning photos into pages, and painting all work without internet. Buying or restoring the unlock needs a connection." }
           }
         ]
       }

@@ -338,6 +338,8 @@ def check_html(pages: list[Path]) -> None:
             expected_js = ["js/flagship.js"] + (["js/v3-instruments.js"] if rel in INSTRUMENTED else [])
             if rel == "pocketslip/index.html":
                 expected_js.append("js/pocketslip-hub.js")
+            if rel == "swirlbud/index.html":
+                expected_js.append("js/swirlbud.js")
         if len(ext_scripts) != len(expected_js) or not all(s.split("?", 1)[0].endswith(e) for s, e in zip(ext_scripts, expected_js)):
             fail(f"{rel} must load only {expected_js}, found {parser.script_srcs}")
         else:
@@ -420,6 +422,8 @@ def check_html(pages: list[Path]) -> None:
                 styles = [_ver(prefix, "css/flagship.css")] + ([_ver(prefix, "css/v3-instruments.css")] if rel in INSTRUMENTED else [])
                 if rel == "pocketslip/index.html":
                     styles.append(_ver(prefix, "css/pocketslip-hub.css"))
+                if rel == "swirlbud/index.html":
+                    styles.append(_ver(prefix, "css/swirlbud.css"))
             for required in ("No tracking cookies, ad pixels, or cross-site trackers.",
                              "Cookieless site analytics via Cloudflare.",
                              "<div>© 2026 Yuza Studios.</div>",
@@ -839,13 +843,15 @@ def check_studio(module, pages):
     # The parent demo is limited to the shipped icon, fictional cat artwork and the official Apple badge.
     expected_images = ["../assets/studio/swirlbud.webp", "../assets/badges/download-on-the-app-store.svg"] + [
         f"../assets/swirlbud/{key}.webp"
-        for key in ("photo", "wash-sunlit", "wash-meadow", "wash-berry", "wash-coast", "ink")
+        for key in ("photo", "ink")
     ]
     parent_parser = PageParser()
     parent_parser.feed(parent)
     if sorted((img.get("src") or "").split("?", 1)[0] for img in parent_parser.imgs) != sorted(expected_images):
         fail("unexpected Swirlbud parent demo assets")
-    if re.search(r'\b(?:Miso|Duo|AI|IAP|trial)\b|1\.1\b|iCloud sync|<form', parent, re.I):
+    # Swirlbud 1.1 claim sheet never-say list (HQ legal, CLAIM-SHEET-SWIRLBUD-1.1.md, section 6).
+    if re.search(r'\b(?:Duo|AI|IAP|trial|COPPA|soundtrack)\b|1\.0\b|iCloud sync|<form|zero[- ]network|'
+                 r'background music|music toggle|hand-?(?:painted|drawn|made)|100% free|no in-app purchases', parent, re.I):
         fail("Swirlbud parent hub scope")
     for path in ["pocketslip/index.html", *GUIDE_CAMPAIGNS]:
         text = (ROOT / path).read_text()

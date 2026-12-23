@@ -222,13 +222,13 @@ FONT_SETS = {
 FLAGSHIP = {
     '': dict(tpl='home', fonts='studio', theme='#05070B', body='', instruments=True,
              title='Pocketslip, Swirlbud & Private iOS Apps | Yuza Studios',
-             desc='Private iPhone and iPad apps built on-device first. Scan receipts with Pocketslip 1.3.1 or make family coloring pages with Swirlbud 1.0. Data Not Collected.'),
+             desc='Private iPhone and iPad apps built on-device first. Scan receipts with Pocketslip 1.3.1 or make family coloring pages with Swirlbud 1.1. Data Not Collected.'),
     'pocketslip/': dict(tpl='pocketslip', fonts='studio', theme='#05070B', body='has-mobile-get-bar', instruments=True,
                         title='Pocketslip 1.3.1: Private iPhone Receipt Scanner | Yuza',
                         desc='Scan paper receipts, share price-hidden Gift PDFs or .pocketslip gift receipts, sync personal Outlook, and export free CSV and PDF files on iPhone.'),
     'swirlbud/': dict(tpl='swirlbud', fonts='paper', theme='#FAF6EE', body='theme-paper', instruments=True,
-                      title='Swirlbud 1.0: Family Photo Coloring Pages for Parents',
-                      desc='Parent guide for Swirlbud 1.0 on iPhone and iPad. Turn family photos into coloring pages offline for ages 5 and under. Data Not Collected.'),
+                      title='Swirlbud 1.1: Family Photo Coloring Pages for Parents',
+                      desc='Turn a photo of something your child loves into a coloring page, right on your device. For ages 5 and under. No ads, no accounts, no tracking.'),
     'forge/': dict(tpl='forge', fonts='forge', theme='#090B0A', body='theme-forge', instruments=True,
                    title='Forge Strength: Offline Gym & Watch Log | Yuza Studios',
                    desc='Log barbell and dumbbell sets offline on iPhone with a 100% free Apple Watch companion. No account, no ads, Data Not Collected. Optional Forge Plus.'),
@@ -324,6 +324,9 @@ def flagship(dest, route, cfg):
         scripts.append(versioned(root, 'js/pocketslip-hub.js'))
         share_image = 'assets/apps/pocketslip/pocketslip-share.png'
         extra.append(f'  <meta name="apple-itunes-app" content="app-id={apple_id("pocketslip")}">')
+    if kids:
+        styles.append(versioned(root, 'css/swirlbud.css'))
+        scripts.append(versioned(root, 'js/swirlbud.js'))
     body = partial(cfg['tpl'])
     for key, value in (('{{root}}', root), ('{{ps_store}}', esc(PS_STORE)), ('{{sb_store}}', SB_STORE),
                        ('{{faq}}', faq(route) if '{{faq}}' in body else ''),
@@ -546,6 +549,8 @@ def build(dest):
             modified = V3_LASTMOD
         else:
             modified = '2026-12-19'
+        if path in ('', 'swirlbud/'):
+            modified = '2026-12-23'  # Swirlbud 1.1 page: bump to the go-live date
         entries.append(f'  <url><loc>{HOST}{path}</loc><lastmod>{modified}</lastmod></url>')
     write(dest / 'sitemap.xml', '\n'.join(entries + ['</urlset>']))
 
