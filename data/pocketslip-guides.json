@@ -265,7 +265,7 @@
         "title": "How to Turn Any Receipt Into a Gift Receipt on iPhone (Without Showing the Price)",
         "blocks": [
           {
-            "paragraph": "Forgot to ask for a gift receipt at checkout? Pocketslip lets you make a gift receipt from any regular receipt on iPhone — paper slips, receipt screenshots, or saved email orders — and hide the price on a clean <strong>Gift Receipt PDF</strong> or interactive <code>.pocketslip</code> card via Apple's native iOS Share Sheet (AirDrop, Messages, or Mail — zero Yuza Studios servers). <strong>The Gift PDF opens on Android, iPhone, or any computer — no app needed.</strong> For the short version, see <a href=\"../send-gift-receipt-without-price/\">how to send a gift receipt without showing the price</a>."
+            "paragraph": "Forgot to ask for a gift receipt at checkout? Pocketslip lets you make a gift receipt from any regular receipt on iPhone — paper slips, receipt screenshots, or saved email orders — and hide the price on a clean <strong>Gift Receipt PDF</strong> or interactive <code>.pocketslip</code> card via Apple's native iOS Share Sheet (AirDrop, Messages, or Mail — zero Yuza Studios servers). <strong>The Gift PDF opens on Android, iPhone, or any computer — no app needed.</strong> For the short version, see the <a href=\"../send-gift-receipt-without-price/\">gift receipt guide</a>."
           },
           {
             "paragraph": "<strong>How to make a gift receipt from a regular receipt (3 taps on iPhone):</strong>"
@@ -499,7 +499,8 @@
               "Store name and purchase date",
               "Item names and quantities, for every item on that receipt",
               "The return barcode, if one was detected",
-              "Return and warranty dates and your note, if saved"
+              "Return and warranty dates and your note, if saved",
+              "A small Pocketslip App Store link at the bottom of the PDF. Messages and Mail also add a short “Shared with Pocketslip” line with that link."
             ]
           },
           {
