@@ -2,9 +2,9 @@
 <section class="hero" aria-labelledby="heroHeading">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="kicker"><span class="live-dot" aria-hidden="true"></span><span>Live on iOS · <span class="nowrap">Pocketslip 1.3</span> &amp; <span class="nowrap">Swirlbud 1.0</span></span></p>
+      <p class="kicker"><span class="live-dot" aria-hidden="true"></span><span>Live on iOS · <span class="nowrap">Pocketslip 1.3.1</span> &amp; <span class="nowrap">Swirlbud 1.0</span></span></p>
       <h1 class="h1" id="heroHeading">Private iOS tools, <em>built to stay on your device.</em></h1>
-      <p class="lead">Scan paper receipts and track returns in Pocketslip 1.3, or turn family photos into coloring pages in Swirlbud 1.0, without cloud accounts.</p>
+      <p class="lead">Scan paper receipts and track returns in Pocketslip 1.3.1, or turn family photos into coloring pages in Swirlbud 1.0, without cloud accounts.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" data-app-store-link href="{{ps_store}}">Get Pocketslip on the App Store</a>
         <a class="btn btn-secondary" href="#receipt-xray">Try Receipt X-Ray <span aria-hidden="true">↓</span></a>
@@ -18,7 +18,7 @@
 
     <div class="specimen-duo">
       <figure class="specimen">
-        <img src="{{root}}assets/studio/scan.webp" width="740" height="1252" fetchpriority="high" alt="Pocketslip 1.3 Receipt X-Ray reading a fictional Vellorin Grocers receipt for $52.40 and $2.50 tax on device">
+        <img src="{{root}}assets/studio/scan.webp" width="740" height="1252" fetchpriority="high" alt="Pocketslip 1.3.1 Receipt X-Ray reading a fictional Vellorin Grocers receipt for $52.40 and $2.50 tax on device">
       </figure>
       <div class="specimen-side">
         <div class="telemetry-card">
@@ -27,7 +27,7 @@
           <span class="sub sub-stack"><span>2% Milk 4L +18%</span><span>Local history</span></span>
         </div>
         <figure class="specimen">
-          <img src="{{root}}assets/studio/counter.webp" width="780" height="735" alt="Pocketslip 1.3 Returns card showing Kestrelby Hardware $129.00 expiring tomorrow with 1-tap Counter Pass">
+          <img src="{{root}}assets/studio/counter.webp" width="780" height="735" alt="Pocketslip 1.3.1 Returns card showing Kestrelby Hardware $129.00 expiring tomorrow with 1-tap Counter Pass">
         </figure>
       </div>
     </div>
@@ -47,7 +47,7 @@
     <div id="receiptXrayStage" class="v3-mount" data-v3-mount="receipt-xray" data-default-receipt="vellorin" data-v3-reveal>
       {{xray:vellorin}}
     </div>
-    <p class="demo-note">Fictional demo receipts shown. Inside Pocketslip 1.3 on iPhone, Apple Vision OCR and SwiftData run entirely on your device.</p>
+    <p class="demo-note">Fictional demo receipts shown. Inside Pocketslip 1.3.1 on iPhone, Apple Vision OCR and SwiftData run entirely on your device.</p>
   </div>
 </section>
 
@@ -68,7 +68,7 @@
           <div class="app-head">
             <div class="app-icon"><img src="{{root}}assets/studio/pocketslip.webp" width="64" height="64" loading="lazy" alt="Pocketslip app icon"></div>
             <div>
-              <h3 id="cardPocketslip">Pocketslip 1.3</h3>
+              <h3 id="cardPocketslip">Pocketslip 1.3.1</h3>
               <span class="app-url">yuzastudios.com/pocketslip</span>
             </div>
           </div>
@@ -76,11 +76,11 @@
           <p>Scan paper slips, stitch up to 10 photos, connect personal Outlook on device via PKCE, share price-hidden .pocketslip gift receipts, and track returns, 1-year warranties, and trips without a bank login.</p>
           <div class="slice-pair">
             <figure class="slice">
-              <div class="slice-media"><img src="{{root}}assets/studio/trips.webp" width="720" height="637" loading="lazy" alt="Pocketslip 1.3 Trips screen grouping fictional Montreal Trip receipts totaling $412.60"></div>
+              <div class="slice-media"><img src="{{root}}assets/studio/trips.webp" width="720" height="637" loading="lazy" alt="Pocketslip 1.3.1 Trips screen grouping fictional Montreal Trip receipts totaling $412.60"></div>
               <figcaption><span>Smart Trips</span><span>Free CSV &amp; PDF</span></figcaption>
             </figure>
             <figure class="slice">
-              <div class="slice-media"><img src="{{root}}assets/studio/outlook.webp" width="740" height="1252" loading="lazy" alt="Pocketslip 1.3 Email Capture screen showing on-device Outlook and Share from Gmail and Apple Mail"></div>
+              <div class="slice-media"><img src="{{root}}assets/studio/outlook.webp" width="740" height="1252" loading="lazy" alt="Pocketslip 1.3.1 Email Capture screen showing on-device Outlook and Share from Gmail and Apple Mail"></div>
               <figcaption><span>Email Capture</span><span>Outlook + Share</span></figcaption>
             </figure>
           </div>
@@ -115,7 +115,7 @@
                 <i class="swatch-pan swatch-pan--berry"></i>
                 <i class="swatch-pan swatch-pan--ocean"></i>
               </div>
-              <span class="swatch-caption">Zero-Network · Offline archival paper craft</span>
+              <span class="swatch-caption">No ads · No accounts · No tracking</span>
             </div>
           </div>
           <dl class="parent-dl">

@@ -11,7 +11,7 @@
       </div>
       <h1 class="h1" id="sbHeading">Turn family photos into <em>calm coloring pages.</em></h1>
       <p class="lead">A sleepy pet, a birthday cake, or a favorite backyard view. Pick a photo on your iPhone or iPad to make a gentle coloring page for ages 5 and under, completely offline.</p>
-      <p class="legal-line">Built for parents on iPhone and iPad. Zero ads, zero accounts, and zero network calls.</p>
+      <p class="legal-line">Built for parents on iPhone and iPad. No ads. No accounts. No tracking.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="{{sb_store}}">View Swirlbud on the App Store</a>
         <a class="store-badge" href="{{sb_store}}"><img src="{{root}}assets/badges/download-on-the-app-store.svg" width="120" height="40" alt="Download on the App Store"></a>
@@ -63,7 +63,7 @@
   <div class="container">
     <div class="geo-card" data-v3-reveal>
       <h2 class="h3" id="sbGeoHeading">What is Swirlbud 1.0 for parents?</h2>
-      <p>Swirlbud 1.0 by Yuza Studios is an offline coloring app for parents on iPhone and iPad, made for ages 5 and under. It converts family photos into clean coloring pages right on your device with no ads, no accounts, zero network requests, and Data Not Collected. Sample pages and 3 photos are free.</p>
+      <p>Swirlbud 1.0 by Yuza Studios is an offline coloring app for parents on iPhone and iPad, made for ages 5 and under. It converts family photos into clean coloring pages right on your device with no ads, no accounts, no tracking, and Data Not Collected. Sample pages and 3 photos are free.</p>
     </div>
   </div>
 </section>
@@ -90,13 +90,13 @@
       <article class="panel panel--sage" data-v3-reveal aria-labelledby="unlockHeading">
         <h3 id="unlockHeading">Privacy &amp; Parent-Gated Unlock</h3>
         <dl class="trust">
-          <div><dt>Data Not Collected · Zero-Network</dt><dd>Swirlbud 1.0 makes zero network calls. No ads, no accounts, no tracking, and your photos stay on your device.</dd></div>
+          <div><dt>Data Not Collected</dt><dd>No ads, no accounts, no tracking, and your photos stay on your device.</dd></div>
           <div><dt>Parent Gate Protection</dt><dd>Unlock Swirlbud, Share, Save to Photos, Delete, Rate, and external links sit behind a parent gate that re-locks automatically when you leave or background the app.</dd></div>
           <div><dt>Free to start</dt><dd>All bundled sample coloring pages and your first 3 own photos are free.</dd></div>
           <div><dt>Optional one-time unlock</dt><dd>Unlock Swirlbud is an optional US$4.99 one-time purchase behind a parent gate. No subscription, Family Sharing ON. App Store shows local currency.</dd></div>
         </dl>
         <ul class="spec-tags" aria-label="Swirlbud specifications">
-          <li>No subscription</li><li>Family Sharing ON</li><li>Parent gate</li><li>Zero-Network</li>
+          <li>No subscription</li><li>Family Sharing ON</li><li>Parent gate</li><li>No tracking</li>
         </ul>
         <div class="card-actions">
           <a class="btn btn-primary btn-sm" href="{{sb_store}}">View on the App Store</a>
