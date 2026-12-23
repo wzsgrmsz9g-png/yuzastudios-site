@@ -24,7 +24,7 @@
     </div>
 
     <!-- SIGNATURE CENTERPIECE #2 · NATURAL PAPER & PAINT-STROKE STUDIO (instrument: js/v3-instruments.js) -->
-    <section id="swirlbudAtelier" aria-label="Swirlbud natural paint and coloring page demo">
+    <section id="swirlbudAtelier" aria-label="Swirlbud coloring page illustration">
       <div id="swirlbudPaintStudio" class="v3-mount" data-v3-mount="swirlbud-studio"
            data-art-ink="{{root}}assets/swirlbud/ink.webp"
            data-art-photo="{{root}}assets/swirlbud/photo.webp"
@@ -34,7 +34,7 @@
            data-art-coast="{{root}}assets/swirlbud/wash-coast.webp">
         <figure class="v3-fallback sb-fallback" data-v3-fallback>
           <div class="sb-head">
-            <span class="sb-label">Photo → Natural Paint &amp; Coloring Page</span>
+            <span class="sb-label">Photo → Coloring Page</span>
             <span class="pill pill-live">Natural Paint</span>
           </div>
           <div class="sb-canvas">
@@ -51,7 +51,7 @@
             <li><i style="background:linear-gradient(135deg,#C45A74,#E9A3B2)" aria-hidden="true"></i>Berry Picnic</li>
             <li><i style="background:linear-gradient(135deg,#4E829E,#9CC2CF)" aria-hidden="true"></i>Ocean Chalk</li>
           </ul>
-          <figcaption>Terracotta Sun: soft warm paint strokes resting cleanly inside crisp archival outlines. Fictional studio artwork shown. Your real family photos stay strictly on your iPhone or iPad.</figcaption>
+          <figcaption>Terracotta Sun: soft warm paint strokes resting cleanly inside crisp archival outlines. This is a web illustration with a made-up picture, not an app screen. In the app, your child touches or swipes and the photo's own colors come back. Your family photos stay on your iPhone or iPad.</figcaption>
         </figure>
       </div>
     </section>
