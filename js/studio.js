@@ -82,6 +82,6 @@ for (const plan of plans) {
     byId('proPriceFigure').lastChild.textContent = plan.dataset.unit;
     byId('proPriceSub').textContent = plan.dataset.terms;
     byId('proCta').textContent = plan.dataset.plan === 'annual'
-      ? 'Start 7-Day Free Trial on the App Store' : 'Get Pocketslip on the App Store';
+      ? 'Start 7-Day Free Trial on the App\u00a0Store' : 'Get Pocketslip on the App\u00a0Store';
   };
 }
