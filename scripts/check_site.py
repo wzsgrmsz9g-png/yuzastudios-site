@@ -33,7 +33,7 @@ FORGE_BANNED = re.compile(
     r"Progression Advisor|Live Activit|Plate Sleeve|Muscle Map|PR Share|iPhone Duo|\$1\.99|\$2\.50|\$19\.99|\b1\.4\b",
     re.IGNORECASE,
 )
-POCKETSLIP_BANNED = ("Core Data", "native AI", "100% free", "Most receipt apps", "Share Gift PDF", "Android", "1.3.1")
+POCKETSLIP_BANNED = ("Core Data", "native AI", "100% free", "Most receipt apps", "Pocketslip works on Android", "Google Play")
 CANTOTALK_BANNED = re.compile(
     r"native speaker|real speaker|recorded in Hong Kong|studio recording|\bAI\b|live partner|\bDuo\b|14\.99", re.IGNORECASE)
 LOCALE_BANNED = re.compile(r"\bCanadian\b|Built in Canada|CA\$|\bCAD\b|YuZa")
@@ -740,6 +740,8 @@ def check_guide(rel: str, text: str, parser: PageParser) -> None:
                   "it does not guarantee store refunds or provide tax, legal, or financial advice.")
         if visible_text(text).count(caveat) != 2 or notice not in text:
             fail(f"{rel} required disclosures missing")
+        if "does not hide prices" in visible_text(text) or "Share Gift PDF" not in visible_text(text):
+            fail(f"{rel} missing 1.3.1 Share Gift PDF wording or retains outdated 1.3 PDF caveat")
     if "tax-receipt" in rel and ("Tax-Ready" in text or
             "<h1>Scan iPhone Receipts to Clean CSV and PDF Files for Tax Prep</h1>" not in text):
         fail(f"{rel} must use the approved tax prep heading")
@@ -751,7 +753,7 @@ PINNED = {
     "receiptly/privacy/index.html": "8650acf0cf752df1b96fa592b085876ddbdfdad539c5faa51d5c9b67b2f06b25",
     "receiptly/support/index.html": "948d0c237ab03fea671b3d008338d1dd7238addbc04e586f5077858aa9c763d5",
     "google94a97da9f76f3a51.html": "1c9a7b0c7feade5d70564381f245772d42969864ce216391997d104058ff2073",
-    "data/pocketslip-guides.json": "8eeaef8cc6dd16bedfb92d9445c19f15b2b971191bba0f2c06411b9b8ce58164",
+    "data/pocketslip-guides.json": "1e46597dbc19849e5fd0ba69353622941d5926ab549583a70589946c02fa3ef5",
     "css/site.css": "5dc4130a461cce8f30e6d87070aa302beb02245d7001823fe2a454144ac06ebb",
     "js/site.js": "67115045daeb4100453852a4dd9c1f90555365824f8dc1d61733494ff910332b",
 }
@@ -811,7 +813,7 @@ def check_studio(module, pages):
         # The homepage also lists Forge Strength's free Watch app, so "100% free" is scoped to Pocketslip pages.
         for bad in (b for b in POCKETSLIP_BANNED if not (path == "index.html" and b == "100% free")):
             if bad in page_text:
-                fail(f"{path} Pocketslip 1.3 claim gate: {bad}")
+                fail(f"{path} Pocketslip 1.3.1 claim gate: {bad}")
     home = (ROOT / "index.html").read_text()
     if "chroma-clear.webp" in home or "bytekin.webp" not in home or "An original game in development at Yuza Studios." not in home:
         fail("homepage lab ledger must show the Bytekin teaser instead of ChromaClear")
