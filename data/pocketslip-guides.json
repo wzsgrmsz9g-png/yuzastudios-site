@@ -265,7 +265,7 @@
         "title": "How to Turn Any Receipt Into a Gift Receipt on iPhone (Without Showing the Price)",
         "blocks": [
           {
-            "paragraph": "Forgot to ask for a gift receipt at checkout? Pocketslip lets you make a gift receipt from any regular receipt on iPhone — paper slips, receipt screenshots, or saved email orders — and hide the price on a clean <strong>Gift Receipt PDF</strong> or interactive <code>.pocketslip</code> card via Apple's native iOS Share Sheet (AirDrop, Messages, or Mail — zero Yuza Studios servers). <strong>The Gift PDF opens on Android, iPhone, or any computer — no app needed.</strong>"
+            "paragraph": "Forgot to ask for a gift receipt at checkout? Pocketslip lets you make a gift receipt from any regular receipt on iPhone — paper slips, receipt screenshots, or saved email orders — and hide the price on a clean <strong>Gift Receipt PDF</strong> or interactive <code>.pocketslip</code> card via Apple's native iOS Share Sheet (AirDrop, Messages, or Mail — zero Yuza Studios servers). <strong>The Gift PDF opens on Android, iPhone, or any computer — no app needed.</strong> For the short version, see <a href=\"../send-gift-receipt-without-price/\">how to send a gift receipt without showing the price</a>."
           },
           {
             "paragraph": "<strong>How to make a gift receipt from a regular receipt (3 taps on iPhone):</strong>"
@@ -454,6 +454,212 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "No. Pocketslip requires no account and no bank linking, runs text recognition on your iPhone, and declares Data Not Collected on the App Store."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "send-gift-receipt-without-price": {
+    "label": "Send a gift receipt without the price",
+    "title": "How to Send a Gift Receipt Without Showing the Price | Pocketslip",
+    "description": "Send a gift receipt with prices hidden from your iPhone. Use the store's own if it has one, or make a price-hidden Gift PDF from your receipt with Pocketslip.",
+    "heading": "How to Send a Gift Receipt Without Showing the Price",
+    "lead": "If the store or your order page offers its own gift receipt, use that first. If it doesn't, Pocketslip for iPhone can make a price-hidden copy of a receipt you already have: open it, tap Share Receipt, switch on Hide prices (gift receipt), then tap Share Gift PDF.",
+    "cta": "Get Pocketslip Free on iPhone",
+    "note": "Free to download, and Gift PDF sharing is free. Pocketslip is iPhone only. Data Not Collected.",
+    "sections": [
+      {
+        "title": "Send a gift receipt from your iPhone in 4 steps",
+        "blocks": [
+          {
+            "tag": "ol",
+            "items": [
+              "<strong>Save the receipt in Pocketslip.</strong> Scan the paper slip, rescue a photo of it from your Camera Roll, or share the order email from Gmail or Apple Mail.",
+              "<strong>Open it and tap Share Receipt.</strong>",
+              "<strong>Switch on Hide prices (gift receipt).</strong> Add a short note if you like, such as <em>For return</em>.",
+              "<strong>Tap Share Gift PDF.</strong> Send it in Messages or Mail, or by AirDrop."
+            ]
+          },
+          {
+            "paragraph": "<strong>The Gift PDF opens on Android, iPhone, or any computer — no app needed.</strong> Only the sender needs Pocketslip, which is iPhone only."
+          }
+        ]
+      },
+      {
+        "title": "What they see, and what stays hidden",
+        "blocks": [
+          {
+            "paragraph": "<strong>They see:</strong>"
+          },
+          {
+            "tag": "ul",
+            "items": [
+              "Store name and purchase date",
+              "Item names and quantities, for every item on that receipt",
+              "The return barcode, if one was detected",
+              "Return and warranty dates and your note, if saved"
+            ]
+          },
+          {
+            "paragraph": "<strong>Hidden or left out:</strong>"
+          },
+          {
+            "tag": "ul",
+            "items": [
+              "Item prices, subtotal, total, tax and tip",
+              "Payment method and last 4 card digits",
+              "The original receipt photo and extra pages"
+            ]
+          },
+          {
+            "paragraph": "<strong>Bought gifts for several people on one receipt?</strong> Each person would see every item name on it, so check the list before you send."
+          }
+        ]
+      },
+      {
+        "title": "This is not a store-issued gift receipt",
+        "blocks": [
+          {
+            "paragraph": "Pocketslip makes a price-hidden copy of your receipt on your iPhone. The store did not issue it and may not accept it. Store return rules still apply — some retailers require the original receipt or payment card. Keep the original."
+          },
+          {
+            "paragraph": "Want to keep an eye on the return window too? See the <a href=\"../holiday-return-tracker/\">holiday return tracker guide</a>, or <a href=\"../\">see everything Pocketslip does</a>. Read how your data is handled in the <a href=\"../privacy/\">Privacy Policy</a>."
+          }
+        ]
+      },
+      {
+        "title": "Gift receipt questions",
+        "faq": [
+          {
+            "question": "Can you send a gift receipt by text or email?",
+            "answer": "Yes. In Pocketslip, Share Gift PDF opens the iPhone Share Sheet, so you can send the PDF in Messages or Mail, or by AirDrop."
+          },
+          {
+            "question": "I forgot to ask for a gift receipt. Can I still send one?",
+            "answer": "Yes, if you still have the regular receipt. Save it in Pocketslip, switch on Hide prices (gift receipt), and share the Gift PDF. It is your own price-hidden copy of the receipt, not a gift receipt issued by the store."
+          },
+          {
+            "question": "Will the store accept it for a return or exchange?",
+            "answer": "That is up to the store. Store return rules still apply — some retailers require the original receipt or payment card."
+          },
+          {
+            "question": "Does the person receiving it need Pocketslip or an iPhone?",
+            "answer": "No. The Gift PDF opens on Android, iPhone, or any computer — no app needed. Pocketslip itself, which you use to make it, is iPhone only."
+          },
+          {
+            "question": "What if I lost the receipt?",
+            "answer": "Pocketslip cannot recreate a receipt you no longer have. If the order was emailed to you, share that email into Pocketslip from Gmail or Apple Mail. Otherwise, ask the store what it can offer."
+          },
+          {
+            "question": "Is sharing a gift receipt free?",
+            "answer": "Yes. Gift PDF sharing is free. The free plan includes 5 receipt scans or imports per month."
+          }
+        ]
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MobileApplication",
+          "name": "Pocketslip: Receipt Keeper",
+          "softwareVersion": "1.3.1",
+          "operatingSystem": "iOS",
+          "applicationCategory": "FinanceApplication",
+          "isAccessibleForFree": true,
+          "description": "Make a price-hidden Gift PDF from a saved receipt on iPhone and send it with the iOS Share Sheet.",
+          "url": "https://yuzastudios.com/pocketslip/send-gift-receipt-without-price/",
+          "installUrl": "https://apps.apple.com/app/apple-store/id6820168505?pt=119193405&ct=seo-gift-receipt&mt=8",
+          "image": "https://yuzastudios.com/assets/studio/pocketslip.webp",
+          "featureList": [
+            "Hide prices (gift receipt) on single-receipt Share Gift PDF and .pocketslip shares",
+            "The Gift PDF opens on Android, iPhone, or any computer — no app needed",
+            "Scan paper receipts, rescue receipt photos, or share order emails from Gmail and Apple Mail",
+            "No Pocketslip account and zero Yuza Studios servers"
+          ],
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Free Forever Tier",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "Offer",
+              "name": "Pocketslip Pro Monthly",
+              "price": "4.99",
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "Offer",
+              "name": "Pocketslip Pro Yearly",
+              "price": "29.99",
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "Offer",
+              "name": "Pocketslip Pro Lifetime",
+              "price": "49.99",
+              "priceCurrency": "USD"
+            }
+          ],
+          "publisher": {
+            "@type": "Organization",
+            "name": "Yuza Studios",
+            "url": "https://yuzastudios.com/"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can you send a gift receipt by text or email?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. In Pocketslip, Share Gift PDF opens the iPhone Share Sheet, so you can send the PDF in Messages or Mail, or by AirDrop."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "I forgot to ask for a gift receipt. Can I still send one?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, if you still have the regular receipt. Save it in Pocketslip, switch on Hide prices (gift receipt), and share the Gift PDF. It is your own price-hidden copy of the receipt, not a gift receipt issued by the store."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will the store accept it for a return or exchange?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "That is up to the store. Store return rules still apply — some retailers require the original receipt or payment card."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does the person receiving it need Pocketslip or an iPhone?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The Gift PDF opens on Android, iPhone, or any computer — no app needed. Pocketslip itself, which you use to make it, is iPhone only."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What if I lost the receipt?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pocketslip cannot recreate a receipt you no longer have. If the order was emailed to you, share that email into Pocketslip from Gmail or Apple Mail. Otherwise, ask the store what it can offer."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is sharing a gift receipt free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Gift PDF sharing is free. The free plan includes 5 receipt scans or imports per month."
               }
             }
           ]

@@ -529,7 +529,7 @@ def build(dest):
     for path in routes:
         if path.startswith('receiptly/'):
             modified = '2026-10-15'
-        elif path in ('pocketslip/', 'pocketslip/holiday-return-tracker/'):
+        elif path in ('pocketslip/', 'pocketslip/holiday-return-tracker/', 'pocketslip/send-gift-receipt-without-price/'):
             modified = '2026-12-23'
         elif path in V3_ROUTES or path.startswith('pocketslip/') and path not in ('pocketslip/privacy/', 'pocketslip/support/'):
             modified = V3_LASTMOD
