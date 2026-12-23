@@ -72,7 +72,7 @@
               <span class="app-url">yuzastudios.com/<wbr>pocketslip</span>
             </div>
           </div>
-          <p class="app-status"><span class="live-dot" aria-hidden="true"></span>Live on iPhone · Data Not Collected · By Yuza Studios</p>
+          <p class="app-status"><span class="live-dot" aria-hidden="true"></span>Live on iPhone · Data Not Collected&nbsp;· By&nbsp;Yuza&nbsp;Studios</p>
           <p>Scan paper slips, stitch up to 10 photos, connect personal Outlook on device via PKCE, share price-hidden .pocketslip gift receipts, and track returns, 1-year warranties, and trips without a bank login.</p>
           <div class="slice-pair">
             <figure class="slice">

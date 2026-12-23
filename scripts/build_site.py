@@ -71,9 +71,16 @@ def version_local_assets(dest_file, dest_root, markup):
     return pattern.sub(repl, markup)
 
 
+def keep_store_together(markup):
+    # Button labels never leave "Store" alone on a second line on narrow phones.
+    markup = re.sub(r'(<a class="btn\b[^>]*>[^<]*)App Store', r'\1App&nbsp;Store', markup)
+    return re.sub(r'(data-cta="[^"]*)App Store', r'\1App&nbsp;Store', markup)
+
+
 def write(path, markup, dest_root=ROOT):
     if path.suffix == '.html':
         markup = strip_html_comments(markup)
+        markup = keep_store_together(markup)
         markup = version_local_assets(path, dest_root, markup)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(markup.rstrip() + '\n', encoding='utf-8')
