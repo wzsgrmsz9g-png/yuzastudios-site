@@ -1,0 +1,28 @@
+/* Keep native Tab scrolling instant, including the first focus change. */
+html:has(:focus-visible) { scroll-behavior: auto; }
+@media (max-width: 960px) {
+  html {
+    scroll-padding-bottom: calc(var(--get-height, 66px) + 24px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Keep the engine label below the status, even during the shorter scan text. */
+.v3x-bay { container-type: inline-size; }
+.v3x-status {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+@container (max-width: 23rem) {
+  /* Allow two lines for the longest lock message plus pill padding and borders. */
+  .v3x-status {
+    font-size: .8125rem;
+    grid-template-rows: minmax(calc(2lh + 12px), auto) auto;
+    align-items: start;
+  }
+  .v3x-pill::before {
+    align-self: start;
+    margin-top: calc(.5lh - 3.5px);
+    flex-shrink: 0;
+  }
+}

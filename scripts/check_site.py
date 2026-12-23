@@ -335,6 +335,8 @@ def check_html(pages: list[Path]) -> None:
         expected_js = ["js/site.js" if legacy else "js/studio.js"]
         if rel in FLAGSHIP:
             expected_js = ["js/flagship.js"] + (["js/v3-instruments.js"] if rel in INSTRUMENTED else [])
+            if rel == "pocketslip/index.html":
+                expected_js.append("js/pocketslip-hub.js")
         if len(ext_scripts) != len(expected_js) or not all(s.split("?", 1)[0].endswith(e) for s, e in zip(ext_scripts, expected_js)):
             fail(f"{rel} must load only {expected_js}, found {parser.script_srcs}")
         else:
@@ -415,6 +417,8 @@ def check_html(pages: list[Path]) -> None:
             if rel in FLAGSHIP:
                 prefix = "./" if rel == "index.html" else "../" * rel.count("/")
                 styles = [_ver(prefix, "css/flagship.css")] + ([_ver(prefix, "css/v3-instruments.css")] if rel in INSTRUMENTED else [])
+                if rel == "pocketslip/index.html":
+                    styles.append(_ver(prefix, "css/pocketslip-hub.css"))
             for required in ("No tracking cookies, ad pixels, or cross-site trackers.",
                              "Cookieless site analytics via Cloudflare.",
                              "<div>© 2026 Yuza Studios.</div>",
@@ -457,8 +461,11 @@ def check_html(pages: list[Path]) -> None:
                 fail(f"{rel} contains founder personal name outside permitted legal/support pages")
             if rel == "privacy/index.html" and "These policies are provided by Clay Cavanagh, operating as Yuza Studios (the developer listed on the App Store)." not in text:
                 fail(f"{rel} missing trimmed App Store seller attribution line")
-        og_hash = hashlib.sha256((ROOT / "og-image.png").read_bytes()).hexdigest()[:8]
-        expected_og = "https://yuzastudios.com/og-image.png" if legacy else f"https://yuzastudios.com/og-image.png?v={og_hash}"
+        og_path = "assets/apps/pocketslip/pocketslip-share.png" if rel == "pocketslip/index.html" else "og-image.png"
+        og_hash = hashlib.sha256((ROOT / og_path).read_bytes()).hexdigest()[:8]
+        expected_og = "https://yuzastudios.com/og-image.png" if legacy else f"https://yuzastudios.com/{og_path}?v={og_hash}"
+        if rel == "pocketslip/index.html" and f'name="twitter:image" content="{expected_og}"' not in text:
+            fail(f"{rel} missing twitter:image {expected_og}")
         if f'property="og:image" content="{expected_og}"' not in text:
             fail(f"{rel} missing og:image {expected_og}")
         if 'name="twitter:card" content="summary_large_image"' not in text:

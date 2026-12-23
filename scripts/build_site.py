@@ -306,10 +306,14 @@ def flagship(dest, route, cfg):
         for name in FONT_SETS[cfg['fonts']])
     styles = [versioned(root, 'css/flagship.css')] + ([versioned(root, 'css/v3-instruments.css')] if cfg['instruments'] else [])
     scripts = [versioned(root, 'js/flagship.js')] + ([versioned(root, 'js/v3-instruments.js')] if cfg['instruments'] else [])
+    share_image = 'og-image.png'
     extra = []
     if route == '':
         extra.append('  <meta name="google-site-verification" content="hkSEmheCsskOZkzci46e88JAhGOCTA2gwxCjX9pZquE" />')
     if route == 'pocketslip/':
+        styles.append(versioned(root, 'css/pocketslip-hub.css'))
+        scripts.append(versioned(root, 'js/pocketslip-hub.js'))
+        share_image = 'assets/apps/pocketslip/pocketslip-share.png'
         extra.append(f'  <meta name="apple-itunes-app" content="app-id={apple_id("pocketslip")}">')
     body = partial(cfg['tpl'])
     for key, value in (('{{root}}', root), ('{{ps_store}}', esc(PS_STORE)), ('{{sb_store}}', SB_STORE),
@@ -332,11 +336,11 @@ def flagship(dest, route, cfg):
   <meta property="og:title" content="{esc(cfg["title"])}">
   <meta property="og:description" content="{esc(cfg["desc"])}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{HOST}og-image.png?v={asset_hash('og-image.png')}">
+  <meta property="og:image" content="{versioned(HOST, share_image)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{HOST}og-image.png?v={asset_hash('og-image.png')}">
+  <meta name="twitter:image" content="{versioned(HOST, share_image)}">
   <link rel="canonical" href="{url}">
   <link rel="icon" type="image/svg+xml" href="{root}svg/yuza-favicon-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="{root}favicon-32.png">
