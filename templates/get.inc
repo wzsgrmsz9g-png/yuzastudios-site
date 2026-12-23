@@ -2,7 +2,7 @@
   <div class="mobile-get-left">
     <img src="/assets/studio/pocketslip.webp" width="40" height="40" alt="">
     <div class="mobile-get-meta">
-      <strong>Pocketslip 1.3</strong>
+      <strong>Pocketslip</strong>
       <span>Free · Data Not Collected</span>
     </div>
   </div>

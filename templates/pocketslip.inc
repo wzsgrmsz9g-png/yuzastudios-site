@@ -147,7 +147,7 @@
         </dl>
       </div>
       <p class="scope-note"><strong>Scope &amp; store rules:</strong> <strong>Hide prices (gift receipt)</strong> applies to single-receipt <strong>Share Gift PDF</strong> and <strong>Share to Pocketslip</strong> (<code>.pocketslip</code>) shares when the toggle is on. Regular photo shares and multi-receipt summary PDF exports still show prices. Store return rules still apply — some retailers require the original receipt or payment card.</p>
-      <div><a class="text-link" href="holiday-return-tracker/">Read the step-by-step gift receipt guide <span aria-hidden="true">→</span></a></div>
+      <div><a class="text-link" href="send-gift-receipt-without-price/">How to send a gift receipt without showing the price <span aria-hidden="true">→</span></a></div>
     </div>
   </div>
 </section>
@@ -282,6 +282,13 @@
         <a class="ledger-row" href="expensify-dext-alternative-iphone/">
           <span class="ledger-idx">05</span>
           <div class="ledger-info"><span class="ledger-tag">Switcher Comparison</span><h3>Expensify &amp; Dext Alternative for Personal iPhone Receipts</h3></div>
+          <span class="ledger-end"><span class="ledger-arrow">Read guide <span aria-hidden="true">→</span></span></span>
+        </a>
+      </li>
+      <li>
+        <a class="ledger-row" href="send-gift-receipt-without-price/">
+          <span class="ledger-idx">06</span>
+          <div class="ledger-info"><span class="ledger-tag">Gift Receipts</span><h3>Send a Gift Receipt Without Showing the Price</h3></div>
           <span class="ledger-end"><span class="ledger-arrow">Read guide <span aria-hidden="true">→</span></span></span>
         </a>
       </li>
