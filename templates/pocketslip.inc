@@ -124,7 +124,7 @@
           <tr><th scope="row">Payment method &amp; card last 4</th><td><span class="state state--strip">STRIPPED</span>Stripped automatically</td></tr>
           <tr><th scope="row">Original receipt photo &amp; extra pages</th><td><span class="state state--strip">STRIPPED</span>Omitted so printed prices never leak</td></tr>
           <tr><th scope="row">Store, date, items &amp; quantities</th><td><span class="state state--keep">KEPT</span>Kept for exchanges and records</td></tr>
-          <tr><th scope="row">Return barcode, deadlines &amp; your note</th><td><span class="state state--keep">KEPT</span>Kept for the return counter</td></tr>
+          <tr><th scope="row">Detected return barcode, deadlines &amp; your note</th><td><span class="state state--keep">KEPT</span>Kept for the return counter</td></tr>
         </tbody>
       </table>
     </div>
@@ -134,7 +134,7 @@
           <span class="gift-file-glyph" aria-hidden="true"></span>
           <div>
             <div class="gift-file-name">Gift-Receipt-Kestrelby.pdf</div>
-            <div class="gift-file-meta">Gift PDF opens on any phone or computer (no app needed) · .pocketslip for iPhone · Zero servers</div>
+            <div class="gift-file-meta">Gift PDF opens on any phone or computer (no app needed) · .pocketslip for iPhone · Zero Yuza Studios servers</div>
           </div>
         </div>
         <dl>
