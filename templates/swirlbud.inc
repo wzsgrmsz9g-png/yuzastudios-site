@@ -11,7 +11,7 @@
       </div>
       <h1 class="h1" id="sbHeading">Turn family photos into <em>calm coloring pages.</em></h1>
       <p class="lead">A sleepy pet, a birthday cake, or a favorite backyard view. Pick a photo on your iPhone or iPad to make a gentle coloring page for ages 5 and under, completely offline.</p>
-      <p class="legal-line">Built for parents on iPhone and iPad. No ads. No accounts. No tracking.</p>
+      <p class="legal-line">Built for parents on iPhone and iPad. <span class="nowrap">No ads.</span> <span class="nowrap">No accounts.</span> <span class="nowrap">No tracking.</span></p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="{{sb_store}}">View Swirlbud on the App Store</a>
         <a class="store-badge" href="{{sb_store}}"><img src="{{root}}assets/badges/download-on-the-app-store.svg" width="120" height="40" alt="Download on the App Store"></a>

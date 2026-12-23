@@ -2,7 +2,7 @@
 <section class="hero" aria-labelledby="heroHeading">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="kicker"><span class="live-dot" aria-hidden="true"></span><span>Live on iOS · <span class="nowrap">Pocketslip 1.3.1</span> &amp; <span class="nowrap">Swirlbud 1.0</span></span></p>
+      <p class="kicker"><span class="live-dot" aria-hidden="true"></span><span>Live on iOS: <span class="nowrap">Pocketslip 1.3.1</span> &amp; <span class="nowrap">Swirlbud 1.0</span></span></p>
       <h1 class="h1" id="heroHeading">Private iOS tools, <em>built to stay on your device.</em></h1>
       <p class="lead">Scan paper receipts and track returns in Pocketslip 1.3.1, or turn family photos into coloring pages in Swirlbud 1.0, without cloud accounts.</p>
       <div class="hero-cta">
@@ -47,7 +47,7 @@
     <div id="receiptXrayStage" class="v3-mount" data-v3-mount="receipt-xray" data-default-receipt="vellorin" data-v3-reveal>
       {{xray:vellorin}}
     </div>
-    <p class="demo-note">Fictional demo receipts shown. Inside Pocketslip 1.3.1 on iPhone, Apple Vision OCR and SwiftData run entirely on your device.</p>
+    <p class="demo-note">Fictional demo receipts shown. Inside <span class="nowrap">Pocketslip 1.3.1</span> on iPhone, Apple Vision OCR and SwiftData run entirely on your device.</p>
   </div>
 </section>
 
