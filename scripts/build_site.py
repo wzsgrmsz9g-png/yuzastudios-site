@@ -548,6 +548,8 @@ def build(dest):
             modified = '2026-10-15'
         elif path in ('pocketslip/', 'pocketslip/holiday-return-tracker/', 'pocketslip/send-gift-receipt-without-price/'):
             modified = '2026-12-23'
+        elif path == 'pocketslip/tax-receipt-csv-export/':
+            modified = '2026-12-24'
         elif path in V3_ROUTES or path.startswith('pocketslip/') and path not in ('pocketslip/privacy/', 'pocketslip/support/'):
             modified = V3_LASTMOD
         else:
