@@ -16,6 +16,9 @@
   const H = canvas.height;
   const RADIUS = 34;
   const STEP = 3;
+  const SLOP = 8;    /* screen px a finger travels before its direction is read */
+  const STEEP = 1.5; /* steeper than about 34 degrees off vertical is a page scroll */
+  const scrolls = (dx, dy) => Math.abs(dy) > Math.abs(dx) * STEEP;
 
   /* one soft dot, reused for every bristle */
   const dot = document.createElement('canvas');
@@ -150,12 +153,21 @@
     return { x: (e.clientX - box.left) * (W / box.width), y: (e.clientY - box.top) * (H / box.height) };
   };
 
-  let active = null; /* { id, brush, at, moved } */
+  /* { id, brush, at, moved, from, pen, held }
+     held: points of a finger stroke that may still turn out to be a page scroll */
+  let active = null;
+
+  const paintTo = (next) => {
+    active.moved += Math.hypot(next.x - active.at.x, next.y - active.at.y);
+    active.at = next;
+    moveTo(active.brush, next, 0.6);
+  };
 
   const end = (e, cancelled) => {
     if (!active || e.pointerId !== active.id) return;
-    const { brush, at, moved } = active;
+    const { brush, at, moved, held } = active;
     active = null;
+    if (held && cancelled) return; /* the page took the swipe: leave no paint */
     if (moved > 8) {
       moveTo(brush, at, 1);
       lift(brush);
@@ -172,19 +184,48 @@
     canvas.addEventListener('pointerdown', (e) => {
       if (active || e.button !== 0) return;
       const at = point(e);
-      active = { id: e.pointerId, brush: newBrush(at), at, moved: 0 };
+      active = {
+        id: e.pointerId,
+        brush: newBrush(at),
+        at,
+        moved: 0,
+        from: { x: e.clientX, y: e.clientY },
+        pen: e.pointerType === 'pen',
+        held: e.pointerType === 'touch' ? [] : null,
+      };
       canvas.setPointerCapture(e.pointerId);
     });
     canvas.addEventListener('pointermove', (e) => {
       if (!active || e.pointerId !== active.id) return;
       const samples = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
-      (samples.length ? samples : [e]).forEach((sample) => {
-        const next = point(sample);
-        active.moved += Math.hypot(next.x - active.at.x, next.y - active.at.y);
-        active.at = next;
-        moveTo(active.brush, next, 0.6);
-      });
+      const points = (samples.length ? samples : [e]).map(point);
+      if (!active.held) {
+        points.forEach(paintTo);
+        return;
+      }
+      active.held.push(...points);
+      const dx = e.clientX - active.from.x;
+      const dy = e.clientY - active.from.y;
+      if (Math.hypot(dx, dy) < SLOP) return;
+      if (scrolls(dx, dy)) {
+        active = null;
+        return;
+      }
+      const { held } = active;
+      active.held = null;
+      held.forEach(paintTo);
     });
+    /* up-and-down swipes scroll the page; once a stroke is painting, the page stays put */
+    canvas.addEventListener('touchmove', (e) => {
+      if (!active || e.touches.length !== 1 || !e.cancelable) return;
+      if (!active.held || active.pen) {
+        e.preventDefault();
+        return;
+      }
+      const dx = e.touches[0].clientX - active.from.x;
+      const dy = e.touches[0].clientY - active.from.y;
+      if (Math.hypot(dx, dy) >= 4 && !scrolls(dx, dy)) e.preventDefault();
+    }, { passive: false });
     canvas.addEventListener('pointerup', (e) => end(e, false));
     canvas.addEventListener('pointercancel', (e) => end(e, true));
     root.querySelector('[data-sb-show]').addEventListener('click', () => ctx.clearRect(0, 0, W, H));

@@ -5,7 +5,7 @@
 .sbr-stage { position: relative; isolation: isolate; aspect-ratio: 1080 / 608; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--hairline); background: var(--bg-surface); box-shadow: 0 30px 60px -36px rgba(68, 46, 24, 0.35); }
 .sbr-stage img, .sbr-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .sbr-ink { clip-path: inset(0 0 0 50%); }
-.sbr-stage canvas { display: none; touch-action: pinch-zoom; cursor: crosshair; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.sbr-stage canvas { display: none; touch-action: pan-y pinch-zoom; cursor: crosshair; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .sbr.is-live .sbr-ink { clip-path: none; z-index: 1; mix-blend-mode: multiply; pointer-events: none; }
 .sbr.is-live .sbr-stage canvas { display: block; }
 .sbr-actions { display: flex; flex-wrap: wrap; gap: 8px; }
