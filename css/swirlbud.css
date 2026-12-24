@@ -40,18 +40,46 @@ body.theme-paper .hero .h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); }
 .sbs-shot { width: 100%; height: auto; border-radius: 16% / 7.35%; box-shadow: 0 24px 44px -30px rgba(68, 46, 24, 0.45), 0 0 0 1px var(--hairline); }
 .sbs-home { margin: 0; width: min(100%, 320px); justify-self: center; display: grid; gap: 8px; }
 .sbs-more { display: grid; gap: 24px; }
-.sbs-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.sbs-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; }
 .sbs-pair li { display: grid; gap: 8px; align-content: start; }
+.sbs-pair li:nth-child(2) { width: min(100%, 230px); justify-self: center; }
+.sbs-shot.sbs-crop { border-radius: var(--radius-lg); }
+.sbs-home .sbs-shot { border-radius: 6% / 2.76%; }
 .sbs-home h3, .sbs-pair h3 { margin: 6px 0 0; font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -0.015em; }
 .sbs-home p, .sbs-pair p { margin: 0; font-size: 0.95rem; color: var(--ink-secondary); }
+/* Tablet stays one column, with the two smaller screens side by side. */
 @media (min-width: 700px) {
-  .sbs-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 290px); grid-template-areas: "head home" "more home"; grid-template-rows: auto 1fr; column-gap: 32px; }
+  .sbs-pair { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 24px; }
+  .sbs-pair li:nth-child(2) { width: 100%; }
+}
+@media (min-width: 1024px) {
+  .sbs-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); grid-template-areas: "head home" "more home"; grid-template-rows: auto 1fr; column-gap: 72px; }
   .sbs-head { grid-area: head; }
   .sbs-home { grid-area: home; width: 100%; }
   .sbs-more { grid-area: more; }
-}
-@media (min-width: 1024px) {
-  .sbs-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: 72px; }
-  .sbs-pair { gap: 24px; max-width: 600px; }
+  .sbs-pair { max-width: 620px; }
 }
 .faq { max-width: none; }
+/* Real photo and page pair, right under the hero. */
+body.theme-paper .hero { padding-bottom: clamp(32px, 4vw, 48px); }
+.sbp-section { padding: clamp(24px, 3vw, 36px) 0 0; }
+.sbp { display: grid; gap: 18px; }
+.sbp .h2 { margin: 0; }
+.sbp-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.sbp-grid figure { margin: 0; display: grid; gap: 8px; }
+.sbp-grid img { width: 100%; height: auto; border-radius: var(--radius-lg); background: #FDF5E9; box-shadow: 0 24px 44px -30px rgba(68, 46, 24, 0.45), 0 0 0 1px var(--hairline); }
+.sbp-grid figcaption { font-weight: 600; }
+.sbp-note { margin: 0; font-size: var(--text-sm); color: var(--ink-muted); }
+@media (min-width: 700px) { .sbp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+.sbp-close { margin: 36px 0 0; text-align: center; }
+.sbp-close .store-badge img { width: 156px; height: 52px; }
+/* Three rows in the trust list once the parent check lives beside its picture. */
+@media (min-width: 900px) {
+  #parent-details .trust { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #parent-details .trust div { padding-top: 0; border-top: 0; }
+}
+/* Phone menu shows a close mark while it is open. */
+.mobile-menu-btn svg line { transform-origin: 12px 12px; }
+.mobile-menu-btn[aria-expanded="true"] line:nth-of-type(1) { transform: rotate(45deg) translateY(5px); }
+.mobile-menu-btn[aria-expanded="true"] line:nth-of-type(2) { opacity: 0; }
+.mobile-menu-btn[aria-expanded="true"] line:nth-of-type(3) { transform: rotate(-45deg) translateY(-5px); }

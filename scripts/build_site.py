@@ -327,6 +327,8 @@ def flagship(dest, route, cfg):
     if kids:
         styles.append(versioned(root, 'css/swirlbud.css'))
         scripts.append(versioned(root, 'js/swirlbud.js'))
+    if route == 'swirlbud/':
+        share_image = 'assets/swirlbud/swirlbud-share.png'
     body = partial(cfg['tpl'])
     for key, value in (('{{root}}', root), ('{{ps_store}}', esc(PS_STORE)), ('{{sb_store}}', SB_STORE),
                        ('{{faq}}', faq(route) if '{{faq}}' in body else ''),

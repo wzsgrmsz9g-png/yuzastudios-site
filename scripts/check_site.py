@@ -466,7 +466,8 @@ def check_html(pages: list[Path]) -> None:
                 fail(f"{rel} contains founder personal name outside permitted legal/support pages")
             if rel == "privacy/index.html" and "These policies are provided by Clay Cavanagh, operating as Yuza Studios (the developer listed on the App Store)." not in text:
                 fail(f"{rel} missing trimmed App Store seller attribution line")
-        og_path = "assets/apps/pocketslip/pocketslip-share.png" if rel == "pocketslip/index.html" else "og-image.png"
+        og_path = {"pocketslip/index.html": "assets/apps/pocketslip/pocketslip-share.png",
+                   "swirlbud/index.html": "assets/swirlbud/swirlbud-share.png"}.get(rel, "og-image.png")
         og_hash = hashlib.sha256((ROOT / og_path).read_bytes()).hexdigest()[:8]
         expected_og = "https://yuzastudios.com/og-image.png" if legacy else f"https://yuzastudios.com/{og_path}?v={og_hash}"
         if rel == "pocketslip/index.html" and f'name="twitter:image" content="{expected_og}"' not in text:
@@ -841,9 +842,9 @@ def check_studio(module, pages):
         fail("Swirlbud store links must stay bare with zero attribution hooks")
     parent = re.sub(r"<svg.*?</svg>", "", kids, flags=re.S)
     # Limited to the shipped icon, fictional cat artwork, four starter-photo app screens and the official Apple badge.
-    expected_images = ["../assets/studio/swirlbud.webp", "../assets/badges/download-on-the-app-store.svg"] + [
+    expected_images = ["../assets/studio/swirlbud.webp"] + ["../assets/badges/download-on-the-app-store.svg"] * 2 + [
         f"../assets/swirlbud/{key}.webp"
-        for key in ("photo", "ink", "shot-home", "shot-color", "shot-grownup")
+        for key in ("photo", "ink", "pair-photo", "pair-page", "shot-home", "shot-color", "shot-grownup")
     ]
     parent_parser = PageParser()
     parent_parser.feed(parent)

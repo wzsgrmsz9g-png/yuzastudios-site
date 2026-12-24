@@ -40,12 +40,30 @@
   </div>
 </section>
 
+<!-- ONE REAL PAIR: starter photo and the page Build 24 made from it (same recording). -->
+<section class="sbp-section" aria-labelledby="sbPairHeading">
+  <div class="container sbp">
+    <h2 class="h2" id="sbPairHeading">From a photo to <em>a coloring page.</em></h2>
+    <div class="sbp-grid">
+      <figure data-v3-reveal>
+        <img src="{{root}}assets/swirlbud/pair-photo.webp" width="760" height="507" loading="lazy" alt="Starter photo of a Boxer Pup in long grass, as shown in Swirlbud">
+        <figcaption>The starter photo</figcaption>
+      </figure>
+      <figure data-v3-reveal>
+        <img src="{{root}}assets/swirlbud/pair-page.webp" width="760" height="507" loading="lazy" alt="The blank coloring page Swirlbud made from the Boxer Pup photo: charcoal outlines of the dog on cream paper">
+        <figcaption>The page Swirlbud made from it</figcaption>
+      </figure>
+    </div>
+    <p class="sbp-note">Real pictures from the app, made with the Boxer Pup starter photo that comes with Swirlbud.</p>
+  </div>
+</section>
+
 <!-- ANSWER-FIRST GEO BLOCK -->
 <section class="section--tight" aria-labelledby="sbGeoHeading">
   <div class="container">
     <div class="geo-card" data-v3-reveal>
       <h2 class="h3" id="sbGeoHeading">What is Swirlbud 1.1 for parents?</h2>
-      <p>Swirlbud 1.1 by Yuza Studios is a coloring app for iPhone and iPad, for ages 5 and under. It turns a photo of something your child loves into a coloring page, right on your device. Sample pages and your first 3 photos are free. No ads, no accounts, no tracking.</p>
+      <p>Swirlbud 1.1 by Yuza Studios is a coloring app for iPhone and iPad, for ages 5 and under. It turns a photo of something your child loves into a coloring page, right on your device. Sample pages and your first 3 photos are free.</p>
     </div>
   </div>
 </section>
@@ -68,7 +86,7 @@
     <div class="sbs-more">
       <ul class="sbs-pair">
         <li data-v3-reveal>
-          <img class="sbs-shot" src="{{root}}assets/swirlbud/shot-color.webp" width="660" height="1437" loading="lazy" alt="Swirlbud on iPhone: the real colors of a dog photo coming back over its pencil page">
+          <img class="sbs-shot sbs-crop" src="{{root}}assets/swirlbud/shot-color.webp" width="760" height="576" loading="lazy" alt="Swirlbud on iPhone: the real colors of a dog photo coming back over its pencil page">
           <h3>The photo's own colors</h3>
           <p>Your child sweeps a finger or Apple Pencil across the page and they come back.</p>
         </li>
@@ -104,10 +122,9 @@
         <p class="sbs-offline">Sample pages, turning photos into pages, and painting all work without internet. Buying or restoring the unlock needs a connection.</p>
       </article>
       <article class="panel panel--sage" data-v3-reveal aria-labelledby="unlockHeading">
-        <h3 id="unlockHeading">Privacy, price and the parent check</h3>
+        <h3 id="unlockHeading">Privacy and price</h3>
         <dl class="trust">
-          <div><dt>Data Not Collected</dt><dd>Your photos stay on your device. No ads. No accounts. No tracking.</dd></div>
-          <div><dt>Parent check</dt><dd>Saving, sharing, deleting, settings, purchases, and links out sit behind a parent check.</dd></div>
+          <div><dt>Data Not Collected</dt><dd>Your photos stay on your device.</dd></div>
           <div><dt>Free to download</dt><dd>Sample pages and your first 3 photos are free. Deleting a page does not give back one of the 3 free photos.</dd></div>
           <div><dt>One optional purchase</dt><dd>One optional $4.99 purchase unlocks unlimited use of your own photos. No subscription. Family Sharing included. The App Store shows your local price. Buying sits behind a parent check.</dd></div>
         </dl>
@@ -131,5 +148,6 @@
       </div>
     </div>
     {{faq}}
+    <p class="sbp-close"><a class="store-badge" href="{{sb_store}}"><img src="{{root}}assets/badges/download-on-the-app-store.svg" width="120" height="40" loading="lazy" alt="Download on the App Store"></a></p>
   </div>
 </section>
