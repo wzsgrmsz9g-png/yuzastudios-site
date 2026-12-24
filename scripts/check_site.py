@@ -843,7 +843,7 @@ def check_studio(module, pages):
     # Limited to the shipped icon, fictional cat artwork, four starter-photo app screens and the official Apple badge.
     expected_images = ["../assets/studio/swirlbud.webp", "../assets/badges/download-on-the-app-store.svg"] + [
         f"../assets/swirlbud/{key}.webp"
-        for key in ("photo", "ink", "shot-finished", "shot-color", "shot-brush", "shot-grownup")
+        for key in ("photo", "ink")
     ]
     parent_parser = PageParser()
     parent_parser.feed(parent)

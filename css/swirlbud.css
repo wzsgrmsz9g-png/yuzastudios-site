@@ -13,13 +13,24 @@
 .sbr-actions .btn { min-height: 44px; }
 .sbr figcaption { font-size: var(--text-sm); color: var(--ink-muted); }
 
-.sbs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 28px); margin: 0; padding: 0; list-style: none; }
-@media (min-width: 960px) { .sbs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.sbs-grid li { display: grid; gap: 8px; align-content: start; }
-.sbs-shot { width: 100%; height: auto; border-radius: 16% / 7.35%; box-shadow: 0 24px 44px -30px rgba(68, 46, 24, 0.45), 0 0 0 1px var(--hairline); }
-.sbs-grid h3 { margin: 6px 0 0; font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -0.015em; }
-.sbs-grid p { margin: 0; font-size: 0.95rem; color: var(--ink-secondary); }
-.sbs-also { margin: 24px 0 0; color: var(--ink-secondary); }
+.sbs-also { margin: 0; color: var(--ink-secondary); }
 .sbs-offline { margin: 0; padding-top: 14px; border-top: 1px solid var(--hairline); font-size: 0.93rem; color: var(--ink-secondary); }
 /* The approved headline is long: keep the store button in the first screen. */
 body.theme-paper .hero .h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); }
+.hero .store-badge img { width: 156px; height: 52px; }
+@media (min-width: 360px) { .hero .h1 em { white-space: nowrap; } }
+#parent-details .parent-bento { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  #parent-details .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  #parent-details .steps li { align-content: start; padding: 0; border-top: 0; }
+  #parent-details .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
+  #parent-details .trust div:nth-child(2) { padding-top: 0; border-top: 0; }
+}
+@media (min-width: 900px) {
+  [aria-labelledby="sbGeoHeading"] .geo-card { max-width: none; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; align-items: start; }
+}
+@media (max-width: 599px) {
+  body.theme-paper .hero { padding-top: 24px; }
+  .hero .hero-grid { gap: 24px; }
+  .hero .hero-copy { gap: 18px; }
+}

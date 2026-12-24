@@ -6,20 +6,15 @@
         <div class="app-icon app-icon--sm"><img src="{{root}}assets/studio/swirlbud.webp" width="48" height="48" fetchpriority="high" alt="Swirlbud app icon"></div>
         <div class="app-meta">
           <strong>Swirlbud 1.1</strong>
-          <span class="app-url">yuzastudios.com/swirlbud · Parent Guide · iPhone &amp; iPad</span>
+          <span class="app-url">iPhone &amp; iPad</span>
         </div>
       </div>
       <h1 class="h1" id="sbHeading">Turn a photo your child loves into <em>a coloring page.</em></h1>
       <p class="lead">Right on your device. Your child sweeps a finger or Apple Pencil across the page and the photo's own colors come back.</p>
       <p class="legal-line">For parents on iPhone and iPad. <span class="nowrap">Ages 5 and under.</span> <span class="nowrap">No ads.</span> <span class="nowrap">No accounts.</span> <span class="nowrap">No tracking.</span></p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="{{sb_store}}">View Swirlbud on the App Store</a>
         <a class="store-badge" href="{{sb_store}}"><img src="{{root}}assets/badges/download-on-the-app-store.svg" width="120" height="40" alt="Download on the App Store"></a>
-        <a class="btn btn-secondary" href="#parent-details">Parent Privacy &amp; Pricing</a>
-      </div>
-      <div class="hero-links">
-        <a class="text-link" href="https://yuzastudios.com/swirlbud/privacy/">Swirlbud Privacy Policy <span aria-hidden="true">→</span></a>
-        <a class="text-link" href="https://yuzastudios.com/swirlbud/support/">Swirlbud Support <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="#parent-details">Parent Privacy &amp; Pricing</a>
       </div>
     </div>
 
@@ -55,8 +50,7 @@
   </div>
 </section>
 
-<!-- WHAT IS NEW IN 1.1. Images are real Build 24 iPhone screens with starter photos only,
-     cropped from the approved App Store pictures. -->
+<!-- WHAT IS NEW IN 1.1 -->
 <section class="section section--rule" aria-labelledby="sbNewHeading">
   <div class="container">
     <div class="section-head" data-v3-reveal>
@@ -66,28 +60,6 @@
       </div>
       <p class="lead">Version 1.1 is a full visual redesign. Painter Miso, an animated bear cub, waves hello, helps turn photos into pages, and celebrates finished ones.</p>
     </div>
-    <ul class="sbs-grid">
-      <li data-v3-reveal>
-        <img class="sbs-shot" src="{{root}}assets/swirlbud/shot-finished.webp" width="660" height="1437" loading="lazy" alt="Swirlbud finish screen on iPhone: Painter Miso, a bear cub, celebrates a finished Boxer Pup page">
-        <h3>Storybook art</h3>
-        <p>In a gouache and cut-paper style. Four starter books included.</p>
-      </li>
-      <li data-v3-reveal>
-        <img class="sbs-shot" src="{{root}}assets/swirlbud/shot-color.webp" width="660" height="1437" loading="lazy" alt="Swirlbud on iPhone: the real colors of a dog photo coming back over its pencil page">
-        <h3>The photo's own colors</h3>
-        <p>Your child sweeps a finger or Apple Pencil across the page and they come back.</p>
-      </li>
-      <li data-v3-reveal>
-        <img class="sbs-shot" src="{{root}}assets/swirlbud/shot-brush.webp" width="660" height="1437" loading="lazy" alt="Swirlbud Brush Studio on iPhone with small, medium and big brushes over a sunflower page">
-        <h3>Brush Studio</h3>
-        <p>A new Brush Studio for switching between small, medium, and big brushes.</p>
-      </li>
-      <li data-v3-reveal>
-        <img class="sbs-shot" src="{{root}}assets/swirlbud/shot-grownup.webp" width="660" height="1437" loading="lazy" alt="Swirlbud grown-up check on iPhone: press and hold for 3 seconds, then a quick math question">
-        <h3>For grown-ups</h3>
-        <p>Saving, sharing, deleting, settings, purchases, and links out sit behind a parent check.</p>
-      </li>
-    </ul>
     <p class="sbs-also">Also in 1.1: first-time tips, with a guide parents can replay, and Dark Mode.</p>
   </div>
 </section>
@@ -120,9 +92,6 @@
           <div><dt>Free to download</dt><dd>Sample pages and your first 3 photos are free. Deleting a page does not give back one of the 3 free photos.</dd></div>
           <div><dt>One optional purchase</dt><dd>One optional $4.99 purchase unlocks unlimited use of your own photos. No subscription. Family Sharing included. The App Store shows your local price. Buying sits behind a parent check.</dd></div>
         </dl>
-        <ul class="spec-tags" aria-label="Swirlbud at a glance">
-          <li>No subscription</li><li>Family Sharing included</li><li>Parent check</li><li>No tracking</li>
-        </ul>
         <div class="card-actions">
           <a class="btn btn-primary btn-sm" href="{{sb_store}}">View on the App Store</a>
           <a class="text-link" href="https://yuzastudios.com/swirlbud/privacy/">Privacy Policy <span aria-hidden="true">→</span></a>
