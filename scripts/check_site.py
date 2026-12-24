@@ -763,7 +763,7 @@ def check_guide(rel: str, text: str, parser: PageParser) -> None:
 # Frozen verification routes, their original styles/script and the reviewed guide data.
 PINNED = {
     "receiptly/index.html": "226c5257efa9f9425fb170c163e1ad7f08e48bf0a9c3fb75783c283f34975c2d",
-    "receiptly/privacy/index.html": "0ef0e7131a95b4aa8de4f9ca27bc7605b7478f924912b24b1922515c30539a32",
+    "receiptly/privacy/index.html": "bc1c1325270352b6e07474bf2cd09b4a8a248f7945de79e873e2548746f283bb",
     "receiptly/support/index.html": "948d0c237ab03fea671b3d008338d1dd7238addbc04e586f5077858aa9c763d5",
     "google94a97da9f76f3a51.html": "1c9a7b0c7feade5d70564381f245772d42969864ce216391997d104058ff2073",
     "data/pocketslip-guides.json": "37b70b5b036e2f0f5ff7fe433807ce96b4205c1e6a8a87d49c4187b34bcbc01f",

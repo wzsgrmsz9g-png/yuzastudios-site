@@ -6,7 +6,7 @@
 <h2>The short version</h2>
 <ul>
 <li>Pocketslip reads your receipts <strong>on your iPhone</strong>. Your receipts, photos and scanned text stay on your device.</li>
-<li>If you have <strong>Pocketslip Pro</strong>, you can choose to turn on <strong>iCloud sync</strong>. Your receipts and photos are then also stored in <strong>your own private iCloud</strong>, using Apple's CloudKit. We can't see or access that copy.</li>
+<li>If you have <strong>Pocketslip Pro</strong>, you can choose to turn on <strong>iCloud sync</strong>. Your receipts and photos are then also stored in <strong>your own private iCloud</strong>, using Apple's CloudKit. Receipt pictures made from a connected Gmail or Outlook account aren't included. We can't see or access that copy.</li>
 <li>We <strong>do not collect</strong> any data. Pocketslip has no account, no sign-in and no bank linking, and we run no server for it. iCloud sync uses your own iCloud, not a server of ours.</li>
 <li>Pocketslip has <strong>no analytics, no advertising and no third-party SDKs</strong>, and it <strong>does not track you</strong>.</li>
 <li>Subscriptions are sold and billed by <strong>Apple</strong>. We never see your payment details.</li>
@@ -59,17 +59,17 @@
 <li><strong>Widgets (optional):</strong> Home Screen and Lock Screen widgets read a local summary stored in the shared app group container on your iPhone. When Privacy Lock is on, widgets hide spend amounts until you unlock Pocketslip.</li>
 <li><strong>Budgets, learned item categories, and reminders:</strong> monthly category budget targets, line-item category overrides you save, and your return or exchange reminder preferences are stored locally in on-device preferences (UserDefaults). You can clear learned categories or reset reminders at any time in Settings.</li>
 </ul>
-<p>Nothing is sent to any server of ours. If you back up your iPhone with iCloud Backup or a computer, iOS may include Pocketslip's data in that backup. You control those backups.</p>
+<p>Nothing is sent to any server of ours. If you back up your iPhone with iCloud Backup or a computer, iOS may include Pocketslip's data in that backup. Receipt pictures made from a connected Gmail or Outlook account are left out. You control those backups.</p>
 <h2>iCloud sync (optional, Pocketslip Pro)</h2>
 <p>iCloud sync is <strong>off unless you turn it on</strong>, and it's available only with an active Pocketslip Pro subscription.</p>
 <ul>
-<li><strong>What syncs:</strong> your saved receipts (merchant, date, amounts, currency, category, any notes you add, and the receipt text) and their photos and extra pages. Pictures made from Gmail or Outlook emails don't sync. They stay on the iPhone that imported them.</li>
+<li><strong>What syncs:</strong> your saved receipts (merchant, date, amounts, currency, category, any notes you add, and the receipt text) and their photos and extra pages. Pictures made from connected Gmail or Outlook emails don't sync. They stay on the iPhone that imported them.</li>
 <li><strong>What doesn't sync:</strong> learned categories and your monthly free-scan count stay on each device.</li>
 <li><strong>What never syncs from connected email:</strong> OAuth tokens, original emails, email headers, email message IDs and receipt pictures made from emails stay out of iCloud sync and iCloud Backup. The saved receipt details do sync if you turn on iCloud sync, and can include a short line of return or warranty wording from the email.</li>
 <li><strong>Where it goes:</strong> your <strong>own private iCloud database</strong>, through Apple's CloudKit. It's tied to the Apple Account you're signed in with, and it lets your receipts appear on your other devices signed in to the same Apple Account.</li>
 <li><strong>We can't access it.</strong> Yuza Studios runs no server for sync. Data in your private iCloud database is stored by Apple for you, and we can't read, download or delete it.</li>
 <li><strong>Apple's terms apply.</strong> Apple stores your iCloud data under its own iCloud terms and privacy policy (<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>). Synced receipts and photos use your iCloud storage.</li>
-<li><strong>Deletions sync too.</strong> While sync is on, receipts you delete in Pocketslip, including with <strong>Delete all receipts</strong>, are also deleted from your iCloud and your other synced devices.</li>
+<li><strong>Deletions sync too.</strong> While sync is on, receipts you delete in Pocketslip, including with <strong>Delete all receipts</strong>, are also deleted from your iCloud and your other synced devices. The exception is receipt pictures made from a connected Outlook or Gmail account (see Deleting your data).</li>
 <li><strong>Turning sync off, or your Pro subscription ending,</strong> stops syncing. Nothing is deleted: the receipts on your iPhone stay there, and the copy in your iCloud stays in iCloud until you remove it. If you subscribe again and turn sync back on, Pocketslip picks up where it left off and merges your receipts.</li>
 <li><strong>Removing your iCloud copy:</strong> in iOS go to <strong>Settings › [your name] › iCloud › Manage Storage</strong>, choose Pocketslip (it may be listed as Receiptly), and delete its data. (Menu names can vary slightly between iOS versions.) Deleting the app from your iPhone doesn't delete your iCloud copy.</li>
 </ul>
@@ -83,7 +83,7 @@
 <li>The copy is also deleted when you delete the receipt.</li>
 </ul></li>
 <li><strong>Pocketslip does not open web links.</strong> If you share a web address, Pocketslip does not download it. It asks you to share the receipt itself, its PDF or a screenshot.</li>
-<li>Emails and documents can include personal details, such as your name, address or the last digits of a card number. These details stay on your device with the saved receipt.</li>
+<li>Emails and documents can include personal details, such as your name, address or the last digits of a card number. These details stay on your device with the saved receipt, and in your own private iCloud if you turn on iCloud sync.</li>
 </ul>
 <h2>Camera, photos and clipboard</h2>
 <ul>
@@ -93,7 +93,7 @@
 <li>Pocketslip reads the clipboard only when you choose <strong>Paste</strong>.</li>
 </ul>
 <h2>Exports</h2>
-<p>You can export receipts as a CSV file or a PDF. Exports are created on your device and go only where you send them with the iOS share sheet. Once you share an export, whoever receives it handles it under their own terms. Pocketslip deletes its temporary export files when you delete receipts.</p>
+<p>You can export receipts as a CSV file, a PDF, an accountant pack, a Pocketslip file or a backup file. Exports are created on your device and go only where you send them with the iOS share sheet. Once you share an export, whoever receives it handles it under their own terms. Pocketslip deletes its temporary export files when you delete receipts.</p>
 <h2>Subscriptions and Lifetime (Pocketslip Pro)</h2>
 <p>Pocketslip is free to use with a monthly scan limit. <strong>Pocketslip Pro</strong> removes the limit and is sold through Apple's App Store in-app purchase system (StoreKit) in three options:</p>
 <ul>
@@ -119,7 +119,7 @@
 <p>Apple's standard Terms of Use (EULA) apply: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</a></p>
 <h2>Network, SDKs and tracking</h2>
 <ul>
-<li>Pocketslip sends no receipts, images, text, categories, usage or other data to us or to any server we operate. If you turn on iCloud sync, your receipts and images go only to your own private iCloud (see iCloud sync). If you connect an optional Gmail or Outlook account, your iPhone communicates directly with Google or Microsoft under their respective privacy policies, with zero Yuza Studios servers in between.</li>
+<li>Pocketslip sends no receipts, images, text, categories, usage or other data to us or to any server we operate. If you turn on iCloud sync, your receipts and images go only to your own private iCloud (see iCloud sync). Receipt pictures made from a connected Gmail or Outlook account aren't synced. If you connect an optional Gmail or Outlook account, your iPhone communicates directly with Google or Microsoft under their respective privacy policies, with zero Yuza Studios servers in between.</li>
 <li>Pocketslip includes <strong>no analytics, advertising, crash-reporting or other third-party SDKs</strong>.</li>
 <li>Pocketslip <strong>does not track you</strong> across apps or websites, and it doesn't use the advertising identifier.</li>
 <li>If you choose to share analytics with app developers in iOS <strong>Settings › Privacy &amp; Security › Analytics &amp; Improvements</strong>, Apple may give us crash and usage statistics. Apple controls this, and the statistics don't identify you to us.</li>
@@ -129,14 +129,14 @@
 <h2>Deleting your data</h2>
 <p>Your data is on your iPhone (and, if you turn on sync, in your own iCloud), so you control it:</p>
 <ul>
-<li><strong>Delete receipts</strong> in the app. This removes the saved receipt, its images and any hand-off copy.</li>
-<li><strong>Settings › Delete all receipts</strong> removes every saved receipt and image, the learned categories, and Pocketslip's temporary export files from this iPhone. If iCloud sync is on, it also removes those receipts and images from your iCloud and your other synced devices. This can't be undone.</li>
+<li><strong>Delete receipts</strong> in the app. This removes the saved receipt, its images and any hand-off copy from the device you're using.</li>
+<li><strong>Settings › Delete all receipts</strong> removes every saved receipt and image, the learned categories, and Pocketslip's temporary export files from this iPhone. If iCloud sync is on, it also removes those receipts and their synced images from your iCloud and your other synced devices. Pictures made from a connected Outlook or Gmail account can stay on another iPhone that imported them. If that iPhone has no receipts left, delete the Pocketslip app from it to remove them. This can't be undone.</li>
 <li>If you use iCloud sync and delete a receipt on another device, the iPhone that imported it from email can keep that receipt's picture. To remove it, use Settings › Delete all receipts on that iPhone, or delete the Pocketslip app from it.</li>
 <li><strong>Settings › Forget learned categories</strong> clears only the learned categories.</li>
 <li><strong>Deleting the app</strong> removes all of its data from your iPhone, but not any copy in your iCloud.</li>
 <li><strong>Your iCloud copy:</strong> see "Removing your iCloud copy" under iCloud sync.</li>
 </ul>
-<p>While iCloud sync is on, deleting receipts in the app also deletes them from iCloud and your other synced devices.</p>
+<p>While iCloud sync is on, deleting receipts in the app also deletes them from iCloud and your other synced devices, except for the email receipt pictures described above.</p>
 <p>Deleting receipts doesn't reset your monthly free-scan count, which also stays on your device.</p>
 <h2>Children</h2>
 <p>Pocketslip is designed for adults keeping track of their purchases. It is not directed at children. We don't knowingly collect personal information from anyone, including children.</p>
