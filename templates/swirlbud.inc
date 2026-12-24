@@ -43,7 +43,7 @@
 <!-- ONE REAL PAIR: starter photo and the page Build 24 made from it (same recording). -->
 <section class="sbp-section" aria-labelledby="sbPairHeading">
   <div class="container sbp">
-    <h2 class="h2" id="sbPairHeading">From a photo to <em>a coloring page.</em></h2>
+    <h2 class="h2" id="sbPairHeading">Here is <em>a real example.</em></h2>
     <div class="sbp-grid">
       <figure data-v3-reveal>
         <img src="{{root}}assets/swirlbud/pair-photo.webp" width="760" height="507" loading="lazy" alt="Starter photo of a Boxer Pup in long grass, as shown in Swirlbud">
@@ -60,11 +60,15 @@
 
 <!-- ANSWER-FIRST GEO BLOCK -->
 <section class="section--tight" aria-labelledby="sbGeoHeading">
-  <div class="container">
-    <div class="geo-card" data-v3-reveal>
-      <h2 class="h3" id="sbGeoHeading">What is Swirlbud 1.1 for parents?</h2>
-      <p>Swirlbud 1.1 by Yuza Studios is a coloring app for iPhone and iPad, for ages 5 and under. It turns a photo of something your child loves into a coloring page, right on your device. Sample pages and your first 3 photos are free.</p>
-    </div>
+  <div class="container sbg" data-v3-reveal>
+    <h2 class="h3" id="sbGeoHeading">Swirlbud 1.1 at a glance</h2>
+    <p>A photo coloring app for iPhone and iPad by Yuza Studios.</p>
+    <dl class="sbg-list">
+      <div><dt>Ages</dt><dd>5 and under</dd></div>
+      <div><dt>Free</dt><dd>Sample pages and your first 3 photos</dd></div>
+      <div><dt>Optional unlock</dt><dd>US$4.99 once, no subscription</dd></div>
+      <div><dt>Without internet</dt><dd>Sample pages, turning photos into pages, and painting</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -77,18 +81,18 @@
       <p class="lead">Version 1.1 is a full visual redesign. Painter Miso, an animated bear cub, waves hello, helps turn photos into pages, and celebrates finished ones.</p>
     </div>
     <figure class="sbs-home" data-v3-reveal>
-      <img class="sbs-shot" src="{{root}}assets/swirlbud/shot-home.webp" width="760" height="1651" loading="lazy" alt="Swirlbud home screen on iPhone: the Boxer Pup starter book, one of four starter books, Take Photo and Choose Photo buttons, and Painter Miso, a bear cub">
+      <img class="sbs-shot" src="{{root}}assets/swirlbud/shot-home.webp" width="760" height="1651" loading="lazy" alt="Swirlbud home screen on iPhone: the Boxer Pup sample page, one of four, Take Photo and Choose Photo buttons, and Painter Miso, a bear cub">
       <figcaption>
         <h3>Storybook art</h3>
-        <p>In a gouache and cut-paper style. Four starter books included.</p>
+        <p>In a gouache and cut-paper style. Four sample pages included.</p>
       </figcaption>
     </figure>
     <div class="sbs-more">
       <ul class="sbs-pair">
         <li data-v3-reveal>
-          <img class="sbs-shot sbs-crop" src="{{root}}assets/swirlbud/shot-color.webp" width="760" height="576" loading="lazy" alt="Swirlbud on iPhone: the real colors of a dog photo coming back over its pencil page">
+          <img class="sbs-shot" src="{{root}}assets/swirlbud/shot-color.webp" width="760" height="1651" loading="lazy" alt="Swirlbud on iPhone: the real colors of a dog photo coming back over its pencil page">
           <h3>The photo's own colors</h3>
-          <p>Your child sweeps a finger or Apple Pencil across the page and they come back.</p>
+          <p>They come back wherever your child brushes.</p>
         </li>
         <li data-v3-reveal>
           <img class="sbs-shot" src="{{root}}assets/swirlbud/shot-grownup.webp" width="660" height="1437" loading="lazy" alt="Swirlbud grown-up check on iPhone: press and hold for 3 seconds, then a quick math question">
@@ -116,7 +120,7 @@
         <h3 id="howHeading">How Swirlbud 1.1 Works</h3>
         <ol class="steps">
           <li><span class="step-num">01</span><h4>Pick a photo</h4><p>Choose a photo of something your child loves, or start with the sample pages.</p></li>
-          <li><span class="step-num">02</span><h4>Sweep to color</h4><p>Your child sweeps a finger or Apple Pencil across the page and the photo's own colors come back.</p></li>
+          <li><span class="step-num">02</span><h4>Sweep to color</h4><p>Each stroke brings back a little more of the photo.</p></li>
           <li><span class="step-num">03</span><h4>Save or share if you choose</h4><p>A picture leaves the app only if a parent saves or shares it.</p></li>
         </ol>
         <p class="sbs-offline">Sample pages, turning photos into pages, and painting all work without internet. Buying or restoring the unlock needs a connection.</p>

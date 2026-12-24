@@ -26,9 +26,16 @@ body.theme-paper .hero .h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); }
   #parent-details .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
   #parent-details .trust div:nth-child(2) { padding-top: 0; border-top: 0; }
 }
-@media (min-width: 900px) {
-  [aria-labelledby="sbGeoHeading"] .geo-card { max-width: none; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; align-items: start; }
-}
+/* Facts at a glance: plain hairline columns, no box. */
+.sbg { display: grid; gap: 10px; }
+.sbg h2, .sbg p { margin: 0; }
+.sbg p { color: var(--ink-secondary); }
+.sbg-list { margin: 8px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.sbg-list div { padding: 12px 0; border-top: 1px solid var(--hairline); }
+.sbg-list dt { font-weight: 600; }
+.sbg-list dd { margin: 4px 0 0; color: var(--ink-secondary); }
+@media (min-width: 700px) { .sbg-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; } }
+@media (min-width: 1024px) { .sbg-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 599px) {
   body.theme-paper .hero { padding-top: 24px; }
   .hero .hero-grid { gap: 24px; }
@@ -38,26 +45,27 @@ body.theme-paper .hero .h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); }
 .sbs-head { display: grid; gap: 14px; }
 .sbs-head .h2, .sbs-head .kicker { margin: 0; }
 .sbs-shot { width: 100%; height: auto; border-radius: 16% / 7.35%; box-shadow: 0 24px 44px -30px rgba(68, 46, 24, 0.45), 0 0 0 1px var(--hairline); }
-.sbs-home { margin: 0; width: min(100%, 320px); justify-self: center; display: grid; gap: 8px; }
+.sbs-home { margin: 0; display: grid; gap: 8px; }
 .sbs-more { display: grid; gap: 24px; }
 .sbs-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; }
 .sbs-pair li { display: grid; gap: 8px; align-content: start; }
-.sbs-pair li:nth-child(2) { width: min(100%, 230px); justify-self: center; }
-.sbs-shot.sbs-crop { border-radius: var(--radius-lg); }
+/* Phone: smaller centred screens, every caption on the same left edge. */
+.sbs-home .sbs-shot, .sbs-pair .sbs-shot { width: min(100%, 280px); justify-self: center; }
 .sbs-home .sbs-shot { border-radius: 6% / 2.76%; }
 .sbs-home h3, .sbs-pair h3 { margin: 6px 0 0; font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -0.015em; }
 .sbs-home p, .sbs-pair p { margin: 0; font-size: 0.95rem; color: var(--ink-secondary); }
-/* Tablet stays one column, with the two smaller screens side by side. */
+/* Tablet stays one column, with the two smaller screens side by side at one height. */
 @media (min-width: 700px) {
-  .sbs-pair { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 24px; }
-  .sbs-pair li:nth-child(2) { width: 100%; }
+  .sbs-home { width: min(100%, 320px); justify-self: center; }
+  .sbs-more { width: min(100%, 620px); justify-self: center; }
+  .sbs-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .sbs-home .sbs-shot, .sbs-pair .sbs-shot { width: 100%; }
 }
 @media (min-width: 1024px) {
   .sbs-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); grid-template-areas: "head home" "more home"; grid-template-rows: auto 1fr; column-gap: 72px; }
   .sbs-head { grid-area: head; }
   .sbs-home { grid-area: home; width: 100%; }
-  .sbs-more { grid-area: more; }
-  .sbs-pair { max-width: 620px; }
+  .sbs-more { grid-area: more; justify-self: start; }
 }
 .faq { max-width: none; }
 /* Real photo and page pair, right under the hero. */
