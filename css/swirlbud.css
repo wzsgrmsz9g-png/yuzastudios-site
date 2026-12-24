@@ -44,28 +44,27 @@ body.theme-paper .hero .h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); }
 .sbs-layout { display: grid; gap: 28px; align-items: start; }
 .sbs-head { display: grid; gap: 14px; }
 .sbs-head .h2, .sbs-head .kicker { margin: 0; }
-.sbs-shot { width: 100%; height: auto; border-radius: 16% / 7.35%; box-shadow: 0 24px 44px -30px rgba(68, 46, 24, 0.45), 0 0 0 1px var(--hairline); }
+.sbs-shot { width: 100%; height: auto; border-radius: 14% / 6.45%; box-shadow: 0 24px 44px -30px rgba(68, 46, 24, 0.45), 0 0 0 1px var(--hairline); }
 .sbs-home { margin: 0; display: grid; gap: 8px; }
 .sbs-more { display: grid; gap: 24px; }
 .sbs-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; }
 .sbs-pair li { display: grid; gap: 8px; align-content: start; }
-/* Phone: smaller centred screens, every caption on the same left edge. */
-.sbs-home .sbs-shot, .sbs-pair .sbs-shot { width: min(100%, 280px); justify-self: center; }
-.sbs-home .sbs-shot { border-radius: 6% / 2.76%; }
+/* Phone: one centred column, so each caption starts where its screen starts. */
+.sbs-home, .sbs-pair li, .sbs-also { width: min(100%, 280px); justify-self: center; }
 .sbs-home h3, .sbs-pair h3 { margin: 6px 0 0; font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -0.015em; }
 .sbs-home p, .sbs-pair p { margin: 0; font-size: 0.95rem; color: var(--ink-secondary); }
 /* Tablet stays one column, with the two smaller screens side by side at one height. */
 @media (min-width: 700px) {
-  .sbs-home { width: min(100%, 320px); justify-self: center; }
+  .sbs-home { width: min(100%, 320px); }
   .sbs-more { width: min(100%, 620px); justify-self: center; }
   .sbs-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .sbs-home .sbs-shot, .sbs-pair .sbs-shot { width: 100%; }
+  .sbs-pair li, .sbs-also { width: 100%; }
 }
 @media (min-width: 1024px) {
   .sbs-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); grid-template-areas: "head home" "more home"; grid-template-rows: auto 1fr; column-gap: 72px; }
   .sbs-head { grid-area: head; }
   .sbs-home { grid-area: home; width: 100%; }
-  .sbs-more { grid-area: more; justify-self: start; }
+  .sbs-more { grid-area: more; width: 100%; }
 }
 .faq { max-width: none; }
 /* Real photo and page pair, right under the hero. */

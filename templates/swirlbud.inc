@@ -84,7 +84,7 @@
       <img class="sbs-shot" src="{{root}}assets/swirlbud/shot-home.webp" width="760" height="1651" loading="lazy" alt="Swirlbud home screen on iPhone: the Boxer Pup sample page, one of four, Take Photo and Choose Photo buttons, and Painter Miso, a bear cub">
       <figcaption>
         <h3>Storybook art</h3>
-        <p>In a gouache and cut-paper style. Four sample pages included.</p>
+        <p>The new art looks like a painted, cut-paper picture book. Four sample pages included.</p>
       </figcaption>
     </figure>
     <div class="sbs-more">
