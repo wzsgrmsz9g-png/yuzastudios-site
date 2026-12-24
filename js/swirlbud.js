@@ -17,8 +17,7 @@
   const RADIUS = 34;
   const STEP = 3;
   const SLOP = 8;    /* screen px a finger travels before its direction is read */
-  const STEEP = 1.5; /* steeper than about 34 degrees off vertical is a page scroll */
-  const scrolls = (dx, dy) => Math.abs(dy) > Math.abs(dx) * STEEP;
+  const STEEP = 3;   /* within about 18 degrees of straight up or down is a page scroll */
 
   /* one soft dot, reused for every bristle */
   const dot = document.createElement('canvas');
@@ -153,9 +152,20 @@
     return { x: (e.clientX - box.left) * (W / box.width), y: (e.clientY - box.top) * (H / box.height) };
   };
 
-  /* { id, brush, at, moved, from, pen, held }
-     held: points of a finger stroke that may still turn out to be a page scroll */
+  /* { id, brush, at, moved, from, way, held }
+     way:  '' until a finger stroke shows its direction, then 'paint' or 'scroll'
+     held: points of a finger stroke that has not been painted yet */
   let active = null;
+
+  /* one decision per stroke, made once: holding the page and painting both follow it */
+  const decide = (x, y) => {
+    if (!active.way) {
+      const dx = x - active.from.x;
+      const dy = y - active.from.y;
+      if (Math.hypot(dx, dy) >= SLOP) active.way = Math.abs(dy) > Math.abs(dx) * STEEP ? 'scroll' : 'paint';
+    }
+    return active.way;
+  };
 
   const paintTo = (next) => {
     active.moved += Math.hypot(next.x - active.at.x, next.y - active.at.y);
@@ -190,7 +200,7 @@
         at,
         moved: 0,
         from: { x: e.clientX, y: e.clientY },
-        pen: e.pointerType === 'pen',
+        way: e.pointerType === 'touch' ? '' : 'paint',
         held: e.pointerType === 'touch' ? [] : null,
       };
       canvas.setPointerCapture(e.pointerId);
@@ -198,33 +208,21 @@
     canvas.addEventListener('pointermove', (e) => {
       if (!active || e.pointerId !== active.id) return;
       const samples = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
-      const points = (samples.length ? samples : [e]).map(point);
-      if (!active.held) {
-        points.forEach(paintTo);
-        return;
+      let points = (samples.length ? samples : [e]).map(point);
+      if (active.held) {
+        active.held.push(...points);
+        const way = decide(e.clientX, e.clientY);
+        if (way === 'scroll') active = null;
+        if (way !== 'paint') return;
+        points = active.held;
+        active.held = null;
       }
-      active.held.push(...points);
-      const dx = e.clientX - active.from.x;
-      const dy = e.clientY - active.from.y;
-      if (Math.hypot(dx, dy) < SLOP) return;
-      if (scrolls(dx, dy)) {
-        active = null;
-        return;
-      }
-      const { held } = active;
-      active.held = null;
-      held.forEach(paintTo);
+      points.forEach(paintTo);
     });
     /* up-and-down swipes scroll the page; once a stroke is painting, the page stays put */
     canvas.addEventListener('touchmove', (e) => {
       if (!active || e.touches.length !== 1 || !e.cancelable) return;
-      if (!active.held || active.pen) {
-        e.preventDefault();
-        return;
-      }
-      const dx = e.touches[0].clientX - active.from.x;
-      const dy = e.touches[0].clientY - active.from.y;
-      if (Math.hypot(dx, dy) >= 4 && !scrolls(dx, dy)) e.preventDefault();
+      if (decide(e.touches[0].clientX, e.touches[0].clientY) === 'paint') e.preventDefault();
     }, { passive: false });
     canvas.addEventListener('pointerup', (e) => end(e, false));
     canvas.addEventListener('pointercancel', (e) => end(e, true));
