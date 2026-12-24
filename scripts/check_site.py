@@ -833,6 +833,10 @@ def check_studio(module, pages):
     home = (ROOT / "index.html").read_text()
     if "chroma-clear.webp" in home or "bytekin.webp" not in home or "An original game in development at Yuza Studios." not in home:
         fail("homepage lab ledger must show the Bytekin teaser instead of ChromaClear")
+    # Little Atlas is not out: name and "Coming soon" only, with no feature promise outside its privacy policy.
+    for rel in ("index.html", "littleatlas/index.html", "littleatlas/support/index.html", "llms.txt"):
+        if re.search(r"nursing|playground|family.friendly", (ROOT / rel).read_text(), re.I):
+            fail(f"{rel} must show Little Atlas as name and coming soon only")
     kids = (ROOT / "swirlbud/index.html").read_text()
     kids_parser = PageParser()
     kids_parser.feed(kids)

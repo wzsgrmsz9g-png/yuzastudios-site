@@ -196,7 +196,7 @@
       <li>
         <a class="ledger-row" href="{{root}}littleatlas/">
           <span class="app-icon app-icon--sm"><img src="{{root}}assets/apps/icons/little-atlas.webp" width="48" height="48" loading="lazy" alt="Little Atlas app icon"></span>
-          <div class="ledger-info"><h3>Little Atlas</h3><span class="app-url">yuzastudios.com/littleatlas</span><p>Family-friendly places, playgrounds, and nursing rooms.</p></div>
+          <div class="ledger-info"><h3>Little Atlas</h3></div>
           <span class="ledger-end"><span class="pill">Coming soon</span><span class="ledger-arrow">Details <span aria-hidden="true">→</span></span></span>
         </a>
       </li>

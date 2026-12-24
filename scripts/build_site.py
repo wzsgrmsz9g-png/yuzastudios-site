@@ -18,7 +18,7 @@ LAB = {
     'cantotalk': ('CantoTalk', 'CantoTalk: Offline Hong Kong Cantonese | Yuza Studios',
                   'Practice everyday Hong Kong Cantonese offline on iPhone and iPad with Jyutping, slow system voice, and on-device recording. Outside Mainland China.'),
     'littleatlas': ('Little Atlas', 'Little Atlas | Coming Soon from Yuza Studios',
-                    'Little Atlas is coming soon from Yuza Studios. View support contact details and published privacy information.'),
+                    'Little Atlas is coming soon from Yuza Studios.'),
     'chromaclear': ('ChromaClear', 'ChromaClear | Coming soon from Yuza Studios',
                     'A bright, satisfying color-matching puzzle game.'),
 }
@@ -504,8 +504,7 @@ LAB_BODY = {
     <!-- LAUNCH-DAY PRICING SWAP: Lesson 1 ("Nice to meet you", 3 turns) is free offline. Optional Full Course subscription: US$4.99/mo (US$1.99 first-month intro for eligible new subscribers) or US$29.99/yr (verify current intro offer in App Store Connect before launch). Subscriptions auto-renew unless canceled at least 24 hours before renewal in Apple Account Settings. App Store shows local currency. Apple's Standard EULA applies. Family Sharing is not included. -->
     <p class="lab-note">Planned for App Store regions outside Mainland China.</p>
     <div class="card-links"><a href="privacy/">CantoTalk Privacy Policy →</a><a href="support/">CantoTalk Support →</a></div>''',
-    'littleatlas': '''<p class="lead-copy">Find family-friendly places, playgrounds, and nursing rooms wherever you are.</p>
-    <div class="card-links"><a href="privacy/">Privacy</a><a href="support/">Support</a></div>''',
+    'littleatlas': '''<div class="card-links"><a href="privacy/">Privacy</a><a href="support/">Support</a></div>''',
     'chromaclear': '''<p class="lead-copy">A bright, satisfying color-matching puzzle game.</p>
     <div class="card-links"><a href="privacy/">Privacy</a><a href="support/">Support</a></div>''',
 }
@@ -551,7 +550,7 @@ def build(dest):
     routes.extend(PRELAUNCH[1:])
     entries = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path in routes:
-        if path in ('', 'swirlbud/', 'swirlbud/privacy/'):
+        if path in ('', 'littleatlas/', 'swirlbud/', 'swirlbud/privacy/'):
             modified = SB_WORDING_DATE
         elif path.startswith('receiptly/'):
             modified = '2026-10-15'
