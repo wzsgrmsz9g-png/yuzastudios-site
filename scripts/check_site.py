@@ -766,7 +766,7 @@ PINNED = {
     "receiptly/privacy/index.html": "338eaa81065b3a3c8509f60d1ba70849eb1ff01dcbeefc3d214bf509a62a7df6",
     "receiptly/support/index.html": "948d0c237ab03fea671b3d008338d1dd7238addbc04e586f5077858aa9c763d5",
     "google94a97da9f76f3a51.html": "1c9a7b0c7feade5d70564381f245772d42969864ce216391997d104058ff2073",
-    "data/pocketslip-guides.json": "9554219736d2e2ced269faa46fd252b787a18bc76bb1fca41e01a2f08b6dd0dd",
+    "data/pocketslip-guides.json": "fc7bcee29ff5e628a4acea9f2feca1accf8116311ebaa08d5a9c487a508fc83e",
     "css/site.css": "5dc4130a461cce8f30e6d87070aa302beb02245d7001823fe2a454144ac06ebb",
     "js/site.js": "67115045daeb4100453852a4dd9c1f90555365824f8dc1d61733494ff910332b",
 }

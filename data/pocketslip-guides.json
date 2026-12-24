@@ -94,7 +94,7 @@
             "paragraph": "Start free with <strong>5 scans or imports every month</strong>, free date-range CSV and summary PDF export, 2 active return reminders, 1 active trip, 1 category budget, 4 starter Ask prompts, offline currency conversion, and local file backup/restore."
           },
           {
-            "paragraph": "Upgrade to optional <strong>Pocketslip Pro</strong> only if you need unlimited scans, unlimited trips, budgets, and return reminders, custom Ask prompts, Accountant Pack (ZIP) bundles, or private iCloud Sync:"
+            "paragraph": "Upgrade to optional <strong>Pocketslip Pro</strong> only if you need unlimited scans, trips and budgets, more return reminders, custom Ask prompts, Accountant Pack (ZIP) bundles, or private iCloud Sync:"
           },
           {
             "tag": "ul",
@@ -235,7 +235,7 @@
     "heading": "Track Every Holiday Gift Return and Warranty Deadline on Your iPhone",
     "lead": "Scan crumpled paper receipts, rescue forgotten receipt photos from your Camera Roll, or sync Outlook order confirmations on device. Pocketslip sets 3-day and 1-day local reminders and opens a bright Counter Pass view when you reach the customer service desk.",
     "cta": "Track Your Returns Free on iPhone",
-    "note": "Free to download (5 scans/imports per month + 2 active return reminders). Optional Pro for unlimited reminders. Data Not Collected.",
+    "note": "Free to download (5 scans/imports per month + 2 active return reminders). Optional Pro for more reminders. Data Not Collected.",
     "sections": [
       {
         "title": "Where Holiday Return Money Disappears",
@@ -338,7 +338,7 @@
             "paragraph": "Pocketslip is free to download with <strong>5 scans or imports per month</strong>, <strong>2 active return reminders</strong>, free CSV and summary PDF export, 1 active trip, 1 category budget, and 4 starter Ask prompts."
           },
           {
-            "paragraph": "If you are tracking a full holiday haul or year-round electronics warranties, optional <strong>Pocketslip Pro</strong> unlocks unlimited scans, unlimited return and warranty reminders, unlimited trips and budgets, custom Ask prompts, Accountant Pack (ZIP), and private Apple iCloud Sync: US$4.99/month, US$29.99/year (with a 7-day free trial), or <strong>US$49.99 Lifetime</strong> one-time purchase (single account, Family Sharing OFF). <em>Subscriptions auto-renew until canceled in Apple Account Settings at least 24 hours before the current period or trial ends. Pocketslip is a personal records tool; it does not guarantee store refunds or provide tax, legal, or financial advice. Read our <a href=\"../privacy/\">Privacy Policy</a>.</em>"
+            "paragraph": "If you are tracking a full holiday haul or year-round electronics warranties, optional <strong>Pocketslip Pro</strong> unlocks unlimited scans, trips and budgets, more return and warranty reminders, custom Ask prompts, Accountant Pack (ZIP), and private Apple iCloud Sync: US$4.99/month, US$29.99/year (with a 7-day free trial), or <strong>US$49.99 Lifetime</strong> one-time purchase (single account, Family Sharing OFF). <em>Subscriptions auto-renew until canceled in Apple Account Settings at least 24 hours before the current period or trial ends. Pocketslip is a personal records tool; it does not guarantee store refunds or provide tax, legal, or financial advice. Read our <a href=\"../privacy/\">Privacy Policy</a>.</em>"
           }
         ]
       },
@@ -767,7 +767,7 @@
             "tag": "ul",
             "items": [
               "<strong>Free:</strong> 5 scans or imports per month, free date-range CSV, line-items CSV, and summary PDF export with tax totals by type, offline currency conversion, local backup/restore, 1 active trip, 1 category budget, 2 active return reminders, and 4 starter Ask prompts.",
-              "<strong>Optional Pocketslip Pro:</strong> Unlimited scans/imports, Accountant Pack (ZIP) export, unlimited trips, budgets, and return reminders, custom Ask prompts, and optional private Apple iCloud Sync.",
+              "<strong>Optional Pocketslip Pro:</strong> Unlimited scans/imports, Accountant Pack (ZIP) export, unlimited trips and budgets, more return reminders, custom Ask prompts, and optional private Apple iCloud Sync.",
               "<strong>US$4.99/month</strong>",
               "<strong>US$29.99/year</strong> (7-day free trial for new subscribers)",
               "<strong>US$49.99 Lifetime:</strong> one-time purchase, single Apple Account, Family Sharing OFF"
@@ -1006,7 +1006,7 @@
             "tag": "ul",
             "items": [
               "<strong>Free Forever Tier (US$0):</strong> 5 scans or imports per month, free date-range CSV, line-items CSV, and summary PDF export with tax totals by type (sales tax, VAT, or GST/HST), 2 active return/warranty reminders, 1 active trip, 1 category budget, 4 starter Ask prompts, offline currency conversion, local backup/restore, and free saving of shared <code>.pocketslip</code> gift receipts (does not count toward monthly scans).",
-              "<strong>Optional Pocketslip Pro:</strong> Unlimited scans/imports, unlimited return/warranty reminders, trips, budgets, and Ask prompts, local item price history, Accountant Pack (ZIP), and optional private Apple iCloud Sync.",
+              "<strong>Optional Pocketslip Pro:</strong> Unlimited scans/imports, trips, budgets, and Ask prompts, more return/warranty reminders, local item price history, Accountant Pack (ZIP), and optional private Apple iCloud Sync.",
               "<strong>Pro pricing options (USD; App Store shows local currency):</strong> <strong>US$4.99/month</strong>, <strong>US$29.99/year</strong> (7-day free trial for eligible new subscribers), or <strong>US$49.99 Lifetime</strong> one-time purchase (single Apple Account, Family Sharing OFF)."
             ]
           },
