@@ -842,7 +842,7 @@ def check_studio(module, pages):
         fail("Swirlbud store links must stay bare with zero attribution hooks")
     parent = re.sub(r"<svg.*?</svg>", "", kids, flags=re.S)
     # Limited to the shipped icon, fictional cat artwork, four starter-photo app screens and the official Apple badge.
-    expected_images = ["../assets/studio/swirlbud.webp"] + ["../assets/badges/download-on-the-app-store.svg"] * 2 + [
+    expected_images = ["../assets/studio/swirlbud.webp"] + ["../assets/badges/download-on-the-app-store.svg"] + [
         f"../assets/swirlbud/{key}.webp"
         for key in ("photo", "ink", "pair-photo", "pair-page", "shot-home", "shot-color", "shot-grownup")
     ]

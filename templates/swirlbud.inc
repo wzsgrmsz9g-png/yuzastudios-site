@@ -126,7 +126,7 @@
         <dl class="trust">
           <div><dt>Data Not Collected</dt><dd>Your photos stay on your device.</dd></div>
           <div><dt>Free to download</dt><dd>Sample pages and your first 3 photos are free. Deleting a page does not give back one of the 3 free photos.</dd></div>
-          <div><dt>One optional purchase</dt><dd>One optional $4.99 purchase unlocks unlimited use of your own photos. No subscription. Family Sharing included. The App Store shows your local price. Buying sits behind a parent check.</dd></div>
+          <div><dt>One optional purchase</dt><dd>One optional US$4.99 purchase unlocks unlimited use of your own photos. No subscription. Family Sharing included. The App Store shows your local price. Buying sits behind a parent check.</dd></div>
         </dl>
         <div class="card-actions">
           <a class="btn btn-primary btn-sm" href="{{sb_store}}">View on the App Store</a>
@@ -148,6 +148,6 @@
       </div>
     </div>
     {{faq}}
-    <p class="sbp-close"><a class="store-badge" href="{{sb_store}}"><img src="{{root}}assets/badges/download-on-the-app-store.svg" width="120" height="40" loading="lazy" alt="Download on the App Store"></a></p>
+    <p class="sbp-close"><a class="btn btn-primary btn-sm" href="{{sb_store}}">View on the App Store</a></p>
   </div>
 </section>

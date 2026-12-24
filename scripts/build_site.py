@@ -300,6 +300,7 @@ def flagship_footer(root, kids):
     <div class="footer-legal">
       <div><strong>No tracking cookies, ad pixels, or cross-site trackers.</strong> Cookieless site analytics via Cloudflare.</div>
       <div>© 2026 Yuza Studios.</div>
+      <div>Apple, the Apple Logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries.</div>
     </div>
   </div>
 </footer>'''

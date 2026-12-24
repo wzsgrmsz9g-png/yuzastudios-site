@@ -72,7 +72,6 @@ body.theme-paper .hero { padding-bottom: clamp(32px, 4vw, 48px); }
 .sbp-note { margin: 0; font-size: var(--text-sm); color: var(--ink-muted); }
 @media (min-width: 700px) { .sbp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
 .sbp-close { margin: 36px 0 0; text-align: center; }
-.sbp-close .store-badge img { width: 156px; height: 52px; }
 /* Three rows in the trust list once the parent check lives beside its picture. */
 @media (min-width: 900px) {
   #parent-details .trust { grid-template-columns: repeat(3, minmax(0, 1fr)); }
