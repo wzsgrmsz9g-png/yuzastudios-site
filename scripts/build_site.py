@@ -27,7 +27,7 @@ PRELAUNCH = ('forge/', 'forge/offline-workout-tracker/', 'forge/free-apple-watch
 # Sitemap dates: routes changed in Flagship v3 (bump to the deploy date at release).
 V3_LASTMOD = '2026-12-22'
 # Swirlbud wording fix: sitemap date for /, /swirlbud/ and /swirlbud/privacy/. Match to the publish day.
-SB_WORDING_DATE = '2026-12-23'
+SB_WORDING_DATE = '2026-12-24'
 V3_ROUTES = {'', 'pocketslip/', 'swirlbud/', 'cantotalk/', 'littleatlas/', *PRELAUNCH}
 
 
@@ -549,8 +549,6 @@ def build(dest):
             modified = V3_LASTMOD
         else:
             modified = '2026-12-19'
-        if path in ('', 'swirlbud/'):
-            modified = '2026-12-23'  # Swirlbud 1.1 page: bump to the go-live date
         entries.append(f'  <url><loc>{HOST}{path}</loc><lastmod>{modified}</lastmod></url>')
     write(dest / 'sitemap.xml', '\n'.join(entries + ['</urlset>']))
 

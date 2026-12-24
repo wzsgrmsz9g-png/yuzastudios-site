@@ -1,4 +1,4 @@
-/* Swirlbud parent page only: sweep illustration and store screenshot slots. */
+/* Swirlbud parent page only: sweep illustration and app screenshots. */
 .sbr { margin: 0; display: grid; gap: 12px; }
 .sbr-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 .sbr-label { font-family: var(--font-mono); font-size: var(--text-mono-min); color: var(--ink-muted); letter-spacing: 0.04em; text-transform: uppercase; }
@@ -16,10 +16,7 @@
 .sbs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 28px); margin: 0; padding: 0; list-style: none; }
 @media (min-width: 960px) { .sbs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .sbs-grid li { display: grid; gap: 8px; align-content: start; }
-.sbs-slot { aspect-ratio: 1320 / 2868; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 12px; text-align: center; border-radius: var(--radius-xl); border: 2px dashed var(--hairline); background: var(--bg-surface); color: var(--ink-muted); }
-.sbs-slot span { font-family: var(--font-mono); font-size: var(--text-mono-min); font-weight: 600; text-transform: uppercase; }
-.sbs-slot small { font-size: var(--text-sm); }
-.sbs-shot { width: 100%; height: auto; border-radius: var(--radius-xl); }
+.sbs-shot { width: 100%; height: auto; border-radius: 16% / 7.35%; box-shadow: 0 24px 44px -30px rgba(68, 46, 24, 0.45), 0 0 0 1px var(--hairline); }
 .sbs-grid h3 { margin: 6px 0 0; font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -0.015em; }
 .sbs-grid p { margin: 0; font-size: 0.95rem; color: var(--ink-secondary); }
 .sbs-also { margin: 24px 0 0; color: var(--ink-secondary); }

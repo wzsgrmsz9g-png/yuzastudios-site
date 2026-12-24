@@ -55,10 +55,8 @@
   </div>
 </section>
 
-<!-- WHAT IS NEW IN 1.1. The four .sbs-slot boxes wait for final store screenshots.
-     Fill every slot (or delete this list) BEFORE publishing. Replace each slot div with
-     <img class="sbs-shot" src="{{root}}assets/swirlbud/..." width="1320" height="2868" loading="lazy" alt="...">
-     and add the files to the expected image list in scripts/check_site.py. -->
+<!-- WHAT IS NEW IN 1.1. Images are real Build 24 iPhone screens with starter photos only,
+     cropped from the approved App Store pictures. -->
 <section class="section section--rule" aria-labelledby="sbNewHeading">
   <div class="container">
     <div class="section-head" data-v3-reveal>
@@ -70,26 +68,22 @@
     </div>
     <ul class="sbs-grid">
       <li data-v3-reveal>
-        <!-- STORE SCREENSHOT SLOT 1: Storybook Meadow home -->
-        <div class="sbs-slot" data-shot-slot="home"><span>Screenshot slot 1</span><small>Storybook Meadow home</small></div>
+        <img class="sbs-shot" src="{{root}}assets/swirlbud/shot-finished.webp" width="660" height="1437" loading="lazy" alt="Swirlbud finish screen on iPhone: Painter Miso, a bear cub, celebrates a finished Boxer Pup page">
         <h3>Storybook art</h3>
         <p>In a gouache and cut-paper style. Four starter books included.</p>
       </li>
       <li data-v3-reveal>
-        <!-- STORE SCREENSHOT SLOT 2: colors coming back -->
-        <div class="sbs-slot" data-shot-slot="color"><span>Screenshot slot 2</span><small>Colors coming back</small></div>
+        <img class="sbs-shot" src="{{root}}assets/swirlbud/shot-color.webp" width="660" height="1437" loading="lazy" alt="Swirlbud on iPhone: the real colors of a dog photo coming back over its pencil page">
         <h3>The photo's own colors</h3>
         <p>Your child sweeps a finger or Apple Pencil across the page and they come back.</p>
       </li>
       <li data-v3-reveal>
-        <!-- STORE SCREENSHOT SLOT 3: Brush Studio -->
-        <div class="sbs-slot" data-shot-slot="brush"><span>Screenshot slot 3</span><small>Brush Studio</small></div>
+        <img class="sbs-shot" src="{{root}}assets/swirlbud/shot-brush.webp" width="660" height="1437" loading="lazy" alt="Swirlbud Brush Studio on iPhone with small, medium and big brushes over a sunflower page">
         <h3>Brush Studio</h3>
         <p>A new Brush Studio for switching between small, medium, and big brushes.</p>
       </li>
       <li data-v3-reveal>
-        <!-- STORE SCREENSHOT SLOT 4: parent check -->
-        <div class="sbs-slot" data-shot-slot="parent"><span>Screenshot slot 4</span><small>Parent check</small></div>
+        <img class="sbs-shot" src="{{root}}assets/swirlbud/shot-grownup.webp" width="660" height="1437" loading="lazy" alt="Swirlbud grown-up check on iPhone: press and hold for 3 seconds, then a quick math question">
         <h3>For grown-ups</h3>
         <p>Saving, sharing, deleting, settings, purchases, and links out sit behind a parent check.</p>
       </li>
