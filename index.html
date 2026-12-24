@@ -24,10 +24,10 @@
   <link rel="preload" href="./fonts/plus-jakarta-sans-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/flagship.css?v=4f86d07f">
-  <link rel="stylesheet" href="./css/v3-instruments.css?v=8b0e3ced">
+  <link rel="stylesheet" href="./css/flagship.css?v=2acecfc9">
+  <link rel="stylesheet" href="./css/v3-instruments.css?v=2fc6d34d">
   <script src="./js/flagship.js?v=838adb19" defer></script>
-  <script src="./js/v3-instruments.js?v=2aaf632e" defer></script>
+  <script src="./js/v3-instruments.js?v=bc292b53" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -140,10 +140,10 @@
     <div id="receiptXrayStage" class="v3-mount" data-v3-mount="receipt-xray" data-default-receipt="vellorin" data-v3-reveal>
       <div class="v3-fallback xr-fallback" data-v3-fallback>
         <div class="xr-bay">
-          <div class="xr-status"><span class="lock">LOCKED · APPLE VISION OCR</span><span>LOCAL SWIFTDATA · ZERO SERVERS</span></div>
+          <div class="xr-status"><span class="lock"><span class="xr-pt">LOCKED</span><span class="xr-sep xr-sep--lock-vellorin"> · </span><span class="xr-pt">APPLE VISION OCR</span></span><span><span class="xr-pt">LOCAL SWIFTDATA</span><span class="xr-sep xr-sep--engine"> · </span><span class="xr-pt">ZERO SERVERS</span></span></div>
           <div class="xr-paper" role="img" aria-label="Fictional Vellorin Grocers thermal receipt, total $52.40">
             <div class="xr-merchant">Vellorin Grocers</div>
-            <div class="xr-meta">418 ALDERBROOK LANE · STORE #014 · REG 03</div>
+            <div class="xr-meta"><span class="xr-pt">418 ALDERBROOK LANE</span><span class="xr-sep xr-sep--sub-vellorin"> · </span><span class="xr-pt">STORE #014 · REG 03</span></div>
             <ul class="xr-lines">
               <li class="is-flagged"><span>2% MILK 4L</span><span>6.49</span></li>
               <li><span>SOURDOUGH BOULE</span><span>5.50</span></li>
@@ -162,7 +162,7 @@
         </div>
         <div class="xr-out">
           <div class="xr-head">
-            <div><h3>Vellorin Grocers</h3><p>418 ALDERBROOK LANE · STORE #014 · REG 03</p></div>
+            <div><h3>Vellorin Grocers</h3><p><span class="xr-pt">418 ALDERBROOK LANE</span><span class="xr-sep xr-sep--sub-vellorin"> · </span><span class="xr-pt">STORE #014 · REG 03</span></p></div>
             <div class="xr-total">$52.40</div>
           </div>
           <dl class="xr-metrics">
@@ -171,12 +171,12 @@
             <div><dt>Category</dt><dd>Groceries</dd></div>
           </dl>
           <div class="xr-alert">
-            <span class="badge">PRICE SHIFT DETECTED · LOCAL HISTORY</span>
+            <span class="badge"><span class="xr-pt">PRICE SHIFT DETECTED</span><span class="xr-sep xr-sep--badge-vellorin"> · </span><span class="xr-pt">LOCAL HISTORY</span></span>
             <p class="headline">2% Milk 4L +18% ($5.49 → $6.49)</p>
             <p class="detail">Compared automatically against your prior Vellorin Grocers slips stored in local SwiftData with zero cloud lookup.</p>
           </div>
           <div class="xr-csv">
-            <div class="bar"><span>EXTRACTED CSV · INCLUDED FREE</span></div>
+            <div class="bar"><span><span class="xr-pt">EXTRACTED CSV</span><span class="xr-sep xr-sep--csv"> · </span><span class="xr-pt">INCLUDED FREE</span></span></div>
             <pre><span class="head">date,merchant,subtotal,tax,total,note</span><span>"2026-12-10","Vellorin Grocers",49.90,2.50,52.40,"Milk +18%"</span></pre>
           </div>
         </div>

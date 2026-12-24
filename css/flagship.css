@@ -389,6 +389,18 @@ body.theme-paper .h3 { font-family: var(--font-display); letter-spacing: -0.02em
 }
 .xr-merchant { font-weight: 600; font-size: 0.95rem; text-align: center; letter-spacing: 0.04em; text-transform: uppercase; }
 .xr-meta { text-align: center; color: #5A544D; margin: 2px 0 12px; }
+/* Dotted lines: when the full line no longer fits its box, break at the first dot and hide that dot. */
+.xr-status, .xr-paper, .xr-head, .xr-alert, .xr-csv { container-type: inline-size; }
+.xr-pt { display: inline-block; }
+@container (max-width: 20.05rem) { .xr-sep--sub-vellorin { display: block; height: 0; overflow: hidden; } }
+@container (max-width: 15.15rem) { .xr-sep--sub-kestrelby { display: block; height: 0; overflow: hidden; } }
+@container (max-width: 19.05rem) { .xr-sep--badge-vellorin { display: block; height: 0; overflow: hidden; } }
+@container (max-width: 15.35rem) { .xr-sep--badge-kestrelby { display: block; height: 0; overflow: hidden; } }
+@container (max-width: 25.2rem) { .xr-sep--headline-kestrelby { display: block; height: 0; overflow: hidden; } }
+@container (max-width: 13.1rem) { .xr-sep--lock-vellorin { display: block; height: 0; overflow: hidden; } }
+@container (max-width: 18.3rem) { .xr-sep--lock-kestrelby { display: block; height: 0; overflow: hidden; } }
+@container (max-width: 14.75rem) { .xr-sep--engine { display: block; height: 0; overflow: hidden; } }
+@container (max-width: 16rem) { .xr-sep--csv { display: block; height: 0; overflow: hidden; } }
 .xr-lines { margin: 0; padding: 10px 0; list-style: none; border-top: 1px dashed #B9B0A2; border-bottom: 1px dashed #B9B0A2; display: grid; gap: 4px; }
 .xr-lines li, .xr-totals div { display: flex; justify-content: space-between; gap: 12px; }
 .xr-lines li.is-flagged { color: #A33413; font-weight: 600; }

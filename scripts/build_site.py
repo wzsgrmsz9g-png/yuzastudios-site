@@ -162,8 +162,17 @@ RECEIPTS = {
 }
 
 
+def dot_line(value, fit):
+    """One line while it fits; below the .xr-sep--{fit} container width it breaks at the first dot, which hides."""
+    first, dot, rest = text(value).partition(' · ')
+    if not dot:
+        return first
+    return f'<span class="xr-pt">{first}</span><span class="xr-sep xr-sep--{fit}"> · </span><span class="xr-pt">{rest}</span>'
+
+
 def xray_fallback(key):
     r = RECEIPTS[key]
+    sub = dot_line(r['sub'], f'sub-{key}')
     flagged = ' class="is-flagged"'
     grand = ' class="grand"'
     lines = '\n'.join(
@@ -174,10 +183,10 @@ def xray_fallback(key):
         for i, (label, value) in enumerate(r['totals']))
     return f'''<div class="v3-fallback xr-fallback" data-v3-fallback>
         <div class="xr-bay">
-          <div class="xr-status"><span class="lock">{text(r["lock"])}</span><span>LOCAL SWIFTDATA · ZERO SERVERS</span></div>
+          <div class="xr-status"><span class="lock">{dot_line(r["lock"], f"lock-{key}")}</span><span>{dot_line("LOCAL SWIFTDATA · ZERO SERVERS", "engine")}</span></div>
           <div class="xr-paper" role="img" aria-label="Fictional {esc(r["merchant"])} thermal receipt, total {esc(r["total"])}">
             <div class="xr-merchant">{text(r["merchant"])}</div>
-            <div class="xr-meta">{text(r["sub"])}</div>
+            <div class="xr-meta">{sub}</div>
             <ul class="xr-lines">
 {lines}
             </ul>
@@ -188,7 +197,7 @@ def xray_fallback(key):
         </div>
         <div class="xr-out">
           <div class="xr-head">
-            <div><h3>{text(r["merchant"])}</h3><p>{text(r["sub"])}</p></div>
+            <div><h3>{text(r["merchant"])}</h3><p>{sub}</p></div>
             <div class="xr-total">{text(r["total"])}</div>
           </div>
           <dl class="xr-metrics">
@@ -197,12 +206,12 @@ def xray_fallback(key):
             <div><dt>Category</dt><dd>{text(r["category"])}</dd></div>
           </dl>
           <div class="xr-alert">
-            <span class="badge">{text(r["badge"])}</span>
-            <p class="headline">{text(r["headline"])}</p>
+            <span class="badge">{dot_line(r["badge"], f"badge-{key}")}</span>
+            <p class="headline">{dot_line(r["headline"], f"headline-{key}")}</p>
             <p class="detail">{text(r["detail"])}</p>
           </div>
           <div class="xr-csv">
-            <div class="bar"><span>EXTRACTED CSV · INCLUDED FREE</span></div>
+            <div class="bar"><span>{dot_line("EXTRACTED CSV · INCLUDED FREE", "csv")}</span></div>
             <pre><span class="head">{text(r["csv"][0])}</span><span>{text(r["csv"][1])}</span></pre>
           </div>
         </div>
