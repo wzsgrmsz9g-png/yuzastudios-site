@@ -18,6 +18,6 @@
 <h2>The parent check</h2>
 <p>Some things in Swirlbud need a grown-up: buying, restoring, sharing, saving to Photos, settings, deleting, and links out of the app. To do these, you hold a button for 3 seconds and then answer a simple sum. It keeps those actions away from young children; it isn't a lock or a way of proving age.</p>
 <h2>Camera or photos not working</h2>
-<p>Swirlbud asks permission before it uses the camera or your photo library. If you said no, you can turn access back on: open the Settings app and find Swirlbud.</p>
+<p>Swirlbud asks permission before it uses the camera. You pick photos in Apple's own photo picker, so Swirlbud gets only the photos you choose. If you said no, you can turn access back on: open the Settings app and find Swirlbud.</p>
 <h2>Deleting pictures</h2>
-<p>A parent can delete a book, a picture or an album page, after the parent check and a confirmation. Deleting does not give back one of your first 3 photos. To remove everything Swirlbud keeps on your device, delete the app. Pictures you already saved to Photos or shared are not removed.</p>
+<p>A parent can delete a book or a picture after the parent check and a confirmation, or an album page after the parent check. Deleting does not give back one of your first 3 photos. To remove your photos, pictures, books and settings, delete the app. The count of free photos used stays on your device, even if you install Swirlbud again. Pictures you already saved to Photos or shared are not removed.</p>
