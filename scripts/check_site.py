@@ -801,7 +801,7 @@ def check_studio(module, pages):
         for token in ("document.cookie", "localStorage", "sessionStorage", "indexedDB", "sendBeacon", "fetch(", "XMLHttpRequest", "gtag", "https://", "http://"):
             if token in js.replace("http://www.w3.org/2000/svg", ""):
                 fail(f"{bundle}.js contains {token}")
-    for path in ("assets/apps/icons/bytekin.webp", "assets/apps/forge/watch-active-set.webp",
+    for path in ("assets/apps/icons/new-game.webp", "assets/apps/forge/watch-active-set.webp",
                  "assets/apps/forge/watch-rest-ring.webp", "assets/apps/forge/watch-workout-done.webp",
                  "assets/apps/icons/receiptly.webp"):
         if not (ROOT / path).exists():
@@ -831,8 +831,8 @@ def check_studio(module, pages):
             if "does not hide prices" in page_text or "Share Gift PDF" not in page_text:
                 fail(f"{path} missing 1.3.1 Share Gift PDF wording or retains outdated 1.3 PDF caveat")
     home = (ROOT / "index.html").read_text()
-    if "chroma-clear.webp" in home or "bytekin.webp" not in home or "An original game in development at Yuza Studios." not in home:
-        fail("homepage lab ledger must show the Bytekin teaser instead of ChromaClear")
+    if "chroma-clear.webp" in home or "new-game.webp" not in home or "<h3>A new game</h3>" not in home or "An original game in development at Yuza Studios." not in home:
+        fail("homepage lab ledger must show the new game teaser instead of ChromaClear")
     # Little Atlas is not out: name and "Coming soon" only, with no feature promise outside its privacy policy.
     for rel in ("index.html", "littleatlas/index.html", "littleatlas/support/index.html", "llms.txt"):
         if re.search(r"nursing|playground|family.friendly", (ROOT / rel).read_text(), re.I):

@@ -26,7 +26,9 @@ LAB = {
 PRELAUNCH = ('forge/', 'forge/offline-workout-tracker/', 'forge/free-apple-watch-workout-tracker/')
 # Sitemap dates: routes changed in Flagship v3 (bump to the deploy date at release).
 V3_LASTMOD = '2026-12-22'
-# Swirlbud wording fix: sitemap date for /, /swirlbud/ and /swirlbud/privacy/. Match to the publish day.
+# Home page: sitemap date for /. Match to the publish day.
+HOME_DATE = '2026-12-25'
+# Swirlbud wording fix: sitemap date for /littleatlas/, /swirlbud/ and /swirlbud/privacy/. Match to the publish day.
 SB_WORDING_DATE = '2026-12-24'
 V3_ROUTES = {'', 'pocketslip/', 'swirlbud/', 'cantotalk/', 'littleatlas/', *PRELAUNCH}
 
@@ -550,7 +552,9 @@ def build(dest):
     routes.extend(PRELAUNCH[1:])
     entries = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path in routes:
-        if path in ('', 'littleatlas/', 'swirlbud/', 'swirlbud/privacy/'):
+        if path == '':
+            modified = HOME_DATE
+        elif path in ('littleatlas/', 'swirlbud/', 'swirlbud/privacy/'):
             modified = SB_WORDING_DATE
         elif path.startswith('receiptly/'):
             modified = '2026-10-15'

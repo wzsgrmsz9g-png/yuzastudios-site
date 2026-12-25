@@ -36,7 +36,7 @@
   - [Free Apple Watch workout tracker guide](https://yuzastudios.com/forge/free-apple-watch-workout-tracker/): Log barbell and dumbbell sets, run rest timers with wrist haptics, and sync to iPhone and Apple Health with Forge Strength's 100% free Apple Watch companion.
 - [CantoTalk](https://yuzastudios.com/cantotalk/): Practice everyday Hong Kong Cantonese offline on iPhone and iPad with Jyutping, built-in iOS Hong Kong system voice, and on-device recording. Planned for regions outside Mainland China. Data Not Collected.
 - [Little Atlas](https://yuzastudios.com/littleatlas/): Coming soon.
-- Bytekin: An original game in development at Yuza Studios. Coming Soon.
+- A new game: An original game in development at Yuza Studios. Coming Soon.
 
 ## Studio and support
 
