@@ -16,7 +16,7 @@
 </ul>
 <h2>Other information kept on your device</h2>
 <ul>
-  <li>If a parent adds a child's first name in the Parent area, Swirlbud keeps it on the device and shows it on book covers. It is up to 12 characters, and a parent can change or remove it there.</li>
+  <li>If a parent adds a child's first name in the Parent area, Swirlbud keeps it on the device and shows it only there. It is up to 12 characters, and a parent can change or remove it there.</li>
   <li>Swirlbud also keeps settings (such as sound), tutorial progress, and a few simple counts it uses to decide when to ask whether you'd like to rate the app.</li>
   <li>None of this is sent to us.</li>
 </ul>
