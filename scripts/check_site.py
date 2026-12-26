@@ -530,6 +530,10 @@ def check_legal() -> None:
         "Effective date:</strong> 24 December 2026",
         "one-way code made from each email it saves or skips. For a saved receipt, the code is part of the receipt details, so it syncs with them if you turn on iCloud sync.",
         "Pocketslip then deletes that account's stored Keychain tokens from your iPhone and asks Google to revoke Pocketslip's access via <code>https://oauth2.googleapis.com/revoke</code>.",
+        "Pocketslip also keeps the one-way codes in a list on your iPhone. Deleting a single receipt leaves its code there, so the same email isn't imported again. Disconnecting a Gmail account clears its codes from the list, and Settings › Delete all receipts clears the whole list. If Gmail is still connected, the next check can then import recent receipts again, so disconnect Gmail first if you don't want that.",
+        '(see <a href="#deleting-your-data">Deleting your data</a>).</p><p>',
+        '(see <a href="#deleting-your-data">Deleting your data</a>).</li>',
+        '<h2 id="deleting-your-data" style="scroll-margin-top:',  # Keeps the heading below the fixed top bar.
         "Pocketslip (formerly called Receiptly) is published by YuZa Studio, the studio name of Clay Cavanagh (the App Store seller).",
         "Pocketslip reads your receipts <strong>on your iPhone</strong>.",
         "Pocketslip Pro subscriptions and Lifetime purchases are not shared through Family Sharing.",
@@ -765,7 +769,7 @@ def check_guide(rel: str, text: str, parser: PageParser) -> None:
 # Frozen verification routes, their original styles/script and the reviewed guide data.
 PINNED = {
     "receiptly/index.html": "226c5257efa9f9425fb170c163e1ad7f08e48bf0a9c3fb75783c283f34975c2d",
-    "receiptly/privacy/index.html": "74539c041efa6d413ba2dad66b17c183779a60a26191fd27b43796a456ae10b0",
+    "receiptly/privacy/index.html": "7f5b751e8d2e2ba287277ea5ca5f946ed3489dd04064c35eb43259cbda5dc665",
     "receiptly/support/index.html": "948d0c237ab03fea671b3d008338d1dd7238addbc04e586f5077858aa9c763d5",
     "google94a97da9f76f3a51.html": "1c9a7b0c7feade5d70564381f245772d42969864ce216391997d104058ff2073",
     "data/pocketslip-guides.json": "fc7bcee29ff5e628a4acea9f2feca1accf8116311ebaa08d5a9c487a508fc83e",
