@@ -26,6 +26,8 @@ LAB = {
 PRELAUNCH = ('forge/', 'forge/offline-workout-tracker/', 'forge/free-apple-watch-workout-tracker/')
 # Sitemap dates: routes changed in Flagship v3 (bump to the deploy date at release).
 V3_LASTMOD = '2026-12-22'
+# Pocketslip privacy policy, both addresses: sitemap date. Match to the effective date on the pages.
+PS_PRIVACY_DATE = '2026-12-24'
 # Home page: sitemap date for /. Match to the publish day.
 HOME_DATE = '2026-12-25'
 # Swirlbud wording fix: sitemap date for /littleatlas/, /swirlbud/ and /swirlbud/privacy/. Match to the publish day.
@@ -566,6 +568,8 @@ def build(dest):
             modified = V3_LASTMOD
         else:
             modified = '2026-12-19'
+        if path in ('pocketslip/privacy/', 'receiptly/privacy/'):
+            modified = PS_PRIVACY_DATE
         entries.append(f'  <url><loc>{HOST}{path}</loc><lastmod>{modified}</lastmod></url>')
     write(dest / 'sitemap.xml', '\n'.join(entries + ['</urlset>']))
 
