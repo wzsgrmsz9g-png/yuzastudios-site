@@ -617,27 +617,33 @@ def check_privacy_words(module) -> None:
         fail("privacy/index.html must name the owner and say who is in charge of personal information")
         return
     contact = ("Yuza Studios is responsible for this policy, and its owner is in charge of protecting personal "
-               "information. The <a href=\"/privacy/\">main privacy page</a> names the owner. For privacy questions or "
+               "information. The <a href=\"/privacy/#contact\">main privacy page</a> names the owner. For privacy questions or "
                "requests, email <a href=\"mailto:support@yuzastudios.com\">support@yuzastudios.com</a>.").replace("OWNER", owner[1])
-    email = ("If you email us, we receive what you choose to send, such as your email address and your message. "
-             "We use it only to answer you, to fix what you tell us about and, if you write about working together, to "
-             "follow up with you. Our legal reason is our legitimate interest in answering and working with people who "
-             "write to us. You don't have to email us, but without your address we can't reply. The companies that run "
-             "our email, and the tools we use to sort, track and answer it, handle your message for us. They may store "
-             "it outside your country, including in the United States. At least once a year we go through old messages "
-             "and our records of them, and delete what we no longer need for this. You can ask to see, get a copy of, "
-             "correct or delete what you sent us, or ask us to stop using it. Just email us. If you ask us to delete "
-             "it, we delete your message and our records of it. Traces may stay longer in the history of the tools we "
-             "use. You can also complain to the privacy authority where you live.")
+    email = ("If you email us, we receive what you choose to send, such as your email address and your message.",
+             ("We use it only to answer you, to fix what you tell us about and, if you write about working together, to "
+              "follow up with you. Our legal reason is our legitimate interest in answering and working with people who "
+              "write to us. You don't have to email us, but without your address we can't reply."),
+             ("The companies that run our email, and the tools we use to sort, track and answer it, handle your message "
+              "for us. They may store it outside your country, including in the United States."),
+             ("At least once a year we go through old messages and our records of them, and delete what we no longer "
+              "need for this."),
+             ("You can ask to see, get a copy of, correct or delete what you sent us, or ask us to stop using it. Just "
+              "email us. If you ask us to delete it, we delete your message and our records of it. Traces may stay "
+              "longer in the history of the tools we use."),
+             "You can also complain to the privacy authority where you live.")
+    paragraphs = "\n".join(f"<p>{part}</p>" for part in email)
+    child = "Please don't send photos of your child."
+    children = ("If you think a child has sent us personal information, email us and we will delete the message and our "
+                "records of it. \"Contacting us and your rights\" below says more.</p>")
     website = "We use these connection details only to show {}, keep it safe and see in total how it is used. That is our legitimate interest.</p>"
     deleting = ("<li><strong>Deleting the app</strong> "
                 "removes its receipts, pictures and settings from your iPhone, but not any copy in your iCloud. iOS can "
                 "keep the sign-in of a connected email account, so disconnect the account in Pocketslip before you delete "
                 "the app. You can also remove Pocketslip's access in the settings of that email account.</li>")
     expected = {
-        "privacy": (f"<h2>If you email us</h2>\n<p>{email}</p>", website.format("the site")),
+        "privacy": ('<h2 id="contact" style="scroll-margin-top:6rem">Contact</h2>', f"<h2>If you email us</h2>\n{paragraphs}\n", website.format("the site")),
         "swirlbud/privacy": (f"<h2>Contacting us and your rights</h2>\n<p>{contact}</p>",
-                             f"<p>{email} Please don't send photos of your child.</p>", website.format("this page")),
+                             f"{paragraphs.replace(email[0], f'{email[0]} {child}')}\n<h2>", children, website.format("this page")),
         "pocketslip/privacy": (deleting,),
         "receiptly/privacy": (deleting,),
     }
@@ -645,7 +651,8 @@ def check_privacy_words(module) -> None:
         for bit in bits:
             if pages[slug].count(bit) != 1:
                 fail(f"{slug}/ must hold once: {bit[:90]}")
-        for old in ("removes all of its data", "We use it only to reply to you", "We keep it only as long as we need it"):
+        for old in ("removes all of its data", "We use it only to reply to you", "We keep it only as long as we need it",
+                    "email us and we will delete it."):
             if old in pages[slug]:
                 fail(f"{slug}/ holds an old sentence: {old}")
         # The date people read is the date in the site map.
