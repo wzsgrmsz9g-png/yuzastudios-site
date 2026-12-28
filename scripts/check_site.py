@@ -464,7 +464,7 @@ def check_html(pages: list[Path]) -> None:
             seller_allowed = rel in ("privacy/index.html", "pocketslip/privacy/index.html") or rel.endswith("support/index.html")
             if not seller_allowed and re.search(r"Clay Cavanagh|\bClay\b", text, re.I):
                 fail(f"{rel} contains founder personal name outside permitted legal/support pages")
-            if rel == "privacy/index.html" and "These policies are provided by Clay Cavanagh, operating as Yuza Studios (the developer listed on the App Store)." not in text:
+            if rel == "privacy/index.html" and "These policies are provided by Clay Cavanagh, operating as Yuza Studios (the developer listed on the App Store), who as owner is also in charge of protecting personal information." not in text:
                 fail(f"{rel} missing trimmed App Store seller attribution line")
         og_path = {"pocketslip/index.html": "assets/apps/pocketslip/pocketslip-share.png",
                    "swirlbud/index.html": "assets/swirlbud/swirlbud-share.png"}.get(rel, "og-image.png")
@@ -526,8 +526,8 @@ def check_legal() -> None:
         "upload progress or recordings",
     ]
     receipt_bits = [
-        # Pocketslip web privacy policy, 26 December 2026 (Google Workspace disclosures).
-        "Effective date:</strong> 26 December 2026",
+        # Pocketslip web privacy policy, 28 December 2026 (Google Workspace disclosures).
+        "Effective date:</strong> 28 December 2026",
         "one-way code made from each email it saves or skips. For a saved receipt, the code is part of the receipt details, so it syncs with them if you turn on iCloud sync.",
         "Pocketslip then deletes that account's stored Keychain tokens from your iPhone and asks Google to revoke Pocketslip's access via <code>https://oauth2.googleapis.com/revoke</code>.",
         "Pocketslip also keeps the one-way codes in a list on your iPhone. Deleting a single receipt leaves its code there, so the same email isn't imported again. Disconnecting a Gmail account clears its codes from the list, and Settings › Delete all receipts clears the whole list. If Gmail is still connected, the next check can then import recent receipts again, so disconnect Gmail first if you don't want that.",
@@ -605,6 +605,56 @@ def check_legal() -> None:
     for bit in support_bits:
         if bit not in support:
             fail(f"studio support missing: {bit}")
+
+
+def check_privacy_words(module) -> None:
+    """Contact, email and website words on the main and Swirlbud privacy pages, and what stays when Pocketslip is deleted."""
+    pages = {slug: (ROOT / slug / "index.html").read_text(encoding="utf-8")
+             for slug in ("privacy", "swirlbud/privacy", "pocketslip/privacy", "receiptly/privacy")}
+    owner = re.search(r"These policies are provided by (\w+ \w+), operating as Yuza Studios \(the developer listed on the App Store\), "
+                      r"who as owner is also in charge of protecting personal information\.</p>", pages["privacy"])
+    if not owner:
+        fail("privacy/index.html must name the owner and say who is in charge of personal information")
+        return
+    contact = ("Yuza Studios is responsible for this policy, and its owner is in charge of protecting personal "
+               "information. The <a href=\"/privacy/\">main privacy page</a> names the owner. For privacy questions or "
+               "requests, email <a href=\"mailto:support@yuzastudios.com\">support@yuzastudios.com</a>.").replace("OWNER", owner[1])
+    email = ("If you email us, we receive what you choose to send, such as your email address and your message. "
+             "We use it only to answer you, to fix what you tell us about and, if you write about working together, to "
+             "follow up with you. Our legal reason is our legitimate interest in answering and working with people who "
+             "write to us. You don't have to email us, but without your address we can't reply. The companies that run "
+             "our email, and the tools we use to sort, track and answer it, handle your message for us. They may store "
+             "it outside your country, including in the United States. At least once a year we go through old messages "
+             "and our records of them, and delete what we no longer need for this. You can ask to see, get a copy of, "
+             "correct or delete what you sent us, or ask us to stop using it. Just email us. If you ask us to delete "
+             "it, we delete your message and our records of it. Traces may stay longer in the history of the tools we "
+             "use. You can also complain to the privacy authority where you live.")
+    website = "We use these connection details only to show {}, keep it safe and see in total how it is used. That is our legitimate interest.</p>"
+    deleting = ("<li><strong>Deleting the app</strong> "
+                "removes its receipts, pictures and settings from your iPhone, but not any copy in your iCloud. iOS can "
+                "keep the sign-in of a connected email account, so disconnect the account in Pocketslip before you delete "
+                "the app. You can also remove Pocketslip's access in the settings of that email account.</li>")
+    expected = {
+        "privacy": (f"<h2>If you email us</h2>\n<p>{email}</p>", website.format("the site")),
+        "swirlbud/privacy": (f"<h2>Contacting us and your rights</h2>\n<p>{contact}</p>",
+                             f"<p>{email} Please don't send photos of your child.</p>", website.format("this page")),
+        "pocketslip/privacy": (deleting,),
+        "receiptly/privacy": (deleting,),
+    }
+    for slug, bits in expected.items():
+        for bit in bits:
+            if pages[slug].count(bit) != 1:
+                fail(f"{slug}/ must hold once: {bit[:90]}")
+        for old in ("removes all of its data", "We use it only to reply to you", "We keep it only as long as we need it"):
+            if old in pages[slug]:
+                fail(f"{slug}/ holds an old sentence: {old}")
+        # The date people read is the date in the site map.
+        iso = module.PRIVACY_WORDS_DATE if slug in ("privacy", "swirlbud/privacy") else module.PS_PRIVACY_DATE
+        day = f"{int(iso[8:])} {('January February March April May June July August September October November December').split()[int(iso[5:7]) - 1]} {iso[:4]}"
+        if re.findall(r"Effective date:(?:</strong>)? ([^<]+)<", pages[slug]) != [day]:
+            fail(f"{slug}/ must show one effective date, {day}")
+        if f"<loc>{module.HOST}{slug}/</loc><lastmod>{iso}</lastmod>" not in (ROOT / "sitemap.xml").read_text(encoding="utf-8"):
+            fail(f"sitemap.xml must give {slug}/ the day {iso}")
 
 
 def check_deploy_files() -> None:
@@ -769,7 +819,7 @@ def check_guide(rel: str, text: str, parser: PageParser) -> None:
 # Frozen verification routes, their original styles/script and the reviewed guide data.
 PINNED = {
     "receiptly/index.html": "226c5257efa9f9425fb170c163e1ad7f08e48bf0a9c3fb75783c283f34975c2d",
-    "receiptly/privacy/index.html": "a6ab7126d1ec5f1eacdb69322473ebd853fac8afb3347752d2ef57b6d0913915",
+    "receiptly/privacy/index.html": "0931290e675a3946ee738f74821fc36a921b521a74c72c0ae66a0763115b469b",
     "receiptly/support/index.html": "948d0c237ab03fea671b3d008338d1dd7238addbc04e586f5077858aa9c763d5",
     "google94a97da9f76f3a51.html": "1c9a7b0c7feade5d70564381f245772d42969864ce216391997d104058ff2073",
     "data/pocketslip-guides.json": "fc7bcee29ff5e628a4acea9f2feca1accf8116311ebaa08d5a9c487a508fc83e",
@@ -779,6 +829,7 @@ PINNED = {
 
 
 def check_studio(module, pages):
+    check_privacy_words(module)
     for path, digest in PINNED.items():
         if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
             fail(f"protected content changed: {path}")
