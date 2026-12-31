@@ -666,6 +666,7 @@ def check_privacy_words(module) -> None:
     for slug in ("pocketslip/privacy", "receiptly/privacy"):
         for bit in (
             "version 1.3.2 or earlier can also show the email's sender",
+            "For each receipt it saves from Outlook, Pocketslip keeps the receipt details and a receipt picture on your iPhone. If the same receipt is already in Pocketslip without a picture, for example because you pasted or shared it, Pocketslip adds a picture made from the matching Outlook email to that receipt.",
             "Pocketslip draws the picture from the text of the email, which can include personal details such as your name, home address, email address or the last digits of a card. It doesn't use PDFs or images attached to Outlook emails.",
             "and receipt pictures made from emails stay out of iCloud sync and iCloud Backup. One exception: the recent checks list, which can show Outlook subject lines, doesn't sync but can be part of a backup of your iPhone, including iCloud Backup.",
             "When you delete receipts, Pocketslip deletes its temporary CSV receipt lists, summary PDFs, single-receipt PDFs and Pocketslip files. Other temporary files, such as line-item lists, accountant packs and trip reports, can stay on your iPhone until iOS removes them.",
@@ -845,7 +846,7 @@ def check_guide(rel: str, text: str, parser: PageParser) -> None:
 # Frozen verification routes, their original styles/script and the reviewed guide data.
 PINNED = {
     "receiptly/index.html": "226c5257efa9f9425fb170c163e1ad7f08e48bf0a9c3fb75783c283f34975c2d",
-    "receiptly/privacy/index.html": "d53776d6f45700946c6e72256bc7a88298ce1f3d88905e8836a96eb40c274adf",
+    "receiptly/privacy/index.html": "be441fa2f53b9d57e73c1a03e28a3258e95a441b8226d6d8249dc6156330d041",
     "receiptly/support/index.html": "948d0c237ab03fea671b3d008338d1dd7238addbc04e586f5077858aa9c763d5",
     "google94a97da9f76f3a51.html": "1c9a7b0c7feade5d70564381f245772d42969864ce216391997d104058ff2073",
     "data/pocketslip-guides.json": "fc7bcee29ff5e628a4acea9f2feca1accf8116311ebaa08d5a9c487a508fc83e",
