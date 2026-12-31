@@ -22,19 +22,21 @@ LAB = {
     'chromaclear': ('ChromaClear', 'ChromaClear | Coming soon from Yuza Studios',
                     'A bright, satisfying color-matching puzzle game.'),
 }
-# Pre-launch Forge Strength pages: no store links until READY_FOR_SALE.
-PRELAUNCH = ('forge/', 'forge/offline-workout-tracker/', 'forge/free-apple-watch-workout-tracker/')
+# Forge Strength 1.3.1 flagship hub + guide routes.
+FORGE_ROUTES = ('forge/', 'forge/offline-workout-tracker/', 'forge/free-apple-watch-workout-tracker/')
 # Sitemap dates: routes changed in Flagship v3 (bump to the deploy date at release).
 V3_LASTMOD = '2026-12-22'
 # Pocketslip privacy policy, both addresses: sitemap date. Match to the effective date on the pages.
 PS_PRIVACY_DATE = '2026-12-28'
 # Main and Swirlbud privacy pages: sitemap date. Match to the effective date on the pages.
 PRIVACY_WORDS_DATE = '2026-12-28'
+# Forge Strength 1.3.1 global launch: sitemap date for /, /forge/* pages and /forge/privacy/. Bump if go-live moves to Jan 1.
+FORGE_LAUNCH_DATE = '2026-12-31'
 # Home page: sitemap date for /. Match to the publish day.
-HOME_DATE = '2026-12-25'
+HOME_DATE = FORGE_LAUNCH_DATE
 # Swirlbud wording fix: sitemap date for /littleatlas/, /swirlbud/ and /swirlbud/privacy/. Match to the publish day.
 SB_WORDING_DATE = '2026-12-24'
-V3_ROUTES = {'', 'pocketslip/', 'swirlbud/', 'cantotalk/', 'littleatlas/', *PRELAUNCH}
+V3_ROUTES = {'', 'pocketslip/', 'swirlbud/', 'cantotalk/', 'littleatlas/', *FORGE_ROUTES}
 
 
 def esc(text):
@@ -101,6 +103,7 @@ def apple_id(slug):
 
 PS_STORE = f'https://apps.apple.com/app/apple-store/id{apple_id("pocketslip")}?pt=119193405&ct=yuzastudios-web&mt=8'
 SB_STORE = f'https://apps.apple.com/app/id{apple_id("swirlbud")}'
+FG_STORE = f'https://apps.apple.com/app/id{apple_id("forge")}'
 
 
 def compact_path(match):
@@ -346,7 +349,7 @@ def flagship(dest, route, cfg):
     if route == 'swirlbud/':
         share_image = 'assets/swirlbud/swirlbud-share.png'
     body = partial(cfg['tpl'])
-    for key, value in (('{{root}}', root), ('{{ps_store}}', esc(PS_STORE)), ('{{sb_store}}', SB_STORE),
+    for key, value in (('{{root}}', root), ('{{ps_store}}', esc(PS_STORE)), ('{{sb_store}}', SB_STORE), ('{{fg_store}}', FG_STORE),
                        ('{{faq}}', faq(route) if '{{faq}}' in body else ''),
                        ('{{xray:vellorin}}', xray_fallback('vellorin')), ('{{xray:kestrelby}}', xray_fallback('kestrelby'))):
         body = body.replace(key, value)
@@ -553,11 +556,13 @@ def build(dest):
     for slug in ('forge', 'cantotalk', 'littleatlas', 'pocketslip', 'receiptly', 'chromaclear', 'swirlbud'):
         routes.extend(slug + '/' + sub for sub in ('', 'privacy/', 'support/'))
     routes.extend(f'pocketslip/{slug}/' for slug in GUIDES)
-    routes.extend(PRELAUNCH[1:])
+    routes.extend(FORGE_ROUTES[1:])
     entries = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path in routes:
         if path == '':
             modified = HOME_DATE
+        elif path in (*FORGE_ROUTES, 'forge/privacy/'):
+            modified = FORGE_LAUNCH_DATE
         elif path in ('littleatlas/', 'swirlbud/', 'swirlbud/privacy/'):
             modified = SB_WORDING_DATE
         elif path.startswith('receiptly/'):

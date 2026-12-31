@@ -25,8 +25,9 @@ FLAGSHIP = {
 }
 # Flagship pages that mount the v3 interactive instruments (js/v3-instruments.js + css/v3-instruments.css).
 INSTRUMENTED = {"index.html", "pocketslip/index.html", "swirlbud/index.html", "forge/index.html"}
-# Pre-launch Forge Strength pages: coming soon, no store links or downloadUrl until READY_FOR_SALE.
-PRELAUNCH = ("forge/index.html", "forge/offline-workout-tracker/index.html", "forge/free-apple-watch-workout-tracker/index.html")
+# Live Forge Strength 1.3.1 pages (hub + 2 guides).
+FORGE_PAGES = ("forge/index.html", "forge/offline-workout-tracker/index.html", "forge/free-apple-watch-workout-tracker/index.html")
+FORGE_STORE = "https://apps.apple.com/app/id6816285160"
 SWIRLBUD_STORE = "https://apps.apple.com/app/id6820383163"
 FORGE_BANNED = re.compile(
     r"\b(?:AI|Smart|Algorithm|Coach|Ready|Readiness|HRV|Epley|Rogue|Eleiko|Garmin|Whoop|freeweek)\b|recovery score|"
@@ -278,7 +279,7 @@ def check_pages() -> list[Path]:
         ROOT / ".github" / "workflows" / "pages.yml",
     ]
     expected.extend(ROOT / rel for rel in GUIDE_CAMPAIGNS)
-    expected.extend(ROOT / rel for rel in PRELAUNCH[1:])
+    expected.extend(ROOT / rel for rel in FORGE_PAGES[1:])
     for slug in slugs:
         expected.append(ROOT / slug / "index.html")
         expected.append(ROOT / slug / "privacy" / "index.html")
@@ -500,17 +501,20 @@ def check_legal() -> None:
     support = (ROOT / "support" / "index.html").read_text(encoding="utf-8")
 
     forge_bits = [
-        "Effective date:</strong> 12 December 2026",
+        "Effective date:</strong> 31 December 2026",
         "Workout plans, set logs, drafts, equipment preferences and weekly goals",
         "Optional JSON backups you export yourself (unencrypted — store them privately)",
         "sync plan <em>templates</em> only — not set logs or sensor readings",
-        "auto-renewable subscriptions (Forge Plus Monthly, and Forge Plus Yearly with a 7-day free trial for eligible new subscribers)",
+        "auto-renewable subscriptions (Forge Plus Monthly, and Forge Plus Yearly with a 7-day free trial where available for eligible new subscribers)",
+        "before the end of the current period or any free trial in Apple Account Settings",
         "Forge Plus Lifetime; Family Sharing is not included",
         "All purchases and subscriptions are processed and managed by Apple through the App Store.",
         "Apple’s StoreKit",
         "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
         "does not use advertising identifiers",
         "Forge is not directed at children under 13.",
+        '<p>Where the law requires it, Forge Strength asks Apple for your age group, such as "under 13" or "18 or over". It does not get your birth date. Forge Strength does not store the answer or send it to us, and the app works the same for everyone.</p>',
+        'See our <a href="/privacy/">Yuza Studios Privacy Policy</a> for how we handle support emails and your deletion rights.',
         "Apple Health records remain under your control",
         "Yuza Studios",
     ]
@@ -768,13 +772,11 @@ def check_flagship_schema(rel: str, text: str, parser: PageParser) -> None:
             store = main["downloadUrl"]
             if not any(href.split("?")[0] == store for href in parser.hrefs):
                 fail(f"{rel} download URL differs from store link")
-        if rel in PRELAUNCH:
-            if {"downloadUrl", "installUrl"} & set(main):
-                fail(f"{rel} pre-launch JSON-LD must omit downloadUrl and installUrl")
+        if rel in FORGE_PAGES:
             offers = main.get("offers")
             offer_list = offers if isinstance(offers, list) else ([offers] if isinstance(offers, dict) else [])
             if any(str(o.get("price", "")) != "0" for o in offer_list):
-                fail(f"{rel} pre-launch JSON-LD must only include Free Core price 0 offer")
+                fail(f"{rel} JSON-LD must only include Free Core price 0 offer")
         visible = visible_text(text)
         for node in nodes:
             if node["@type"] != "FAQPage":
@@ -871,18 +873,24 @@ def check_studio(module, pages):
         if not (ROOT / path).exists():
             fail(f"missing asset {path}")
     live = {slug for slug, app in module.APPS.items() if app["live"] and app["appleId"]}
-    if live != {"swirlbud", "pocketslip"}:
+    if live != {"swirlbud", "pocketslip", "forge"}:
         fail("unexpected live app list")
-    for rel in [f"{slug}/index.html" for slug in module.LAB] + list(PRELAUNCH):
+    for rel in [f"{slug}/index.html" for slug in module.LAB]:
         text = (ROOT / rel).read_text()
         if ("Coming soon" not in text or "apps.apple.com" in text or "$" in text
                 or "download-on-the-app-store" in text or "data-app-store-link" in text):
             fail(f"{rel} is not a coming-soon page")
-        if rel.startswith("forge/"):
-            if FORGE_BANNED.search(visible_text(text)) or "General workout logging only; not medical advice." not in text:
-                fail(f"{rel} Forge Strength 1.3 scope or banned term")
-            if re.search(r"\bForge\b(?! Strength| Plus| servers)", visible_text(text)):
-                fail(f"{rel} uses bare Forge instead of Forge Strength")
+    for rel in FORGE_PAGES:
+        text = (ROOT / rel).read_text()
+        vis = visible_text(text)
+        if "Coming soon" in vis or FORGE_STORE not in text:
+            fail(f"{rel} must link {FORGE_STORE} and omit Coming soon")
+        if "7-day free trial for" in vis or "(7-day trial)" in vis or "at launch." in vis:
+            fail(f"{rel} still contains unqualified 7-day trial or pre-launch copy")
+        if FORGE_BANNED.search(vis) or "General workout logging only; not medical advice." not in text:
+            fail(f"{rel} Forge Strength 1.3.1 scope or banned term")
+        if re.search(r"\bForge\b(?! Strength| Plus| servers)", vis):
+            fail(f"{rel} uses bare Forge instead of Forge Strength")
     if CANTOTALK_BANNED.search(visible_text((ROOT / "cantotalk/index.html").read_text())):
         fail("cantotalk claim sheet banned term")
     for path in ["index.html", "pocketslip/index.html", *GUIDE_CAMPAIGNS]:

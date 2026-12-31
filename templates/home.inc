@@ -183,7 +183,7 @@
         <a class="ledger-row" href="{{root}}forge/">
           <span class="app-icon app-icon--sm"><img src="{{root}}assets/apps/icons/forge.webp" width="48" height="48" loading="lazy" alt="Forge Strength app icon"></span>
           <div class="ledger-info"><h3>Forge Strength</h3><span class="app-url">yuzastudios.com/forge</span><p>Offline strength training log for iPhone with a 100% free Apple Watch companion. No account, no ads.</p></div>
-          <span class="ledger-end"><span class="pill">Coming soon</span><span class="ledger-arrow">Details <span aria-hidden="true">→</span></span></span>
+          <span class="ledger-end"><span class="pill pill-live">Live on App Store</span><span class="ledger-arrow">Details <span aria-hidden="true">→</span></span></span>
         </a>
       </li>
       <li>

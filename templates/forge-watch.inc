@@ -1,4 +1,4 @@
-<!-- FORGE STRENGTH GUIDE 2 · FREE APPLE WATCH WORKOUT TRACKER (COMING SOON: no store links) -->
+<!-- FORGE STRENGTH GUIDE 2 · FREE APPLE WATCH WORKOUT TRACKER -->
 <section class="hero hero--guide" aria-labelledby="guideHeading">
   <div class="container">
     <div class="reading">
@@ -8,9 +8,8 @@
           <strong>Forge Strength 1.3</strong>
           <span class="app-url">yuzastudios.com/forge · iPhone &amp; Apple Watch</span>
         </div>
-        <span class="pill">Coming soon to the App Store</span>
+        <a class="btn btn-primary btn-sm" href="{{fg_store}}">Download on the App Store</a>
       </div>
-      <!-- LAUNCH-DAY SWAP: <a class="btn btn-primary" data-app-store-link href="https://apps.apple.com/app/apple-store/id6816285160?pt=119193405&amp;ct=seo-forge-watch&amp;mt=8">Download Forge Strength Free on the App Store</a> -->
       <h1 class="h1 h1--guide" id="guideHeading">Log Strength Sets From Your Wrist With a 100% Free Apple Watch Companion</h1>
       <p class="lead">Built-in Apple Workouts tracks time, heart rate, and calories, but it does not log your sets, reps, or barbell weights. Forge Strength by Yuza Studios includes a 100% free Apple Watch companion so you can log every working set, feel a rest-end haptic tap, and sync straight to iPhone and Apple Health.</p>
     </div>
@@ -42,8 +41,7 @@
       </ol>
 
       <div class="disclosure">
-        <p>Coming soon to the App Store. Optional Forge Plus is available as Monthly, Yearly (with a 7-day free trial for eligible new subscribers), or one-time Lifetime (single Apple Account, Family Sharing not included). Subscriptions auto-renew unless canceled at least 24 hours before renewal in Apple Account Settings. App Store shows local currency at launch. Apple's Standard EULA applies. General workout logging only; not medical advice.</p>
-        <!-- LAUNCH-DAY PRICING SWAP: Optional Forge Plus is available as Monthly (US$4.99/mo), Yearly (US$29.99/yr with a 7-day free trial for eligible new subscribers), or one-time Lifetime (US$49.99, single Apple Account, Family Sharing not included). -->
+        <p>Optional Forge Plus is available as Monthly, Yearly (with a 7-day free trial where available for eligible new subscribers), or one-time Lifetime (single Apple Account, Family Sharing not included). Subscriptions auto-renew unless canceled at least 24 hours before renewal in Apple Account Settings. App Store shows local currency and final price before confirmation. Apple's Standard EULA applies. General workout logging only; not medical advice.</p>
         <p class="disclosure-actions"><a class="disclosure-link" href="../privacy/">Read the Forge Strength Privacy Policy <span aria-hidden="true">→</span></a></p>
       </div>
 

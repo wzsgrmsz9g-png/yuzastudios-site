@@ -5,7 +5,7 @@
     "height": 40
   },
   "apps": [
-    { "slug": "forge", "appleId": "6816285160", "live": false },
+    { "slug": "forge", "appleId": "6816285160", "live": true },
     { "slug": "cantotalk", "appleId": "6812961427", "live": false },
     { "slug": "littleatlas", "appleId": "6815871041", "live": false },
     { "slug": "pocketslip", "appleId": "6820168505", "live": true },
