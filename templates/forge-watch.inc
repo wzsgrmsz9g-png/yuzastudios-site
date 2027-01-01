@@ -20,12 +20,12 @@
   <div class="container">
     <article class="reading" aria-labelledby="guideHeading">
       <ul class="watch-strip">
-        <li><figure><div class="specimen specimen--watch"><img src="{{root}}assets/apps/forge/watch-active-set.webp" width="416" height="496" alt="Forge Strength 1.3 Apple Watch active set screen with fictional weight and reps"></div><figcaption>Active set</figcaption></figure></li>
-        <li><figure><div class="specimen specimen--watch"><img src="{{root}}assets/apps/forge/watch-rest-ring.webp" width="416" height="496" alt="Forge Strength 1.3 Apple Watch countdown rest timer ring"></div><figcaption>Rest ring</figcaption></figure></li>
-        <li><figure><div class="specimen specimen--watch"><img src="{{root}}assets/apps/forge/watch-workout-done.webp" width="416" height="496" alt="Forge Strength 1.3 Apple Watch workout complete summary with fictional totals"></div><figcaption>Workout done</figcaption></figure></li>
+        <li><figure><div class="specimen specimen--watch"><img src="{{root}}assets/apps/forge/watch-active-set.webp" width="416" height="496" alt="Forge Strength Apple Watch active set screen with fictional weight and reps"></div><figcaption>Active set</figcaption></figure></li>
+        <li><figure><div class="specimen specimen--watch"><img src="{{root}}assets/apps/forge/watch-rest-ring.webp" width="416" height="496" alt="Forge Strength Apple Watch countdown rest timer ring"></div><figcaption>Rest ring</figcaption></figure></li>
+        <li><figure><div class="specimen specimen--watch"><img src="{{root}}assets/apps/forge/watch-workout-done.webp" width="416" height="496" alt="Forge Strength Apple Watch workout complete summary with fictional totals"></div><figcaption>Workout done</figcaption></figure></li>
       </ul>
 
-      <h2 class="h2">What you can do free on Apple Watch in Forge Strength 1.3</h2>
+      <h2 class="h2">What you can do free on Apple Watch in Forge Strength</h2>
       <ul>
         <li><strong>Log weight and reps without reaching for your phone:</strong> Pick your workout plan on your wrist and check off working sets between lifts.</li>
         <li><strong>Countdown rest timer with rest-end haptic:</strong> Run your rest clock directly on Apple Watch and feel a clear wrist tap when it is time for the next set.</li>

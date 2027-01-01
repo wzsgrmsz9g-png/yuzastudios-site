@@ -326,6 +326,15 @@ body.theme-paper .h3 { font-family: var(--font-display); letter-spacing: -0.02em
 .app-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
 .app-strip .app-meta { display: grid; gap: 2px; }
 .app-strip .app-meta strong { font-size: 1rem; letter-spacing: -0.01em; }
+/* Forge pages, narrow screen with enlarged text only (em here is the reader's own text size; 320px at normal size is 20em).
+   The long button texts pushed the name strip past the right edge: they wrap now. */
+@media (max-width: 19.9em) {
+  body.theme-forge .hero-copy, body.theme-forge .hero .app-strip .app-meta { min-width: 0; }
+  body.theme-forge .hero .btn, body.theme-forge .hero .pill-status { white-space: normal; text-align: center; max-width: 100%; padding-block: 10px; line-height: 1.25; }
+  body.theme-forge .hero .h1:not(.h1--guide) { font-size: min(var(--text-h1), 20vw); }
+  body.theme-forge .hero .h1--guide { font-size: 16.2vw; }
+  body.theme-forge .hero .app-url, body.theme-forge footer a { overflow-wrap: anywhere; }
+}
 .truth-strip {
   display: flex; flex-wrap: wrap; margin: 4px 0 0; padding: 14px 0 0; list-style: none;
   border-top: 1px solid var(--hairline); gap: 8px 20px;

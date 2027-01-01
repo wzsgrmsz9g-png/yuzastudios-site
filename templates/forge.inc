@@ -22,10 +22,10 @@
     </div>
     <div class="forge-duo">
       <figure class="specimen">
-        <img src="{{root}}assets/apps/forge/01-log-every-set.webp" width="640" height="1391" fetchpriority="high" alt="Forge Strength 1.3 iPhone workout screen logging fictional barbell sets with weight and reps">
+        <img src="{{root}}assets/apps/forge/01-log-every-set.webp" width="640" height="1391" fetchpriority="high" alt="Forge Strength iPhone workout screen logging fictional barbell sets with weight and reps">
       </figure>
       <figure class="specimen specimen--watch">
-        <img src="{{root}}assets/apps/forge/watch-active-set.webp" width="416" height="496" alt="Forge Strength 1.3 Apple Watch active set screen logging a fictional working set">
+        <img src="{{root}}assets/apps/forge/watch-active-set.webp" width="416" height="496" alt="Forge Strength Apple Watch active set screen logging a fictional working set">
       </figure>
     </div>
   </div>
@@ -117,14 +117,14 @@
     <div class="section-head" data-v3-reveal>
       <div>
         <p class="kicker">100% Free Apple Watch Companion · No Watch Paywall</p>
-        <h2 class="h2" id="watchHeading">What you can do free on Apple Watch <em>in Forge Strength 1.3</em></h2>
+        <h2 class="h2" id="watchHeading">What you can do free on Apple Watch <em>in Forge Strength</em></h2>
       </div>
       <p class="lead">Every Apple Watch logging and rest-timer feature is included in the free tier with no subscription required.</p>
     </div>
     <ul class="watch-strip" data-v3-reveal>
-      <li><figure><div class="specimen specimen--watch"><img src="{{root}}assets/apps/forge/watch-active-set.webp" width="416" height="496" loading="lazy" alt="Forge Strength 1.3 Apple Watch active set screen with fictional weight and reps"></div><figcaption>Active set</figcaption></figure></li>
-      <li><figure><div class="specimen specimen--watch"><img src="{{root}}assets/apps/forge/watch-rest-ring.webp" width="416" height="496" loading="lazy" alt="Forge Strength 1.3 Apple Watch countdown rest timer ring"></div><figcaption>Rest ring</figcaption></figure></li>
-      <li><figure><div class="specimen specimen--watch"><img src="{{root}}assets/apps/forge/watch-workout-done.webp" width="416" height="496" loading="lazy" alt="Forge Strength 1.3 Apple Watch workout complete summary with fictional totals"></div><figcaption>Workout done</figcaption></figure></li>
+      <li><figure><div class="specimen specimen--watch"><img src="{{root}}assets/apps/forge/watch-active-set.webp" width="416" height="496" loading="lazy" alt="Forge Strength Apple Watch active set screen with fictional weight and reps"></div><figcaption>Active set</figcaption></figure></li>
+      <li><figure><div class="specimen specimen--watch"><img src="{{root}}assets/apps/forge/watch-rest-ring.webp" width="416" height="496" loading="lazy" alt="Forge Strength Apple Watch countdown rest timer ring"></div><figcaption>Rest ring</figcaption></figure></li>
+      <li><figure><div class="specimen specimen--watch"><img src="{{root}}assets/apps/forge/watch-workout-done.webp" width="416" height="496" loading="lazy" alt="Forge Strength Apple Watch workout complete summary with fictional totals"></div><figcaption>Workout done</figcaption></figure></li>
     </ul>
   </div>
 </section>
@@ -134,13 +134,13 @@
   <div class="container">
     <div class="section-head" data-v3-reveal>
       <div>
-        <p class="kicker">Core 1.3 Capabilities</p>
+        <p class="kicker">Core Capabilities</p>
         <h2 class="h2" id="tiersHeading">Free core logging and <em>a 100% free Apple Watch app.</em></h2>
       </div>
     </div>
     <div class="tiers" data-v3-reveal>
       <article class="tier" aria-labelledby="tierFree">
-        <span class="tier-tag">Free in Forge Strength 1.3</span>
+        <span class="tier-tag">Free in Forge Strength</span>
         <h3 id="tierFree">Free core</h3>
         <ul class="check-list">
           <li>Unlimited workout logging (your history is never deleted)</li>
@@ -152,7 +152,7 @@
         </ul>
       </article>
       <article class="tier tier--plus" aria-labelledby="tierPlus">
-        <span class="tier-tag">Optional Forge Plus (1.3)</span>
+        <span class="tier-tag">Optional Forge Plus</span>
         <h3 id="tierPlus">Forge Plus</h3>
         <ul class="check-list">
           <li>Unlimited custom workouts and training programs</li>
