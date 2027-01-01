@@ -165,11 +165,12 @@ p, li, dd { text-wrap: pretty; }
 ::selection { background: rgba(245, 184, 46, 0.32); color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip-link {
-  position: absolute; left: 16px; top: -60px; z-index: 200;
+  position: absolute; left: 16px; top: 0; z-index: 200; max-width: calc(100vw - 32px);
   padding: 12px 18px; border-radius: var(--radius-sm);
   background: var(--gold); color: #05070B; font-weight: 700;
+  transform: translateY(-120%); /* its own height, so enlarged text never shows a strip of it */
 }
-.skip-link:focus { top: 14px; }
+.skip-link:focus { top: 14px; transform: none; }
 main:focus { outline: none; }
 .container { width: 100%; max-width: calc(var(--container) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 .nowrap { white-space: nowrap; }
