@@ -5,7 +5,7 @@
       <div class="app-strip">
         <div class="app-icon app-icon--sm"><img src="{{root}}assets/apps/icons/forge.webp" width="48" height="48" fetchpriority="high" alt="Forge Strength app icon"></div>
         <div class="app-meta">
-          <strong>Forge Strength 1.3</strong>
+          <strong>Forge Strength</strong>
           <span class="app-url">yuzastudios.com/forge · iPhone &amp; Apple Watch</span>
         </div>
         <a class="btn btn-primary btn-sm" href="{{fg_store}}">Download on the App Store</a>

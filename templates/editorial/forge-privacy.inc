@@ -1,4 +1,5 @@
 <h1>Forge Strength — Privacy Policy</h1>
+<!-- RELEASE DAY, LAST STEP 2 of 2: set the effective date to the publish day, the same day as FORGE_LAUNCH_DATE in scripts/build_site.py. -->
 <p class="meta"><strong>Effective date:</strong> 31 December 2026<br>
 <strong>Contact:</strong> <a href="mailto:support@yuzastudios.com">support@yuzastudios.com</a></p>
 <h2>What Forge is</h2>
@@ -6,11 +7,12 @@
 <h2>Data Forge stores on your device</h2>
 <ul>
 <li>Workout plans, set logs, drafts, equipment preferences and weekly goals</li>
+<li>Heart rate and active energy totals from Apple Watch workouts, if you allow them</li>
 <li>Optional JSON backups you export yourself (unencrypted — store them privately)</li>
 </ul>
 <h2>Apple services Forge may use (with your permission)</h2>
 <ul>
-<li><strong>Apple Health:</strong> write completed strength workouts; optionally read Forge workouts to restore set-log history</li>
+<li><strong>Apple Health:</strong> on iPhone, save completed strength workouts and read Forge workouts to restore set-log history, both optional. On Apple Watch, save workouts, heart rate and active energy, and read heart rate and active energy to show them while you train</li>
 <li><strong>Apple Watch / WatchConnectivity:</strong> sync plans and completed sessions between phone and Watch</li>
 <li><strong>iCloud Key-Value Storage (opt-in):</strong> sync plan <em>templates</em> only — not set logs or sensor readings</li>
 </ul>
@@ -26,7 +28,7 @@
 <p>Where the law requires it, Forge Strength asks Apple for your age group, such as "under 13" or "18 or over". It does not get your birth date. Forge Strength does not store the answer or send it to us, and the app works the same for everyone.</p>
 <h2>Your choices</h2>
 <ul>
-<li>Deny Health access in iOS Settings at any time</li>
+<li>Deny Health access at any time. Without permission to save workouts to Apple Health, a workout cannot be started on Apple Watch; logging on iPhone still works</li>
 <li>Turn off iCloud plan sync in Forge Settings</li>
 <li>Export or delete local data by restoring an empty backup or deleting the app (uninstall removes on-device Forge files; Apple Health records remain under your control)</li>
 <li>Manage or cancel a Forge Plus subscription at any time in iOS Settings &gt; [your name] &gt; Subscriptions</li>

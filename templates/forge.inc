@@ -144,7 +144,7 @@
         <h3 id="tierFree">Free core</h3>
         <ul class="check-list">
           <li>Unlimited workout logging (your history is never deleted)</li>
-          <li>100% free Apple Watch companion (log weight and reps, countdown rest timer with rest-end haptic, automatic iPhone sync, optional Apple Health workout, heart-rate, and Activity rings sync)</li>
+          <li>100% free Apple Watch companion (log weight and reps, countdown rest timer with rest-end haptic, automatic iPhone sync, and workouts, heart rate, and active energy saved to Apple Health). Starting a workout on the watch needs permission to save workouts to Apple Health.</li>
           <li>122 built-in barbell, dumbbell, machine, and bodyweight exercises</li>
           <li>4-session Home Gym Muscle Builder (Upper/Lower A &amp; B), 3 starter plans, and up to 2 custom workouts</li>
           <li>Last-session reference, plain fixed-rule next-load hint, weekly totals, and your last 4 weeks of strength trend</li>

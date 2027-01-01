@@ -5,7 +5,7 @@
       <div class="app-strip">
         <div class="app-icon app-icon--sm"><img src="{{root}}assets/apps/icons/forge.webp" width="48" height="48" fetchpriority="high" alt="Forge Strength app icon"></div>
         <div class="app-meta">
-          <strong>Forge Strength 1.3</strong>
+          <strong>Forge Strength</strong>
           <span class="app-url">yuzastudios.com/forge · iPhone &amp; Apple Watch</span>
         </div>
         <a class="btn btn-primary btn-sm" href="{{fg_store}}">Download on the App Store</a>
@@ -29,7 +29,7 @@
       <ul>
         <li><strong>Log weight and reps without reaching for your phone:</strong> Pick your workout plan on your wrist and check off working sets between lifts.</li>
         <li><strong>Countdown rest timer with rest-end haptic:</strong> Run your rest clock directly on Apple Watch and feel a clear wrist tap when it is time for the next set.</li>
-        <li><strong>Automatic iPhone sync and optional Apple Health:</strong> Completed sessions transfer back to your iPhone logbook and save to Apple Health (workout duration, heart rate, and Activity rings) when you turn Apple Health sync on.</li>
+        <li><strong>Automatic iPhone sync and Apple Health:</strong> Completed sessions transfer back to your iPhone logbook and save to Apple Health, with heart rate and active energy if you allow them. Starting a workout on the watch needs permission to save workouts to Apple Health.</li>
         <li><strong>Zero Watch paywall:</strong> Every Apple Watch logging and rest-timer feature is included in the free tier with no subscription required.</li>
       </ul>
 

@@ -30,7 +30,8 @@ V3_LASTMOD = '2026-12-22'
 PS_PRIVACY_DATE = '2027-01-01'
 # Main and Swirlbud privacy pages: sitemap date. Match to the effective date on the pages.
 PRIVACY_WORDS_DATE = '2026-12-28'
-# Forge Strength 1.3.1 global launch: sitemap date for /, /forge/* pages and /forge/privacy/. Bump if go-live moves to Jan 1.
+# RELEASE DAY, LAST STEP 1 of 2: set this to the publish day. Forge Strength 1.3.1 sitemap date for /, /forge/* pages and /forge/privacy/.
+# RELEASE DAY, LAST STEP 2 of 2: the same day as "Effective date" in templates/editorial/forge-privacy.inc. Then build and check again.
 FORGE_LAUNCH_DATE = '2026-12-31'
 # Home page: sitemap date for /. Match to the publish day.
 HOME_DATE = FORGE_LAUNCH_DATE
