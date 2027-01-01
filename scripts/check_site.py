@@ -501,7 +501,7 @@ def check_legal() -> None:
     support = (ROOT / "support" / "index.html").read_text(encoding="utf-8")
 
     forge_bits = [
-        "Effective date:</strong> 31 December 2026",
+        "Effective date:</strong> 1 January 2027",
         "Workout plans, set logs, drafts, equipment preferences and weekly goals",
         "Optional JSON backups you export yourself (unencrypted — store them privately)",
         "sync plan <em>templates</em> only — not set logs or sensor readings",

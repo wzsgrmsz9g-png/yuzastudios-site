@@ -1,6 +1,6 @@
 <h1>Forge Strength — Privacy Policy</h1>
 <!-- RELEASE DAY, LAST STEP 2 of 2: set the effective date to the publish day, the same day as FORGE_LAUNCH_DATE in scripts/build_site.py. -->
-<p class="meta"><strong>Effective date:</strong> 31 December 2026<br>
+<p class="meta"><strong>Effective date:</strong> 1 January 2027<br>
 <strong>Contact:</strong> <a href="mailto:support@yuzastudios.com">support@yuzastudios.com</a></p>
 <h2>What Forge is</h2>
 <p>Forge Strength is a strength-training companion for iPhone and Apple Watch. Workouts, plans and progress are stored on your device. There is no Forge account and no Forge-operated server.</p>

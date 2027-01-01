@@ -32,7 +32,7 @@ PS_PRIVACY_DATE = '2027-01-01'
 PRIVACY_WORDS_DATE = '2026-12-28'
 # RELEASE DAY, LAST STEP 1 of 2: set this to the publish day. Forge Strength 1.3.1 sitemap date for /, /forge/* pages and /forge/privacy/.
 # RELEASE DAY, LAST STEP 2 of 2: the same day as "Effective date" in templates/editorial/forge-privacy.inc. Then build and check again.
-FORGE_LAUNCH_DATE = '2026-12-31'
+FORGE_LAUNCH_DATE = '2027-01-01'
 # Home page: sitemap date for /. Match to the publish day.
 HOME_DATE = FORGE_LAUNCH_DATE
 # Swirlbud wording fix: sitemap date for /littleatlas/, /swirlbud/ and /swirlbud/privacy/. Match to the publish day.
