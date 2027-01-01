@@ -526,8 +526,8 @@ def check_legal() -> None:
         "upload progress or recordings",
     ]
     receipt_bits = [
-        # Pocketslip web privacy policy, 31 December 2026 (Google Workspace disclosures).
-        "Effective date:</strong> 31 December 2026",
+        # Pocketslip web privacy policy, 1 January 2027 (Google Workspace disclosures).
+        "Effective date:</strong> 1 January 2027",
         "one-way code made from each email it saves or skips. For a saved receipt, the code is part of the receipt details, so it syncs with them if you turn on iCloud sync.",
         "Pocketslip then deletes that account's stored Keychain tokens from your iPhone and asks Google to revoke Pocketslip's access via <code>https://oauth2.googleapis.com/revoke</code>.",
         "Pocketslip also keeps the one-way codes in a list on your iPhone. Deleting a single receipt leaves its code there, so the same email isn't imported again. Disconnecting a Gmail account clears its codes from the list, and Settings › Delete all receipts clears the whole list. If Gmail is still connected, the next check can then import recent receipts again, so disconnect Gmail first if you don't want that.",
@@ -662,7 +662,7 @@ def check_privacy_words(module) -> None:
             fail(f"{slug}/ must show one effective date, {day}")
         if f"<loc>{module.HOST}{slug}/</loc><lastmod>{iso}</lastmod>" not in (ROOT / "sitemap.xml").read_text(encoding="utf-8"):
             fail(f"sitemap.xml must give {slug}/ the day {iso}")
-    # Pocketslip 1.3.2 words, 31 December 2026: each new sentence once on both addresses, no old one left.
+    # Pocketslip 1.3.2 words, 1 January 2027: each new sentence once on both addresses, no old one left.
     for slug in ("pocketslip/privacy", "receiptly/privacy"):
         for bit in (
             "version 1.3.2 or earlier can also show the email's sender",
@@ -670,7 +670,8 @@ def check_privacy_words(module) -> None:
             "Pocketslip draws the picture from the text of the email, which can include personal details such as your name, home address, email address or the last digits of a card. It doesn't use PDFs or images attached to Outlook emails.",
             "and receipt pictures made from emails stay out of iCloud sync and iCloud Backup. One exception: the recent checks list, which can show Outlook subject lines, doesn't sync but can be part of a backup of your iPhone, including iCloud Backup.",
             "When you delete receipts, Pocketslip deletes its temporary CSV receipt lists, summary PDFs, single-receipt PDFs and Pocketslip files. Other temporary files, such as line-item lists, accountant packs and trip reports, can stay on your iPhone until iOS removes them.",
-            "the learned categories, and the temporary export files listed under Exports from this iPhone.",
+            "and their photos and extra pages, and the names, icons and notes of your trips and folders.",
+            "every saved receipt and image, the learned categories, your monthly budgets, and the temporary export files listed under Exports from this iPhone. Trips and folders, with their names and notes, stay until you delete them.",
         ):
             if pages[slug].count(bit) != 1:
                 fail(f"{slug}/ must hold once: {bit[:90]}")
@@ -679,6 +680,8 @@ def check_privacy_words(module) -> None:
             "The picture comes from the attached PDF or image. If there isn't a usable one, Pocketslip draws a picture from the text of the email, which can include personal details such as your name, home address, email address or the last digits of a card.",
             "Pocketslip deletes its temporary export files when you delete receipts.",
             "the learned categories, and Pocketslip's temporary export files from this iPhone.",
+            "and their photos and extra pages.",
+            "the learned categories, and the temporary export files listed under Exports from this iPhone.",
         ):
             if old in pages[slug]:
                 fail(f"{slug}/ holds an old sentence: {old[:90]}")
@@ -846,7 +849,7 @@ def check_guide(rel: str, text: str, parser: PageParser) -> None:
 # Frozen verification routes, their original styles/script and the reviewed guide data.
 PINNED = {
     "receiptly/index.html": "226c5257efa9f9425fb170c163e1ad7f08e48bf0a9c3fb75783c283f34975c2d",
-    "receiptly/privacy/index.html": "be441fa2f53b9d57e73c1a03e28a3258e95a441b8226d6d8249dc6156330d041",
+    "receiptly/privacy/index.html": "44e5cff636c9effcaa367a8298a27caa1254d6adbb4fbc7e9e641fc36789cd59",
     "receiptly/support/index.html": "948d0c237ab03fea671b3d008338d1dd7238addbc04e586f5077858aa9c763d5",
     "google94a97da9f76f3a51.html": "1c9a7b0c7feade5d70564381f245772d42969864ce216391997d104058ff2073",
     "data/pocketslip-guides.json": "fc7bcee29ff5e628a4acea9f2feca1accf8116311ebaa08d5a9c487a508fc83e",
