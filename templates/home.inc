@@ -194,7 +194,7 @@
       <li class="principle" data-v3-reveal>
         <span class="idx">03</span>
         <h3>Zero clutter, zero ad tracking</h3>
-        <p>Open any app and begin immediately with no account sign-up, no ad networks, and no tracking cookies on this site.</p>
+        <p>Open any of the three apps and get started with no account sign-up, no ad networks, and no tracking cookies on this site.</p>
       </li>
     </ol>
   </div>
@@ -208,7 +208,7 @@
         <p class="kicker">In the Lab</p>
         <h2 class="h2" id="labHeading">Coming soon from Yuza Studios</h2>
       </div>
-      <p class="lead">Upcoming iPhone, iPad, and Apple Watch apps built to the same local-first bar.</p>
+      <p class="lead">Upcoming apps built to the same local-first bar.</p>
     </div>
     <ul class="ledger" data-v3-reveal>
       <li>
