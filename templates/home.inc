@@ -2,7 +2,7 @@
 <section class="hero" aria-labelledby="heroHeading">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="kicker"><span class="live-dot" aria-hidden="true"></span><span>Live on <span class="as-typed">iOS</span>: <span class="nowrap">Pocketslip 1.3.1</span> <span class="nowrap">&amp; Swirlbud 1.1</span></span></p>
+      <p class="kicker"><span class="live-dot" aria-hidden="true"></span><span>Live on <span class="as-typed">iOS</span>: <span class="nowrap">Pocketslip 1.3.1,</span> <span class="nowrap">Swirlbud 1.1</span> <span class="nowrap">&amp; Forge Strength</span></span></p>
       <h1 class="h1" id="heroHeading">Private iOS tools, <em>built to stay on your device.</em></h1>
       <p class="lead">Scan paper receipts and track returns in Pocketslip 1.3.1, or turn a photo your child loves into a coloring page in Swirlbud 1.1, without cloud accounts.</p>
       <div class="hero-cta">
@@ -57,9 +57,9 @@
     <div class="section-head" data-v3-reveal>
       <div>
         <p class="kicker">Available on the App Store</p>
-        <h2 class="h2" id="portfolioHeading">Two live apps. <em>Built for different rooms.</em></h2>
+        <h2 class="h2" id="portfolioHeading">Three live apps. <em>Built for different rooms.</em></h2>
       </div>
-      <p class="lead">A dark-room receipt instrument for your iPhone, and a warm daylight paper studio for family coloring pages.</p>
+      <p class="lead">A dark-room receipt instrument for your iPhone, a warm daylight paper studio for family coloring pages, and an offline strength training log with a 100% free Apple Watch companion.</p>
     </div>
 
     <div class="bento">
@@ -130,6 +130,38 @@
           <a class="text-link text-link--muted" href="https://yuzastudios.com/swirlbud/support/">Support</a>
         </div>
       </article>
+
+      <article class="card" style="grid-column: 1 / -1; --accent: #C7F559; --accent-2: #B4E443; --accent-ink: #090B0A; --accent-text: #C7F559; --signal: #C7F559; --focus: #C7F559; --bg-surface: #151916; --bg: #090B0A" data-v3-reveal aria-labelledby="cardForge">
+        <div class="tiers" style="align-items: center; column-gap: clamp(24px, 4vw, 56px)">
+        <div class="card-body">
+          <div class="app-head">
+            <div class="app-icon"><img src="{{root}}assets/apps/icons/forge.webp" width="64" height="64" loading="lazy" alt="Forge Strength app icon"></div>
+            <div>
+              <h3 id="cardForge">Forge Strength</h3>
+              <span class="app-url">yuzastudios.com/<wbr>forge</span>
+            </div>
+          </div>
+          <p class="app-status"><span class="live-dot" aria-hidden="true"></span>Live on iPhone &amp; Apple&nbsp;Watch · Data Not Collected&nbsp;· By&nbsp;Yuza&nbsp;Studios</p>
+          <p>Track working sets, weights, reps, and countdown rest timers on iPhone with a 100% free Apple Watch companion. No account, no ads, and Data Not Collected.</p>
+          <p class="fine">Core logging and the Apple Watch companion are free, with optional Forge Plus monthly, yearly, or one-time Lifetime. App Store shows local currency and final price before confirmation. General workout logging only; not medical advice.</p>
+        </div>
+          <div class="slice-pair">
+            <figure class="slice">
+              <div class="slice-media"><img src="{{root}}assets/apps/forge/04-strength-trend.webp" width="640" height="1391" loading="lazy" style="object-position: center 37%" alt="Forge Strength Progress screen on iPhone with fictional weekly totals"></div>
+              <figcaption><span>Weekly totals</span><span>iPhone</span></figcaption>
+            </figure>
+            <figure class="slice">
+              <div class="slice-media" style="background: #000"><img src="{{root}}assets/apps/forge/watch-rest-ring.webp" width="416" height="496" loading="lazy" style="object-fit: contain" alt="Forge Strength Apple Watch countdown rest timer ring"></div>
+              <figcaption><span>Rest ring</span><span>Apple Watch</span></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="{{fg_store}}">Download on the App Store</a>
+          <a class="text-link" href="{{root}}forge/">Explore Forge Strength <span aria-hidden="true">→</span></a>
+          <a class="text-link text-link--muted" href="https://yuzastudios.com/forge/privacy/">Privacy Policy</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -162,7 +194,7 @@
       <li class="principle" data-v3-reveal>
         <span class="idx">03</span>
         <h3>Zero clutter, zero ad tracking</h3>
-        <p>Open either app and begin immediately with no account sign-up, no ad networks, and no tracking cookies on this site.</p>
+        <p>Open any app and begin immediately with no account sign-up, no ad networks, and no tracking cookies on this site.</p>
       </li>
     </ol>
   </div>
@@ -179,13 +211,6 @@
       <p class="lead">Upcoming iPhone, iPad, and Apple Watch apps built to the same local-first bar.</p>
     </div>
     <ul class="ledger" data-v3-reveal>
-      <li>
-        <a class="ledger-row" href="{{root}}forge/">
-          <span class="app-icon app-icon--sm"><img src="{{root}}assets/apps/icons/forge.webp" width="48" height="48" loading="lazy" alt="Forge Strength app icon"></span>
-          <div class="ledger-info"><h3>Forge Strength</h3><span class="app-url">yuzastudios.com/forge</span><p>Offline strength training log for iPhone with a 100% free Apple Watch companion. No account, no ads.</p></div>
-          <span class="ledger-end"><span class="pill pill-live">Live on App Store</span><span class="ledger-arrow">Details <span aria-hidden="true">→</span></span></span>
-        </a>
-      </li>
       <li>
         <a class="ledger-row" href="{{root}}cantotalk/">
           <span class="app-icon app-icon--sm"><img src="{{root}}assets/apps/icons/cantotalk.webp" width="48" height="48" loading="lazy" alt="CantoTalk app icon"></span>

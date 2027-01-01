@@ -240,8 +240,8 @@ FONT_SETS = {
 }
 FLAGSHIP = {
     '': dict(tpl='home', fonts='studio', theme='#05070B', body='', instruments=True,
-             title='Pocketslip, Swirlbud & Private iOS Apps | Yuza Studios',
-             desc='Private iPhone and iPad apps built on-device first. Scan receipts with Pocketslip 1.3.1 or make family coloring pages with Swirlbud 1.1. Data Not Collected.'),
+             title='Pocketslip, Swirlbud & Forge Strength | Yuza Studios',
+             desc='Private iOS apps: scan receipts with Pocketslip 1.3.1, make coloring pages with Swirlbud 1.1, or log workouts with Forge Strength. Data Not Collected.'),
     'pocketslip/': dict(tpl='pocketslip', fonts='studio', theme='#05070B', body='has-mobile-get-bar', instruments=True,
                         title='Pocketslip 1.3.1: Private iPhone Receipt Scanner | Yuza',
                         desc='Scan paper receipts, share price-hidden Gift PDFs or .pocketslip gift receipts, sync personal Outlook, and export free CSV and PDF files on iPhone.'),
