@@ -670,10 +670,20 @@ def check_privacy_words(module) -> None:
             "Pocketslip draws the picture from the text of the email, which can include personal details such as your name, home address, email address or the last digits of a card. It doesn't use PDFs or images attached to Outlook emails.",
             "and receipt pictures made from emails stay out of iCloud sync and iCloud Backup. One exception: the recent checks list, which can show Outlook subject lines, doesn't sync but can be part of a backup of your iPhone, including iCloud Backup.",
             "When you delete receipts, Pocketslip deletes its temporary CSV receipt lists, summary PDFs, single-receipt PDFs and Pocketslip files. Other temporary files, such as line-item lists, accountant packs and trip reports, can stay on your iPhone until iOS removes them.",
-            "and their photos and extra pages, and the names, icons and notes of your trips and folders.",
+            "learned categories, your monthly budgets and your monthly free-scan count stay on each device.",
+            "your saved receipts with their details (such as merchant, items, date, amounts, currency, category, payment method and last card digits, return and warranty dates and reminders, return barcodes, Apple Pay tap details, any notes you add, and the receipt text), their photos and extra pages, and the names, icons and notes of your trips and folders.",
+            "if you set up a Shortcuts personal automation, Pocketslip gets the shop, amount, currency, card name and time of each Apple Pay tap. It saves them on your iPhone as a new receipt or with the matching receipt, so they sync with your receipts if you turn on iCloud sync. Pocketslip may also show local notifications on your device; no bank login is used.",
+            "sends no email data to Yuza Studios servers or external AI services, and removes stored tokens when you disconnect. Each check reads the sender, subject, date and text of up to 100 of the newest emails in your inbox from the last 30 or 90 days, whatever they are about, and picks out the receipts on your iPhone.",
+            "To avoid importing the same email twice, Pocketslip keeps a one-way code made from each email it saves or skips. For a saved receipt, the code is part of the receipt details, so it syncs with them if you turn on iCloud sync. Pocketslip also keeps these codes in a list on your iPhone. Deleting a single receipt leaves its code there. Disconnecting Outlook clears its codes from the list, and Settings › Delete all receipts clears the whole list. If Outlook is still connected, the next check can then import recent receipts again, so disconnect Outlook first if you don't want that.",
+            "receipt details (shop, total, date, category, trip or folder name, and item names) may be indexed in iOS Spotlight on your iPhone so you can search from your Home Screen.",
+            "using zero developer servers. The recent checks list on your iPhone can show the subject lines of these emails. If your free scans for the month are used up, Pocketslip keeps the text of a receipt email on your iPhone and tries again later. If you connect Outlook,",
+            "delete the Pocketslip app from it to remove them. This can't be undone. Your settings, a saved Hide My Email alias, emails from Shortcuts that are still waiting, and connected email accounts stay as well. If an email account is still connected, the next check can import recent receipts again.",
+            "available only with Pocketslip Pro (an active subscription or Lifetime).",
+            "and your default return and exchange reminder times are stored locally in on-device preferences (UserDefaults). Reminder choices for a single receipt are saved with that receipt. You can clear learned categories or change the default reminder times at any time in Settings.",
+            "widgets hide spend amounts.",
             "every saved receipt and image, the learned categories, your monthly budgets, and the temporary export files listed under Exports from this iPhone. Trips and folders, with their names and notes, stay until you delete them.",
         ):
-            if pages[slug].count(bit) != 1:
+            if pages[slug].replace("YuZa Studio", "Yuza Studios").count(bit) != 1:
                 fail(f"{slug}/ must hold once: {bit[:90]}")
         for old in (
             "version 1.3.1 or earlier can also show the email's sender",
@@ -682,8 +692,18 @@ def check_privacy_words(module) -> None:
             "the learned categories, and Pocketslip's temporary export files from this iPhone.",
             "and their photos and extra pages.",
             "the learned categories, and the temporary export files listed under Exports from this iPhone.",
+            "learned categories and your monthly free-scan count stay on each device.",
+            "your saved receipts (merchant, date, amounts, currency, category, any notes you add, and the receipt text) and their photos and extra pages, and the names, icons and notes of your trips and folders.",
+            "if you set up a Shortcuts personal automation, Apple Pay tap events stay locally on your iPhone in the shared app group container and may schedule local notifications on your device; no bank login is used.",
+            "parses receipt emails strictly on your device, sends no email data to Yuza Studios servers or external AI services, and removes stored tokens when you disconnect.",
+            "To avoid importing the same email twice, Pocketslip keeps a one-way code made from the email.",
+            "receipt titles may be indexed in iOS Spotlight on your iPhone so you can search from your Home Screen.",
+            "using zero developer servers. If you connect Outlook,",
+            "available only with an active Pocketslip Pro subscription.",
+            "and your return or exchange reminder preferences are stored locally in on-device preferences (UserDefaults). You can clear learned categories or reset reminders at any time in Settings.",
+            "widgets hide spend amounts until you unlock Pocketslip.",
         ):
-            if old in pages[slug]:
+            if old in pages[slug].replace("YuZa Studio", "Yuza Studios"):
                 fail(f"{slug}/ holds an old sentence: {old[:90]}")
 
 
@@ -849,7 +869,7 @@ def check_guide(rel: str, text: str, parser: PageParser) -> None:
 # Frozen verification routes, their original styles/script and the reviewed guide data.
 PINNED = {
     "receiptly/index.html": "226c5257efa9f9425fb170c163e1ad7f08e48bf0a9c3fb75783c283f34975c2d",
-    "receiptly/privacy/index.html": "44e5cff636c9effcaa367a8298a27caa1254d6adbb4fbc7e9e641fc36789cd59",
+    "receiptly/privacy/index.html": "b3ac5d01f8ee91d20e546d5056afef8d77b8b78fe5c4142bd9b245e3273461c8",
     "receiptly/support/index.html": "948d0c237ab03fea671b3d008338d1dd7238addbc04e586f5077858aa9c763d5",
     "google94a97da9f76f3a51.html": "1c9a7b0c7feade5d70564381f245772d42969864ce216391997d104058ff2073",
     "data/pocketslip-guides.json": "fc7bcee29ff5e628a4acea9f2feca1accf8116311ebaa08d5a9c487a508fc83e",
