@@ -27,7 +27,7 @@ FORGE_ROUTES = ('forge/', 'forge/offline-workout-tracker/', 'forge/free-apple-wa
 # Sitemap dates: routes changed in Flagship v3 (bump to the deploy date at release).
 V3_LASTMOD = '2026-12-22'
 # Pocketslip privacy policy, both addresses: sitemap date. Match to the effective date on the pages.
-PS_PRIVACY_DATE = '2026-12-28'
+PS_PRIVACY_DATE = '2027-01-01'
 # Main and Swirlbud privacy pages: sitemap date. Match to the effective date on the pages.
 PRIVACY_WORDS_DATE = '2026-12-28'
 # Forge Strength 1.3.1 global launch: sitemap date for /, /forge/* pages and /forge/privacy/. Bump if go-live moves to Jan 1.
